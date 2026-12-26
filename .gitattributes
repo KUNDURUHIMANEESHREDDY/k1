@@ -1,0 +1,4 @@
+# Keep every text file LF in the index and in the working tree.
+# The generated URDF/MJCF/CAD spec embed the sha256 of the raw config bytes; a CRLF
+# rewrite on checkout would change that hash and fail scripts/generate_models.py --check.
+* text=auto eol=lf
