@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local tooling state
+.litopencode/
+
+# MuJoCo runtime log
+MUJOCO_LOG.TXT
+
+# OS
+Thumbs.db
+.DS_Store

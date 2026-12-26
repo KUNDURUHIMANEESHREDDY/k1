@@ -1,0 +1,84 @@
+{
+  "config": "C:\\Users\\himan\\Downloads\\robs\\requirements\\atlas01_config.json",
+  "config_sha256": "ac331e568f0fa810a45ea75f245b14f6f23b745fc20fbd792e83e252e7317cd5",
+  "checks_total": 15,
+  "checks_passed": 15,
+  "passed": true,
+  "checks": [
+    {
+      "name": "schema: required fields and SI units declared",
+      "ok": true,
+      "detail": "missing top-level=[], missing units=[], malformed links=[], malformed joints=[]"
+    },
+    {
+      "name": "names: links and joints are unique",
+      "ok": true,
+      "detail": "duplicate links=[], joints=[]"
+    },
+    {
+      "name": "graph: single rooted tree, connected and acyclic",
+      "ok": true,
+      "detail": "root=pelvis, unknown_links=[], links_with_multiple_parents=[], root_has_parent=False, unreachable_links=[], cycle_detected=False"
+    },
+    {
+      "name": "graph: joint count equals link count minus one",
+      "ok": true,
+      "detail": "links=26, joints=25"
+    },
+    {
+      "name": "dof: actuated joint count equals design target",
+      "ok": true,
+      "detail": "counted=25, target=25; by group: arm_left=5, arm_right=5, leg_left=6, leg_right=6, neck=2, waist=1"
+    },
+    {
+      "name": "joints: unit axes, ordered limits, positive torque and velocity",
+      "ok": true,
+      "detail": "checked 25 joints"
+    },
+    {
+      "name": "geometry: primitive-only, no external mesh assets",
+      "ok": true,
+      "detail": "no mesh references; all geometry is procedural primitives"
+    },
+    {
+      "name": "mass: positive link masses within budget",
+      "ok": true,
+      "detail": "total=47.30 kg, budget=55.00 kg, headroom=7.70 kg, non_positive=[]"
+    },
+    {
+      "name": "geometry: zero-pose standing height equals target",
+      "ok": true,
+      "detail": "measured=1.7000 m, target=1.7000 m +/- 0.0050 m, ground_clearance=-0.9000 m"
+    },
+    {
+      "name": "mass: whole-body centre of mass inside the expected band",
+      "ok": true,
+      "detail": "com_ratio=0.508, allowed=0.45-0.6, com_height=0.8643 m, com_xy=(0.0021, 0.0000) m"
+    },
+    {
+      "name": "symmetry: left/right mirror pairs match the mirror rule",
+      "ok": true,
+      "detail": "11 joint pairs and their links verified"
+    },
+    {
+      "name": "actuators: declared torque exceeds the static load case with margin",
+      "ok": true,
+      "detail": "25 joints sized against a static load case; margins range 1.00x to 24.00x"
+    },
+    {
+      "name": "sensors: every sensor references a known link and type",
+      "ok": true,
+      "detail": "5 sensors declared"
+    },
+    {
+      "name": "sensors: camera origins clear their own link geometry",
+      "ok": true,
+      "detail": "2 cameras clear of their link primitives"
+    },
+    {
+      "name": "claims: config asserts provisional status only",
+      "ok": true,
+      "detail": "status=PROVISIONAL_DIGITAL_PROTOTYPE, offending_fields=[]"
+    }
+  ]
+}

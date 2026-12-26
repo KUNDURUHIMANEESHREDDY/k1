@@ -1,0 +1,92 @@
+# ATLAS-01 preliminary CAD assembly (FreeCAD macro).
+#
+# Reads atlas01_cad_spec.json (generated from requirements/atlas01_config.json) and builds one
+# Part::Feature solid per robot link, placed at the zero-pose world position. Primitives only:
+# no fillets, no mating features, no tolerances. This is a layout model, not manufacturable
+# engineering.
+#
+# Run:  freecadcmd atlas01_assembly.FCMacro      (or paste into the FreeCAD macro editor)
+# Input: atlas01_cad_spec.json beside this file, or the path in $ATLAS01_CAD_SPEC
+# Output: atlas01_assembly.FCStd and atlas01_assembly.step beside the input spec
+#
+# STATUS: UNVERIFIED. This macro has never been executed by the project because no FreeCAD
+# executable was available on the build machine. Only its syntax and its input spec are checked.
+
+import json
+import os
+import sys
+
+import FreeCAD as App
+import Part
+
+
+def find_spec():
+    override = os.environ.get("ATLAS01_CAD_SPEC")
+    if override:
+        return override
+    candidates = []
+    try:
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas01_cad_spec.json"))
+    except NameError:
+        pass
+    candidates.append(os.path.join(os.getcwd(), "mechanical", "cad", "atlas01_cad_spec.json"))
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    raise SystemExit("atlas01_cad_spec.json not found; set ATLAS01_CAD_SPEC to its path")
+
+
+def make_solid(doc, entry):
+    dims = entry["dims"]
+    name = entry["name"]
+    if entry["shape"] == "box":
+        sx, sy, sz = dims["size"]
+        shape = Part.makeBox(sx, sy, sz, App.Vector(-sx / 2.0, -sy / 2.0, -sz / 2.0))
+    elif entry["shape"] == "cylinder":
+        radius, length = dims["radius"], dims["length"]
+        shape = Part.makeCylinder(radius, length, App.Vector(0, 0, -length / 2.0))
+    elif entry["shape"] == "sphere":
+        shape = Part.makeSphere(dims["radius"])
+    else:
+        raise ValueError("unsupported shape: %s" % entry["shape"])
+
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = name
+    obj.Shape = shape
+    obj.Placement = App.Placement(App.Matrix(*entry["matrix_4x4"]))
+    return obj
+
+
+def main():
+    spec_path = find_spec()
+    with open(spec_path, "r", encoding="utf-8") as handle:
+        spec = json.load(handle)
+
+    out_dir = os.path.dirname(os.path.abspath(spec_path))
+    doc = App.newDocument("ATLAS01")
+    groups = {}
+    solids = []
+    for entry in spec["solids"]:
+        obj = make_solid(doc, entry)
+        solids.append(obj)
+        group = groups.get(entry["link"])
+        if group is None:
+            group = doc.addObject("App::DocumentObjectGroup", "link_" + entry["link"])
+            group.Label = entry["link"]
+            groups[entry["link"]] = group
+        group.addObject(obj)
+
+    doc.recompute()
+    fcstd_path = os.path.join(out_dir, "atlas01_assembly.FCStd")
+    doc.saveAs(fcstd_path)
+    print("saved %s with %d solids" % (fcstd_path, len(solids)))
+
+    step_path = os.path.join(out_dir, "atlas01_assembly.step")
+    try:
+        Part.export(solids, step_path)
+        print("exported %s" % step_path)
+    except Exception as exc:  # export is optional; the FCStd is the deliverable
+        print("STEP export skipped: %s" % exc, file=sys.stderr)
+
+
+main()

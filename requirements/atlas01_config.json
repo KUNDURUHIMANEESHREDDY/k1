@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "robot": "ATLAS-01",
+    "release": "v0.1-alpha",
+    "status": "PROVISIONAL_DIGITAL_PROTOTYPE",
+    "claim": "Digital engineering model. Not physically validated. Not manufacturing-ready.",
+    "authority": "Single source of truth. URDF, MJCF, CAD spec and validation reports are generated from this file and must not be hand-edited.",
+    "units": {
+      "length": "m",
+      "mass": "kg",
+      "angle": "rad",
+      "time": "s",
+      "force": "N",
+      "torque": "N*m",
+      "angular_velocity": "rad/s"
+    },
+    "validation_state": {
+      "dimensions": "PROVISIONAL_ESTIMATE",
+      "masses": "PROVISIONAL_ESTIMATE",
+      "inertia_tensors": "DERIVED_ESTIMATE_FROM_COLLISION_PRIMITIVES_UNIFORM_DENSITY",
+      "joint_limits": "PROVISIONAL_ESTIMATE",
+      "actuator_torque": "PROVISIONAL_ESTIMATE_STATIC_LOAD_CASE",
+      "actuator_velocity": "PROVISIONAL_ESTIMATE",
+      "external_assets": "NONE_PROCEDURAL_PRIMITIVES_ONLY"
+    }
+  },
+
+  "design_targets": {
+    "height_m": 1.7,
+    "height_tolerance_m": 0.005,
+    "dof_target": 25,
+    "mass_budget_kg": 55.0,
+    "payload_per_hand_kg": 3.0,
+    "locomotion_speed_target_m_s": 0.5,
+    "configuration": "Bipedal humanoid: 2 legs, 2 arms, torso, head, floating base"
+  },
+
+  "frames": {
+    "convention": "Right-handed. +X forward, +Y robot-left, +Z up. Origin on the ground plane between the feet at the zero configuration.",
+    "root_link": "pelvis",
+    "root_joint": "root",
+    "root_joint_type": "free",
+    "link_frame_rule": "A link frame origin sits at the anchor of the joint that produces it. Joint origins and axes are expressed in the parent link frame.",
+    "zero_pose": "Standing: legs extended, arms hanging at the sides, head upright. Every hinged joint is at angle 0 rad.",
+    "mirror_rule": "For a left/right pair, axis_right = (-ax, ay, -az) and origin_y_right = -origin_y_left. A positive angle produces the same anatomical motion on both sides."
+  },
+
+  "simulation_defaults": {
+    "timestep_s": 0.002,
+    "gravity_m_s2": 9.81,
+    "integrator": "implicitfast",
+    "floor_friction": [1.0, 0.5, 0.1],
+    "damping_root_free_joint": 0.0
+  },
+
+  "torque_justification": {
+    "method": "Single-leg static support at full forward lean, centre of mass over the toe line. Requirement = mass * gravity * lever. Declared torque must exceed requirement * design_margin_factor.",
+    "assumptions": {
+      "support": "one leg",
+      "gravity_m_s2": 9.81,
+      "design_margin_factor": 2.0,
+      "payload_levers_use_payload_per_hand_kg": true
+    },
+    "total_mass_levers_m": {
+      "ankle_pitch": 0.1,
+      "knee_pitch": 0.08,
+      "hip_pitch": 0.05
+    },
+    "payload_levers_m": {
+      "shoulder_pitch": 0.6,
+      "elbow_pitch": 0.35,
+      "wrist_roll": 0.1
+    },
+    "default_minimum_torque_nm": 5.0
+  },
+
+  "links": [
+    {
+      "name": "pelvis",
+      "mass_kg": 5.5,
+      "visual": [{"type": "box", "size": [0.2, 0.26, 0.14], "origin": [0, 0, 0]}],
+      "collision": [{"type": "box", "size": [0.2, 0.26, 0.14], "origin": [0, 0, 0]}]
+    },
+    {
+      "name": "torso_link",
+      "mass_kg": 7.5,
+      "visual": [{"type": "box", "size": [0.24, 0.3, 0.36], "origin": [0, 0, 0.2]}],
+      "collision": [{"type": "box", "size": [0.24, 0.3, 0.36], "origin": [0, 0, 0.2]}]
+    },
+    {
+      "name": "neck_link",
+      "mass_kg": 0.5,
+      "visual": [{"type": "cylinder", "radius": 0.045, "length": 0.04, "origin": [0, 0, 0.02]}],
+      "collision": [{"type": "cylinder", "radius": 0.045, "length": 0.04, "origin": [0, 0, 0.02]}]
+    },
+    {
+      "name": "head",
+      "mass_kg": 2.0,
+      "visual": [{"type": "sphere", "radius": 0.12, "origin": [0.01, 0, 0.14]}],
+      "collision": [{"type": "sphere", "radius": 0.12, "origin": [0.01, 0, 0.14]}]
+    },
+    {"name": "right_shoulder_link", "mass_kg": 0.8,
+     "visual": [{"type": "sphere", "radius": 0.055, "origin": [0, 0, 0]}],
+     "collision": [{"type": "sphere", "radius": 0.055, "origin": [0, 0, 0]}]},
+    {"name": "right_shoulder_roll_link", "mass_kg": 0.8,
+     "visual": [{"type": "cylinder", "radius": 0.052, "length": 0.07, "origin": [0, 0, -0.035]}],
+     "collision": [{"type": "cylinder", "radius": 0.052, "length": 0.07, "origin": [0, 0, -0.035]}]},
+    {"name": "right_upper_arm_link", "mass_kg": 1.3,
+     "visual": [{"type": "cylinder", "radius": 0.05, "length": 0.24, "origin": [0, 0, -0.15]}],
+     "collision": [{"type": "cylinder", "radius": 0.05, "length": 0.24, "origin": [0, 0, -0.15]}]},
+    {"name": "right_forearm_link", "mass_kg": 1.2,
+     "visual": [{"type": "cylinder", "radius": 0.043, "length": 0.22, "origin": [0, 0, -0.13]}],
+     "collision": [{"type": "cylinder", "radius": 0.043, "length": 0.22, "origin": [0, 0, -0.13]}]},
+    {"name": "right_hand_link", "mass_kg": 0.9,
+     "visual": [{"type": "box", "size": [0.10, 0.08, 0.10], "origin": [0, 0, -0.05]}],
+     "collision": [{"type": "box", "size": [0.10, 0.08, 0.10], "origin": [0, 0, -0.05]}]},
+    {"name": "left_shoulder_link", "mass_kg": 0.8,
+     "visual": [{"type": "sphere", "radius": 0.055, "origin": [0, 0, 0]}],
+     "collision": [{"type": "sphere", "radius": 0.055, "origin": [0, 0, 0]}]},
+    {"name": "left_shoulder_roll_link", "mass_kg": 0.8,
+     "visual": [{"type": "cylinder", "radius": 0.052, "length": 0.07, "origin": [0, 0, -0.035]}],
+     "collision": [{"type": "cylinder", "radius": 0.052, "length": 0.07, "origin": [0, 0, -0.035]}]},
+    {"name": "left_upper_arm_link", "mass_kg": 1.3,
+     "visual": [{"type": "cylinder", "radius": 0.05, "length": 0.24, "origin": [0, 0, -0.15]}],
+     "collision": [{"type": "cylinder", "radius": 0.05, "length": 0.24, "origin": [0, 0, -0.15]}]},
+    {"name": "left_forearm_link", "mass_kg": 1.2,
+     "visual": [{"type": "cylinder", "radius": 0.043, "length": 0.22, "origin": [0, 0, -0.13]}],
+     "collision": [{"type": "cylinder", "radius": 0.043, "length": 0.22, "origin": [0, 0, -0.13]}]},
+    {"name": "left_hand_link", "mass_kg": 0.9,
+     "visual": [{"type": "box", "size": [0.10, 0.08, 0.10], "origin": [0, 0, -0.05]}],
+     "collision": [{"type": "box", "size": [0.10, 0.08, 0.10], "origin": [0, 0, -0.05]}]},
+    {"name": "right_hip_yaw_link", "mass_kg": 0.9,
+     "visual": [{"type": "cylinder", "radius": 0.06, "length": 0.06, "origin": [0, 0, -0.03]}],
+     "collision": [{"type": "cylinder", "radius": 0.06, "length": 0.06, "origin": [0, 0, -0.03]}]},
+    {"name": "right_hip_roll_link", "mass_kg": 0.9,
+     "visual": [{"type": "cylinder", "radius": 0.062, "length": 0.06, "origin": [0, 0, -0.03]}],
+     "collision": [{"type": "cylinder", "radius": 0.062, "length": 0.06, "origin": [0, 0, -0.03]}]},
+    {"name": "right_thigh_link", "mass_kg": 4.0,
+     "visual": [{"type": "cylinder", "radius": 0.075, "length": 0.36, "origin": [0, 0, -0.22]}],
+     "collision": [{"type": "cylinder", "radius": 0.075, "length": 0.36, "origin": [0, 0, -0.22]}]},
+    {"name": "right_shin_link", "mass_kg": 3.2,
+     "visual": [{"type": "cylinder", "radius": 0.058, "length": 0.34, "origin": [0, 0, -0.2]}],
+     "collision": [{"type": "cylinder", "radius": 0.058, "length": 0.34, "origin": [0, 0, -0.2]}]},
+    {"name": "right_ankle_link", "mass_kg": 0.7,
+     "visual": [{"type": "sphere", "radius": 0.04, "origin": [0, 0, 0]}],
+     "collision": [{"type": "sphere", "radius": 0.04, "origin": [0, 0, 0]}]},
+    {"name": "right_foot_link", "mass_kg": 1.2,
+     "visual": [{"type": "box", "size": [0.24, 0.09, 0.06], "origin": [0.02, 0, -0.03]}],
+     "collision": [{"type": "box", "size": [0.24, 0.09, 0.06], "origin": [0.02, 0, -0.03]}]},
+    {"name": "left_hip_yaw_link", "mass_kg": 0.9,
+     "visual": [{"type": "cylinder", "radius": 0.06, "length": 0.06, "origin": [0, 0, -0.03]}],
+     "collision": [{"type": "cylinder", "radius": 0.06, "length": 0.06, "origin": [0, 0, -0.03]}]},
+    {"name": "left_hip_roll_link", "mass_kg": 0.9,
+     "visual": [{"type": "cylinder", "radius": 0.062, "length": 0.06, "origin": [0, 0, -0.03]}],
+     "collision": [{"type": "cylinder", "radius": 0.062, "length": 0.06, "origin": [0, 0, -0.03]}]},
+    {"name": "left_thigh_link", "mass_kg": 4.0,
+     "visual": [{"type": "cylinder", "radius": 0.075, "length": 0.36, "origin": [0, 0, -0.22]}],
+     "collision": [{"type": "cylinder", "radius": 0.075, "length": 0.36, "origin": [0, 0, -0.22]}]},
+    {"name": "left_shin_link", "mass_kg": 3.2,
+     "visual": [{"type": "cylinder", "radius": 0.058, "length": 0.34, "origin": [0, 0, -0.2]}],
+     "collision": [{"type": "cylinder", "radius": 0.058, "length": 0.34, "origin": [0, 0, -0.2]}]},
+    {"name": "left_ankle_link", "mass_kg": 0.7,
+     "visual": [{"type": "sphere", "radius": 0.04, "origin": [0, 0, 0]}],
+     "collision": [{"type": "sphere", "radius": 0.04, "origin": [0, 0, 0]}]},
+    {"name": "left_foot_link", "mass_kg": 1.2,
+     "visual": [{"type": "box", "size": [0.24, 0.09, 0.06], "origin": [0.02, 0, -0.03]}],
+     "collision": [{"type": "box", "size": [0.24, 0.09, 0.06], "origin": [0.02, 0, -0.03]}]}
+  ],
+
+  "joints": [
+    {"name": "waist_yaw", "parent": "pelvis", "child": "torso_link", "origin_m": [0, 0, 0.05], "axis": [0, 0, 1], "limit_rad": [-0.79, 0.79], "velocity_max_rad_s": 4.0, "torque_max_nm": 60.0, "group": "waist", "positive_motion": "torso rotates toward robot-left"},
+    {"name": "neck_yaw", "parent": "torso_link", "child": "neck_link", "origin_m": [0, 0, 0.49], "axis": [0, 0, 1], "limit_rad": [-1.22, 1.22], "velocity_max_rad_s": 6.0, "torque_max_nm": 5.0, "group": "neck", "positive_motion": "head turns toward robot-left"},
+    {"name": "neck_pitch", "parent": "neck_link", "child": "head", "origin_m": [0, 0, 0], "axis": [0, 1, 0], "limit_rad": [-0.79, 0.7], "velocity_max_rad_s": 6.0, "torque_max_nm": 5.0, "group": "neck", "positive_motion": "head tips forward (looks down)"},
+    {"name": "right_shoulder_pitch", "parent": "torso_link", "child": "right_shoulder_link", "origin_m": [0, -0.2, 0.435], "axis": [0, -1, 0], "limit_rad": [-0.87, 2.79], "velocity_max_rad_s": 12.0, "torque_max_nm": 40.0, "group": "arm_right", "positive_motion": "arm swings forward and up"},
+    {"name": "right_shoulder_roll", "parent": "right_shoulder_link", "child": "right_shoulder_roll_link", "origin_m": [0, 0, 0], "axis": [-1, 0, 0], "limit_rad": [-0.35, 2.62], "velocity_max_rad_s": 12.0, "torque_max_nm": 30.0, "group": "arm_right", "positive_motion": "arm abducts away from the body"},
+    {"name": "right_shoulder_yaw", "parent": "right_shoulder_roll_link", "child": "right_upper_arm_link", "origin_m": [0, 0, 0], "axis": [0, 0, -1], "limit_rad": [-1.22, 1.22], "velocity_max_rad_s": 12.0, "torque_max_nm": 20.0, "group": "arm_right", "positive_motion": "arm rotates outward about its long axis"},
+    {"name": "right_elbow_pitch", "parent": "right_upper_arm_link", "child": "right_forearm_link", "origin_m": [0, 0, -0.3], "axis": [0, -1, 0], "limit_rad": [0, 2.53], "velocity_max_rad_s": 12.0, "torque_max_nm": 30.0, "group": "arm_right", "positive_motion": "elbow flexes"},
+    {"name": "right_wrist_roll", "parent": "right_forearm_link", "child": "right_hand_link", "origin_m": [0, 0, -0.27], "axis": [0, 0, -1], "limit_rad": [-1.57, 1.57], "velocity_max_rad_s": 12.0, "torque_max_nm": 8.0, "group": "arm_right", "positive_motion": "hand rotates about the forearm axis"},
+    {"name": "left_shoulder_pitch", "parent": "torso_link", "child": "left_shoulder_link", "origin_m": [0, 0.2, 0.435], "axis": [0, -1, 0], "limit_rad": [-0.87, 2.79], "velocity_max_rad_s": 12.0, "torque_max_nm": 40.0, "group": "arm_left", "positive_motion": "arm swings forward and up"},
+    {"name": "left_shoulder_roll", "parent": "left_shoulder_link", "child": "left_shoulder_roll_link", "origin_m": [0, 0, 0], "axis": [1, 0, 0], "limit_rad": [-0.35, 2.62], "velocity_max_rad_s": 12.0, "torque_max_nm": 30.0, "group": "arm_left", "positive_motion": "arm abducts away from the body"},
+    {"name": "left_shoulder_yaw", "parent": "left_shoulder_roll_link", "child": "left_upper_arm_link", "origin_m": [0, 0, 0], "axis": [0, 0, 1], "limit_rad": [-1.22, 1.22], "velocity_max_rad_s": 12.0, "torque_max_nm": 20.0, "group": "arm_left", "positive_motion": "arm rotates outward about its long axis"},
+    {"name": "left_elbow_pitch", "parent": "left_upper_arm_link", "child": "left_forearm_link", "origin_m": [0, 0, -0.3], "axis": [0, -1, 0], "limit_rad": [0, 2.53], "velocity_max_rad_s": 12.0, "torque_max_nm": 30.0, "group": "arm_left", "positive_motion": "elbow flexes"},
+    {"name": "left_wrist_roll", "parent": "left_forearm_link", "child": "left_hand_link", "origin_m": [0, 0, -0.27], "axis": [0, 0, 1], "limit_rad": [-1.57, 1.57], "velocity_max_rad_s": 12.0, "torque_max_nm": 8.0, "group": "arm_left", "positive_motion": "hand rotates about the forearm axis"},
+    {"name": "right_hip_yaw", "parent": "pelvis", "child": "right_hip_yaw_link", "origin_m": [0, -0.1, 0], "axis": [0, 0, -1], "limit_rad": [-0.61, 0.61], "velocity_max_rad_s": 12.0, "torque_max_nm": 60.0, "group": "leg_right", "positive_motion": "leg rotates outward (toe-out)"},
+    {"name": "right_hip_roll", "parent": "right_hip_yaw_link", "child": "right_hip_roll_link", "origin_m": [0, 0, 0], "axis": [-1, 0, 0], "limit_rad": [-0.35, 0.79], "velocity_max_rad_s": 12.0, "torque_max_nm": 120.0, "group": "leg_right", "positive_motion": "leg abducts away from the midline"},
+    {"name": "right_hip_pitch", "parent": "right_hip_roll_link", "child": "right_thigh_link", "origin_m": [0, 0, 0], "axis": [0, -1, 0], "limit_rad": [-0.52, 2.09], "velocity_max_rad_s": 12.0, "torque_max_nm": 150.0, "group": "leg_right", "positive_motion": "thigh swings forward (hip flexion)"},
+    {"name": "right_knee_pitch", "parent": "right_thigh_link", "child": "right_shin_link", "origin_m": [0, 0, -0.44], "axis": [0, 1, 0], "limit_rad": [0, 2.35], "velocity_max_rad_s": 12.0, "torque_max_nm": 150.0, "group": "leg_right", "positive_motion": "knee flexes (shin swings backward)"},
+    {"name": "right_ankle_pitch", "parent": "right_shin_link", "child": "right_ankle_link", "origin_m": [0, 0, -0.4], "axis": [0, -1, 0], "limit_rad": [-0.79, 0.44], "velocity_max_rad_s": 12.0, "torque_max_nm": 100.0, "group": "leg_right", "positive_motion": "foot dorsiflexes (toes up)"},
+    {"name": "right_ankle_roll", "parent": "right_ankle_link", "child": "right_foot_link", "origin_m": [0, 0, 0], "axis": [-1, 0, 0], "limit_rad": [-0.44, 0.44], "velocity_max_rad_s": 10.0, "torque_max_nm": 50.0, "group": "leg_right", "positive_motion": "foot everts (sole rolls outward)"},
+    {"name": "left_hip_yaw", "parent": "pelvis", "child": "left_hip_yaw_link", "origin_m": [0, 0.1, 0], "axis": [0, 0, 1], "limit_rad": [-0.61, 0.61], "velocity_max_rad_s": 12.0, "torque_max_nm": 60.0, "group": "leg_left", "positive_motion": "leg rotates outward (toe-out)"},
+    {"name": "left_hip_roll", "parent": "left_hip_yaw_link", "child": "left_hip_roll_link", "origin_m": [0, 0, 0], "axis": [1, 0, 0], "limit_rad": [-0.35, 0.79], "velocity_max_rad_s": 12.0, "torque_max_nm": 120.0, "group": "leg_left", "positive_motion": "leg abducts away from the midline"},
+    {"name": "left_hip_pitch", "parent": "left_hip_roll_link", "child": "left_thigh_link", "origin_m": [0, 0, 0], "axis": [0, -1, 0], "limit_rad": [-0.52, 2.09], "velocity_max_rad_s": 12.0, "torque_max_nm": 150.0, "group": "leg_left", "positive_motion": "thigh swings forward (hip flexion)"},
+    {"name": "left_knee_pitch", "parent": "left_thigh_link", "child": "left_shin_link", "origin_m": [0, 0, -0.44], "axis": [0, 1, 0], "limit_rad": [0, 2.35], "velocity_max_rad_s": 12.0, "torque_max_nm": 150.0, "group": "leg_left", "positive_motion": "knee flexes (shin swings backward)"},
+    {"name": "left_ankle_pitch", "parent": "left_shin_link", "child": "left_ankle_link", "origin_m": [0, 0, -0.4], "axis": [0, -1, 0], "limit_rad": [-0.79, 0.44], "velocity_max_rad_s": 12.0, "torque_max_nm": 100.0, "group": "leg_left", "positive_motion": "foot dorsiflexes (toes up)"},
+    {"name": "left_ankle_roll", "parent": "left_ankle_link", "child": "left_foot_link", "origin_m": [0, 0, 0], "axis": [1, 0, 0], "limit_rad": [-0.44, 0.44], "velocity_max_rad_s": 10.0, "torque_max_nm": 50.0, "group": "leg_left", "positive_motion": "foot everts (sole rolls outward)"}
+  ],
+
+  "sensors": [
+    {"name": "imu_torso", "type": "imu", "link": "torso_link", "origin_m": [0, 0, 0.2]},
+    {"name": "camera_head_left", "type": "camera", "link": "head", "origin_m": [0.14, 0.035, 0.14], "look_axis": [1, 0, 0], "fov_y_deg": 60.0},
+    {"name": "camera_head_right", "type": "camera", "link": "head", "origin_m": [0.14, -0.035, 0.14], "look_axis": [1, 0, 0], "fov_y_deg": 60.0},
+    {"name": "foot_contact_left", "type": "foot_contact", "link": "left_foot_link", "origin_m": [0.02, 0, -0.06]},
+    {"name": "foot_contact_right", "type": "foot_contact", "link": "right_foot_link", "origin_m": [0.02, 0, -0.06]}
+  ],
+
+  "validation_rules": {
+    "max_whole_body_com_height_ratio": 0.6,
+    "min_whole_body_com_height_ratio": 0.45,
+    "require_mirror_pairs": true,
+    "forbid_external_meshes": true
+  }
+}
