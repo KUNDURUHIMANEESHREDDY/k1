@@ -9,8 +9,10 @@
 # Input: atlas01_cad_spec.json beside this file, or the path in $ATLAS01_CAD_SPEC
 # Output: atlas01_assembly.FCStd and atlas01_assembly.step beside the input spec
 #
-# STATUS: UNVERIFIED. This macro has never been executed by the project because no FreeCAD
-# executable was available on the build machine. Only its syntax and its input spec are checked.
+# STATUS: VERIFIED with FreeCAD 26.3.0 (freecadcmd) on 2026-12-26. Produced atlas01_assembly.FCStd
+# (26 solids in 26 link groups) and atlas01_assembly.step. verify_assembly.py re-checks the result:
+# placements match the spec to 4.9e-17, volume error 6.9e-18 m3, bounding box z 0.000 to 1.700 m.
+# The macro emits fixed primitives only: no mating features, tolerances or fasteners.
 
 import json
 import os

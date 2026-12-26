@@ -60,7 +60,15 @@ def test_macro_is_valid_python_and_reads_the_generated_spec():
     source = MACRO.read_text(encoding="utf-8")
     ast.parse(source)
     assert "atlas01_cad_spec.json" in source
-    assert "UNVERIFIED" in source.upper(), "the macro must keep its unverified status note"
+    assert "STATUS: VERIFIED with FreeCAD" in source, "the macro must keep its verified status note"
+
+
+def test_freecad_verifier_is_valid_python_and_reports_a_machine_readable_verdict():
+    verifier = MACRO.parent / "verify_assembly.py"
+    source = verifier.read_text(encoding="utf-8")
+    ast.parse(source)
+    assert "ATLAS_CAD_VERIFY" in source
+    assert "flush=True" in source, "FreeCADCmd exits before flushing buffered stdout"
 
 
 def test_macro_covers_every_primitive_shape_used_in_the_spec(spec):

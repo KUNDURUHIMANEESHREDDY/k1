@@ -2,7 +2,7 @@
 
 - config sha256: `ac331e568f0fa810a45ea75f245b14f6f23b745fc20fbd792e83e252e7317cd5`
 - MuJoCo 4.2.0, Python 3.11.9
-- result: **14/14 passed**
+- result: **17/17 passed**
 - status: PROVISIONAL digital prototype. No physical validation. No stability or walking claim.
 
 | Check | Result | Detail |
@@ -21,12 +21,9 @@
 | simulation: passive step probe stays numerically finite | PASS | 500 steps at dt=0.002s; pelvis z 0.900 -> 0.457 m; actuators in model=0 (none expected at this stage) |
 | cad: one solid per visual primitive | PASS | solids=26, expected=26 |
 | cad: specified solid layout spans the target height | PASS | z from 0.0000 to 1.7000 m (height 1.7000 m) |
-
-## Blockers and unverified items
-
-| Item | Status | Detail |
-| --- | --- | --- |
-| FreeCAD macro execution | UNVERIFIED | No FreeCAD executable on this machine. mechanical/cad/atlas01_assembly.FCMacro has never been executed. Its input spec is generated and checked; the macro itself is syntax-checked only. |
+| cad: FreeCAD assembly holds one solid per spec entry with spec placements | PASS | FreeCAD 26.3.0: solids=26/26, link groups=26, placement max error 4.857e-17, volume max error 6.939e-18 |
+| cad: FreeCAD assembly stands on z=0 and reaches the target height | PASS | bbox z 0.0 to 1.7 m, height 1.7 m, xy bbox [-0.12, -0.255] to [0.14, 0.255] |
+| cad: STEP export carries the same volume as the FCStd | PASS | step volume 0.077045978 m3 vs fcstd 0.077045978 m3, step z [0.0, 1.7] |
 
 ## Passive step probe
 

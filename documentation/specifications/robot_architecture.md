@@ -159,4 +159,6 @@ identical, so the two can diverge later without a format change.
 No claim of standing, balance, walking, manipulation or physical safety. The inertia tensors are
 derived from primitive volumes at uniform density. The simulation model has no actuators and no
 controller and falls under gravity when released. The CAD layout has no mating features, tolerances
-or fasteners, and its FreeCAD macro has never been executed.
+or fasteners; links interpenetrate at the joints and no clearance has been checked. The FreeCAD
+assembly (26 solids, z 0.000 to 1.700 m) was verified against the generated spec on FreeCAD 26.3.0
+and is a layout model, not manufacturing-ready engineering.

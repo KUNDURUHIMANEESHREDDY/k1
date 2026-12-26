@@ -81,8 +81,10 @@ The generator emits `mechanical/cad/atlas01_cad_spec.json`: one solid per visual
 4x4 world placement matrix at the zero pose, ground plane at z = 0. `atlas01_assembly.FCMacro`
 consumes it and builds `Part::Feature` objects grouped by link.
 
-Status: the spec is generated, tested and consistent with the FK. The macro has **never been
-executed** because FreeCAD was not installed on the build machine. No STEP export exists.
+Status: verified on FreeCAD 26.3.0. The macro produced `atlas01_assembly.FCStd` (26 solids, 26
+link groups) and `atlas01_assembly.step`. `verify_assembly.py` confirmed placements against the spec
+matrices to 4.9e-17, volumes against the exact primitive formulas to 6.9e-18 m3, and a bounding box
+of z 0.000 to 1.700 m in both files. `scripts/run_foundational_checks.py` re-runs that verifier.
 
 ## DD-10 Actuator sizing from a stated static load case
 

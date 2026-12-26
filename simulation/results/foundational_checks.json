@@ -6,11 +6,46 @@
     "platform": "Windows-10-10.0.26340-SP0",
     "mujoco": "4.2.0",
     "numpy": "2.4.6",
-    "freecad": null
+    "freecad": "C:\\Users\\himan\\AppData\\Local\\Programs\\FreeCAD 26.3\\bin\\freecadcmd.exe",
+    "freecad_result": {
+      "executable": "C:\\Users\\himan\\AppData\\Local\\Programs\\FreeCAD 26.3\\bin\\freecadcmd.exe",
+      "ok": true,
+      "freecad_version": "26.3.0",
+      "verdict": {
+        "bbox_max_m": [
+          0.14,
+          0.255,
+          1.7
+        ],
+        "bbox_min_m": [
+          -0.12,
+          -0.255,
+          0.0
+        ],
+        "errors": [],
+        "expected_solids": 26,
+        "fcstd_present": true,
+        "fcstd_solids": 26,
+        "freecad_version": "26.3.0",
+        "height_m": 1.7,
+        "link_groups": 26,
+        "ok": true,
+        "placement_max_error": 4.85722573273506e-17,
+        "step_bbox_z": [
+          0.0,
+          1.7
+        ],
+        "step_present": true,
+        "step_volume_m3": 0.077045978,
+        "total_volume_m3": 0.077045978,
+        "volume_max_error": 6.938893903907228e-18
+      },
+      "returncode": 0
+    }
   },
   "summary": {
-    "total": 14,
-    "passed": 14,
+    "total": 17,
+    "passed": 17,
     "failed": []
   },
   "checks": [
@@ -83,15 +118,24 @@
       "name": "cad: specified solid layout spans the target height",
       "ok": true,
       "detail": "z from 0.0000 to 1.7000 m (height 1.7000 m)"
-    }
-  ],
-  "blockers": [
+    },
     {
-      "item": "FreeCAD macro execution",
-      "status": "UNVERIFIED",
-      "detail": "No FreeCAD executable on this machine. mechanical/cad/atlas01_assembly.FCMacro has never been executed. Its input spec is generated and checked; the macro itself is syntax-checked only."
+      "name": "cad: FreeCAD assembly holds one solid per spec entry with spec placements",
+      "ok": true,
+      "detail": "FreeCAD 26.3.0: solids=26/26, link groups=26, placement max error 4.857e-17, volume max error 6.939e-18"
+    },
+    {
+      "name": "cad: FreeCAD assembly stands on z=0 and reaches the target height",
+      "ok": true,
+      "detail": "bbox z 0.0 to 1.7 m, height 1.7 m, xy bbox [-0.12, -0.255] to [0.14, 0.255]"
+    },
+    {
+      "name": "cad: STEP export carries the same volume as the FCStd",
+      "ok": true,
+      "detail": "step volume 0.077045978 m3 vs fcstd 0.077045978 m3, step z [0.0, 1.7]"
     }
   ],
+  "blockers": [],
   "simulation_probe": {
     "duration_s": 1.0,
     "steps": 500,

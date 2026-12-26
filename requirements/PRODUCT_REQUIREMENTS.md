@@ -62,10 +62,10 @@ disagree, the config is the source of truth and this document is wrong.
 | Criterion | Result |
 | --- | --- |
 | The structure is defined consistently across config, description and CAD | met, checked by generation drift test |
-| Model loads and passes documented structural and simulation checks | met for config, URDF, MJCF; FreeCAD load is unverified |
+| Model loads and passes documented structural and simulation checks | met for config, URDF, MJCF and the FreeCAD assembly (26 solids, z 0.000 to 1.700 m) |
 | Test suite exists and runs | met, 34 tests |
 | Evidence on disk | `simulation/results/foundational_checks.*`, `documentation/validation/validation_report.md` |
-| Residual blockers reported, not hidden | one: FreeCAD macro unverified |
+| Residual blockers reported, not hidden | none on the build machine; remaining findings are risks, not blockers |
 
 ## 7. Open decisions for the architecture review
 

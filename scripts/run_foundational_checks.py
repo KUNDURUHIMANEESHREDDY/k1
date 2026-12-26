@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,13 +41,74 @@ def record(checks, name, ok, detail=""):
 
 
 def freecad_available():
+    """Locate FreeCAD's console binary: on PATH, or in the standard Windows install roots.
+
+    The winget package installs per user under %LOCALAPPDATA%\\Programs; the installer default is
+    %ProgramFiles%. Both are searched, plus an explicit ATLAS01_FREECAD_CMD override.
+    """
+    override = os.environ.get("ATLAS01_FREECAD_CMD")
+    if override and Path(override).exists():
+        return override
     for exe in ("freecadcmd", "FreeCADCmd", "freecad", "FreeCAD"):
         found = shutil.which(exe)
         if found:
             return found
-    for candidate in Path("C:/Program Files").glob("FreeCAD*/bin/FreeCADCmd.exe"):
-        return str(candidate)
+    roots = [Path(os.environ.get("LOCALAPPDATA", "")) / "Programs", Path("C:/Program Files"),
+             Path("C:/Program Files (x86)")]
+    for root in roots:
+        for candidate in sorted(root.glob("FreeCAD*/bin/freecadcmd.exe")):
+            return str(candidate)
     return None
+
+
+def run_freecad_verification(freecad, checks):
+    """Run mechanical/cad/verify_assembly.py inside FreeCAD and turn its verdict into checks."""
+    script = core.REPO_ROOT / "mechanical" / "cad" / "verify_assembly.py"
+    try:
+        proc = subprocess.run([freecad, str(script)], capture_output=True, text=True, timeout=300)
+    except Exception as exc:
+        record(checks, "cad: FreeCAD verifier ran", False, f"{type(exc).__name__}: {exc}")
+        return {"executable": freecad, "ok": False, "error": str(exc)}
+    output = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    verdict = None
+    for line in output.splitlines():
+        if line.strip().startswith("ATLAS_CAD_VERIFY "):
+            verdict = json.loads(line.strip()[len("ATLAS_CAD_VERIFY "):])
+    if verdict is None:
+        tail = " | ".join(output.strip().splitlines()[-4:])[:400]
+        record(checks, "cad: FreeCAD verifier produced a verdict", False,
+               f"exit={proc.returncode}, no ATLAS_CAD_VERIFY line; tail: {tail}")
+        return {"executable": freecad, "ok": False, "returncode": proc.returncode, "tail": tail}
+
+    version = verdict.get("freecad_version", "?")
+    errors = verdict.get("errors", [])
+    record(checks, "cad: FreeCAD assembly holds one solid per spec entry with spec placements",
+           verdict.get("fcstd_solids") == verdict.get("expected_solids")
+           and verdict.get("link_groups") == verdict.get("expected_solids")
+           and verdict.get("placement_max_error", 1.0) < 1e-6
+           and verdict.get("volume_max_error", 1.0) < 1e-9,
+           f"FreeCAD {version}: solids={verdict.get('fcstd_solids')}/{verdict.get('expected_solids')}, "
+           f"link groups={verdict.get('link_groups')}, placement max error "
+           f"{verdict.get('placement_max_error', float('nan')):.3e}, volume max error "
+           f"{verdict.get('volume_max_error', float('nan')):.3e}")
+    record(checks, "cad: FreeCAD assembly stands on z=0 and reaches the target height",
+           abs(verdict.get("bbox_min_m", [0, 0, 1])[2]) <= 1e-6
+           and abs(verdict.get("height_m", 0.0) - 1.70) <= 5e-3,
+           f"bbox z {verdict.get('bbox_min_m', [None]*3)[2]} to {verdict.get('bbox_max_m', [None]*3)[2]} m, "
+           f"height {verdict.get('height_m')} m, xy bbox "
+           f"{verdict.get('bbox_min_m', [None]*3)[:2]} to {verdict.get('bbox_max_m', [None]*3)[:2]}")
+    if verdict.get("step_present"):
+        record(checks, "cad: STEP export carries the same volume as the FCStd",
+               abs(verdict.get("step_volume_m3", 0.0) - verdict.get("total_volume_m3", 1.0)) < 1e-6,
+               f"step volume {verdict.get('step_volume_m3')} m3 vs fcstd {verdict.get('total_volume_m3')} m3, "
+               f"step z {verdict.get('step_bbox_z')}")
+    if errors:
+        record(checks, "cad: FreeCAD verifier reported no errors", False, "; ".join(errors))
+    if proc.returncode != 0:
+        record(checks, "cad: FreeCAD verifier exited cleanly", False,
+               f"exit={proc.returncode}; {verdict.get('errors')}")
+    return {"executable": freecad, "ok": bool(verdict.get("ok")) and proc.returncode == 0,
+            "freecad_version": version, "verdict": verdict, "returncode": proc.returncode}
 
 
 def compare_fk(model, data, cfg, mujoco, checks, label):
@@ -238,6 +301,7 @@ def main(argv=None):
 
     freecad = freecad_available()
     blockers = []
+    freecad_result = None
     if freecad is None:
         blockers.append({
             "item": "FreeCAD macro execution",
@@ -246,6 +310,15 @@ def main(argv=None):
                       "never been executed. Its input spec is generated and checked; the macro itself is "
                       "syntax-checked only.",
         })
+    else:
+        freecad_result = run_freecad_verification(freecad, checks)
+        if not freecad_result.get("ok"):
+            blockers.append({
+                "item": "FreeCAD macro execution",
+                "status": "FAILED",
+                "detail": f"FreeCAD at {freecad} ran the verifier but did not pass: "
+                          f"{freecad_result.get('verdict', {}).get('errors', freecad_result.get('error', freecad_result.get('tail')))}",
+            })
 
     failed = [c for c in checks if not c["ok"]]
     evidence = {
@@ -257,6 +330,7 @@ def main(argv=None):
             "mujoco": mujoco.__version__,
             "numpy": np.__version__,
             "freecad": freecad,
+            "freecad_result": freecad_result,
         },
         "summary": {"total": len(checks), "passed": len(checks) - len(failed), "failed": [c["name"] for c in failed]},
         "checks": checks,

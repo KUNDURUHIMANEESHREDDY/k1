@@ -19,7 +19,7 @@ measured or physically tested.
 | Masses, inertias and joint limits are correct for a real robot | **Not proven** | all provisional estimates |
 | The robot stands, balances or walks | **Not claimed** | no controller exists in this release |
 | The CAD assembly is manufacturable | **Not claimed** | primitives at zero pose, no mating features |
-| The FreeCAD macro runs | **Unverified** | FreeCAD was not installed on the build machine |
+| The FreeCAD macro runs, builds 26 solids and exports STEP | Proven | `simulation/results/foundational_checks.json` (FreeCAD 26.3.0), `mechanical/cad/verify_assembly.py` |
 | Any actuator or sensor has been selected from a supplier | **Not claimed** | torque values are sizing targets from a stated static load case |
 
 ## Quick start
@@ -28,8 +28,8 @@ measured or physically tested.
 python scripts/validate_config.py            # 15/15 structural checks on the canonical config
 python scripts/generate_models.py            # regenerate URDF, MJCF, CAD spec from the config
 python scripts/generate_models.py --check    # fail if generated files drifted from the config
-python -m pytest -q                          # 38 tests
-python scripts/run_foundational_checks.py    # MuJoCo evidence, writes simulation/results/
+python -m pytest -q                          # 39 tests
+python scripts/run_foundational_checks.py    # 17/17 checks including FreeCAD, writes simulation/results/
 ```
 
 Inspect the robot in MuJoCo:
@@ -45,19 +45,19 @@ The model has no actuators or controller. It will collapse under gravity. That i
 | Document | What it answers |
 | --- | --- |
 | `documentation/specifications/robot_architecture.md` | Kinematic tree, frames, vertical ledger, mass split, DOF rationale, sensors |
-| `documentation/specifications/build_and_run.md` | Install, run, regenerate, troubleshoot, verify the FreeCAD step |
+| `documentation/specifications/build_and_run.md` | Install, run, regenerate, troubleshoot, run the FreeCAD macro and verifier |
 | `documentation/validation/validation_report.md` | Generated: every check, every joint, every link mass, actuator margins |
 | `requirements/PRODUCT_REQUIREMENTS.md` | Design targets, scope, non-goals, **open decisions A1-A5 for review** |
 | `requirements/DESIGN_DECISIONS.md` | Twelve decisions and what each one costs |
 | `requirements/RISK_REGISTER.md` | Fourteen risks with severity and current mitigation |
-| `simulation/results/foundational_checks.md` | Generated: what actually ran, with the one blocker |
+| `simulation/results/foundational_checks.md` | Generated: what actually ran, check by check |
 
 ## Repository map
 
 ```
 requirements/            product requirements, design decisions, risk register
   atlas01_config.json    THE single source of truth for every robot parameter
-mechanical/cad/          FreeCAD macro + generated solid placement spec
+mechanical/cad/          FreeCAD macro, verifier, generated spec, FCStd and STEP output
 robot-description/       generated URDF (xacro and meshes deliberately absent, see its README)
 simulation/mujoco/       generated MJCF
 simulation/results/      foundational check evidence
@@ -76,6 +76,17 @@ the CAD spec are generated from it, carry a sha256 of the config they came from,
 drift by the test suite. If a number is wrong, it is wrong in one place and everything downstream
 changes with it.
 
+## Awaiting the architecture review
+
+The 25-DoF allocation (12 legs + 10 arms + 1 waist + 2 neck) is a proposal, not a settled decision.
+`requirements/PRODUCT_REQUIREMENTS.md` lists the alternatives with their cost: a wrist pitch per arm
+(27 DoF, full tool pose), waist pitch and roll (27 DoF, crouch), a third neck DoF, grippers, a toe
+joint. Changing any of them is a config edit plus `generate_models.py`; nothing in the generator or
+the validator is hard-coded to the current allocation.
+
 ## Next task
 
-Day 2 starts with MuJoCo actuators and a standing controller, not with more geometry.
+Day 2 starts with MuJoCo actuators and a standing controller, not with more geometry. Three things
+need a decision first: the DoF allocation (A1-A5), the actuator model (kp/kv, gear ratio, armature,
+damping) that turns `torque_max_nm` into MJCF actuators, and the standing target to test against
+(pelvis height 0.900 m).

@@ -3,7 +3,7 @@
 | Path | Contents |
 | --- | --- |
 | `mujoco/atlas01.xml` | Generated MuJoCo model: 27 bodies, 53 geoms, 25 hinge joints, 1 free joint, no actuators |
-| `results/foundational_checks.json` | Machine-readable record of the Day 1 checks, with environment versions |
+| `results/foundational_checks.json` | Machine-readable record of the Day 1 checks, with environment versions and the FreeCAD verifier verdict |
 | `results/foundational_checks.md` | Same checks as a table, plus the passive step probe and the blocker list |
 | `results/validation_summary.json` | Output of `scripts/validate_config.py --json` |
 
@@ -24,8 +24,9 @@
 ## What the results do and do not show
 
 The evidence files record what actually ran: both descriptions compile, they agree with the
-independent forward kinematics, limits and masses round-trip, the CAD spec matches the FK, and the
-model steps 500 times without numerical failure.
+independent forward kinematics, limits and masses round-trip, the CAD spec matches the FK, the
+FreeCAD assembly reproduces that layout (26 solids, z 0.000 to 1.700 m, checked inside FreeCAD 26.3.0),
+and the model steps 500 times without numerical failure.
 
 They do **not** show that the robot stands, balances or walks. A simulation is not physical
 validation.

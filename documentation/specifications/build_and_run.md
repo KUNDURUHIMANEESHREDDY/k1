@@ -2,7 +2,7 @@
 
 Status: v0.1-alpha digital prototype. Nothing in this tree has been manufactured or physically
 tested. Everything below was run on the build machine (Windows 10, Python 3.11.9, MuJoCo 4.2.0,
-numpy 2.4.6, pytest 9.2.0); the one exception is the FreeCAD macro, marked UNVERIFIED.
+numpy 2.4.6, pytest 9.2.0, FreeCAD 26.3.0).
 
 ## 1. Prerequisites
 
@@ -12,7 +12,7 @@ numpy 2.4.6, pytest 9.2.0); the one exception is the FreeCAD macro, marked UNVER
 | MuJoCo (`mujoco`) | 4.2.0 | model load, FK cross-check, passive step probe | yes |
 | numpy | 2.4.6 | geometry and inertia maths | yes |
 | pytest | 9.2.0 | `tests/` | yes |
-| FreeCAD | any 0.20+ | running `mechanical/cad/atlas01_assembly.FCMacro` | **no** |
+| FreeCAD | 26.3.0 | `mechanical/cad/atlas01_assembly.FCMacro` and `verify_assembly.py` | yes, installed per user at `%LOCALAPPDATA%\Programs\FreeCAD 26.3\bin\freecadcmd.exe` |
 | git | 2.56.1 | history | yes |
 
 Install Python dependencies:
@@ -56,14 +56,14 @@ test suite regenerates and compares bytes, so a hand edit fails the build.
 python -m pytest -q
 ```
 
-Expected: `38 passed`. Coverage:
+Expected: `39 passed`. Coverage:
 
 | File | What it pins |
 | --- | --- |
 | `tests/test_config.py` | all structural checks, 25-DoF allocation, tree shape, mirror rule, camera clearance, torque floor, no-validation-claim wording |
 | `tests/test_kinematics.py` | height 1.7000 m, derived root height 0.900 m, joint chain landmarks, left/right geometry mirror, COM inside the foot support, upright zero pose |
 | `tests/test_models.py` | regeneration drift, URDF link/joint/limit/effort/velocity fidelity, positive-definite inertias, no `<mesh>`, MuJoCo compile of both files to the same 25-DoF mechanism, FK parity at 1e-9, camera look direction and 70 mm baseline, sensor presence in MJCF only, passive stepping |
-| `tests/test_cad_spec.py` | one solid per visual primitive, rigid placements, ground plane at z = 0 and height 1.70 m, macro is valid Python, macro keeps its UNVERIFIED note |
+| `tests/test_cad_spec.py` | one solid per visual primitive, rigid placements, ground plane at z = 0 and height 1.70 m, macro and FreeCAD verifier are valid Python, macro keeps its verified-status note, verifier emits a machine-readable verdict |
 
 `pytest.ini` sets `testpaths = tests` so the suite does not collect the earlier `robs/` code.
 
@@ -73,7 +73,7 @@ Expected: `38 passed`. Coverage:
 python scripts/run_foundational_checks.py
 ```
 
-Expected: `14/14 checks passed, 1 blocker(s)`. It writes
+Expected: `17/17 checks passed, 0 blocker(s)`. It writes
 `simulation/results/foundational_checks.json` and `.md`. Checks include:
 
 - config validation and artefact drift
@@ -83,8 +83,13 @@ Expected: `14/14 checks passed, 1 blocker(s)`. It writes
 - hinge ranges and link masses equal the config (max error 0)
 - 500 passive steps at dt = 0.002 s stay numerically finite
 - the CAD spec spans z 0.0000 to 1.7000 m
+- when FreeCAD is found: `verify_assembly.py` runs inside `freecadcmd` and confirms the FCStd holds
+  26 solids with spec placements, spans z 0.000 to 1.700 m, and its STEP export carries the same
+  volume (FreeCAD 26.3.0: placement error 4.9e-17, volume error 6.9e-18 m3)
 
-The blocker is the FreeCAD step below. It is reported, not hidden.
+If FreeCAD cannot be found, the script reports it as a blocker instead of skipping silently. It
+searches `ATLAS01_FREECAD_CMD`, then `PATH`, then `%LOCALAPPDATA%\Programs\FreeCAD*\bin`,
+`C:/Program Files/FreeCAD*\bin` and `C:/Program Files (x86)/FreeCAD*\bin`.
 
 ## 6. Look at the model in MuJoCo
 
@@ -105,26 +110,33 @@ The URDF attaches `pelvis` to a `world` link through a URDF `floating` joint, wh
 as a free joint. MuJoCo does not apply the standing height for you in the URDF path; the body
 sits at z = 0 until the simulator places it.
 
-## 7. Run the CAD macro (UNVERIFIED on the build machine)
+## 7. Run and verify the CAD macro (verified on FreeCAD 26.3.0)
 
-FreeCAD was not installed when this release was produced, so the macro has only been syntax-checked
-(`ast.parse`) and its input spec has been validated against the FK. To verify it on a machine with
-FreeCAD:
+FreeCAD 26.3 was installed on the build machine with `winget install -e --id FreeCAD.FreeCAD`
+(per user, no admin). Run the macro and the verifier:
 
 ```bash
-freecadcmd mechanical/cad/atlas01_assembly.FCMacro
+freecadcmd mechanical/cad/atlas01_assembly.FCMacro   # writes FCStd + STEP
+freecadcmd mechanical/cad/verify_assembly.py          # prints ATLAS_CAD_VERIFY {...}, exit 0/1
 ```
 
-or open the macro in the FreeCAD macro editor and run it. It reads `atlas01_cad_spec.json` from its
-own directory (or from `$ATLAS01_CAD_SPEC`), builds one `Part::Feature` per primitive grouped by
-link, then writes beside the spec:
+The macro reads `atlas01_cad_spec.json` from its own directory (or from `$ATLAS01_CAD_SPEC`), builds
+one `Part::Feature` per primitive grouped by link, and writes beside the spec:
 
-- `atlas01_assembly.FCStd`
-- `atlas01_assembly.step` (optional; a failed export prints a warning and does not fail the run)
+- `atlas01_assembly.FCStd` (20.9 KB)
+- `atlas01_assembly.step` (69.4 KB, 1775 entities)
 
-Verify when it runs: 26 solids, bounding box z 0.000 to 1.700 m, and see-through gaps between links
-expected (the layout is unlinked primitives, not a fused assembly). Then change the macro header
-from UNVERIFIED to the FreeCAD version used.
+Result on FreeCAD 26.3.0: 26 solids in 26 link groups, placement error 4.9e-17 against the spec
+matrices, volume error 6.9e-18 m3 against the exact primitive formulas, bounding box x -0.120 to
+0.140, y -0.255 to 0.255, z 0.000 to 1.700 m, STEP volume identical to the FCStd. `scripts/run_foundational_checks.py`
+re-runs the verifier every time it is invoked.
+
+Two FreeCAD 26.3 details worth remembering: `obj.Shape.BoundBox` is already global (the Shape
+carries the Placement, so transforming it again doubles the offset), and FreeCADCmd exits on
+`SystemExit` before Python flushes stdout, so the verdict line uses `flush=True`.
+
+The CAD is still a layout only: see-through gaps and interpenetration at the joints are expected
+because the solids are unlinked primitives, not a fused assembly.
 
 ## 8. Changing a number
 
@@ -145,6 +157,8 @@ config, not in the script that enforces it.
 | `stale (regenerate)` from `--check` | The config changed and the generated files did not. Run `generate_models.py` |
 | `URDF load is welded to world` / `nq=25` | The virtual `world` link or the floating joint was removed from the URDF. Restore both |
 | MuJoCo XML parse error on the URDF | An XML comment gained a `--` inside it, or a tag was left unclosed. Regenerate rather than patch |
+| `ATLAS_CAD_VERIFY` line missing from FreeCAD output | stdout was not flushed before `sys.exit`. Use `flush=True` on the print |
+| FreeCAD not found by the check run | Install via winget or set `ATLAS01_FREECAD_CMD` to `freecadcmd.exe` |
 | `pytest` collects `robs/` tests | `pytest.ini` was deleted. Restore `testpaths = tests` |
 | `ModuleNotFoundError: atlas_core` | Run pytest from the repo root; `tests/conftest.py` adds `scripts/` to the path |
 
