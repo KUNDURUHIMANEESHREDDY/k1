@@ -267,7 +267,7 @@ def main(argv=None):
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "foundational_checks.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "foundational_checks.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     lines = ["# ATLAS-01 foundational checks (Day 1)", "",
              f"- config sha256: `{sha}`",
@@ -282,7 +282,7 @@ def main(argv=None):
         for b in blockers:
             lines.append(f"| {b['item']} | {b['status']} | {b['detail']} |")
     lines += ["", "## Passive step probe", "", "```json", json.dumps(probe, indent=2), "```", ""]
-    (out_dir / "foundational_checks.md").write_text("\n".join(lines), encoding="utf-8")
+    (out_dir / "foundational_checks.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
     for check in checks:
         print(f"[{'PASS' if check['ok'] else 'FAIL'}] {check['name']}")

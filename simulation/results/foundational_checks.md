@@ -43,3 +43,4 @@
   "interpretation": "Passive model, no controller, no actuators. Motion after release is unconstrained collapse and is expected. This probe only shows the physics steps without numerical failure. It is NOT a stability, balance or walking result."
 }
 ```
+
