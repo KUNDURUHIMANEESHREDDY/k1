@@ -143,3 +143,27 @@ def test_model_steps_without_numerical_failure(mjcf_model):
     for _ in range(250):
         mujoco.mj_step(mjcf_model, data)
     assert np.all(np.isfinite(data.qpos)) and np.all(np.isfinite(data.qvel))
+
+def test_head_cameras_look_forward_and_sit_in_front_of_the_head(mjcf_model):
+    """MuJoCo cameras look along their own -Z; the config says +X in the head frame."""
+    data = mujoco.MjData(mjcf_model)
+    mujoco.mj_resetData(mjcf_model, data)
+    mujoco.mj_forward(mjcf_model, data)
+    cameras = [i for i in range(mjcf_model.ncam)]
+    assert len(cameras) == 2
+    look = []
+    for cam in cameras:
+        direction = data.cam_xmat[cam].reshape(3, 3) @ np.array([0.0, 0.0, -1.0])
+        assert np.allclose(direction, [1.0, 0.0, 0.0], atol=1e-9), mujoco.mj_id2name(
+            mjcf_model, mujoco.mjtObj.mjOBJ_CAMERA, cam)
+        look.append(data.cam_xpos[cam])
+    assert look[0][2] == pytest.approx(look[1][2], abs=1e-9), "stereo pair is not level"
+    assert abs(look[0][1] - look[1][1]) == pytest.approx(0.070, abs=1e-9), "stereo baseline drifted"
+    # head sphere centre x = 0.01 m, radius 0.12 m -> shell at x = 0.13 m in world coordinates
+    assert look[0][0] > 0.13 + 0.005, "cameras sit inside the head sphere"
+
+
+def test_sensors_are_present_in_the_mjcf_and_not_the_urdf(mjcf_model, urdf_model):
+    assert mjcf_model.ncam == 2
+    assert mjcf_model.nsensor == 4, "expected acc, gyro and two foot contact sensors"
+    assert urdf_model.ncam == 0 and urdf_model.nsensor == 0

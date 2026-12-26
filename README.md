@@ -28,7 +28,7 @@ measured or physically tested.
 python scripts/validate_config.py            # 15/15 structural checks on the canonical config
 python scripts/generate_models.py            # regenerate URDF, MJCF, CAD spec from the config
 python scripts/generate_models.py --check    # fail if generated files drifted from the config
-python -m pytest -q                          # 36 tests
+python -m pytest -q                          # 38 tests
 python scripts/run_foundational_checks.py    # MuJoCo evidence, writes simulation/results/
 ```
 

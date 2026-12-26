@@ -56,13 +56,13 @@ test suite regenerates and compares bytes, so a hand edit fails the build.
 python -m pytest -q
 ```
 
-Expected: `36 passed`. Coverage:
+Expected: `38 passed`. Coverage:
 
 | File | What it pins |
 | --- | --- |
 | `tests/test_config.py` | all structural checks, 25-DoF allocation, tree shape, mirror rule, camera clearance, torque floor, no-validation-claim wording |
 | `tests/test_kinematics.py` | height 1.7000 m, derived root height 0.900 m, joint chain landmarks, left/right geometry mirror, COM inside the foot support, upright zero pose |
-| `tests/test_models.py` | regeneration drift, URDF link/joint/limit/effort/velocity fidelity, positive-definite inertias, no `<mesh>`, MuJoCo compile of both files to the same 25-DoF mechanism, FK parity at 1e-9, passive stepping |
+| `tests/test_models.py` | regeneration drift, URDF link/joint/limit/effort/velocity fidelity, positive-definite inertias, no `<mesh>`, MuJoCo compile of both files to the same 25-DoF mechanism, FK parity at 1e-9, camera look direction and 70 mm baseline, sensor presence in MJCF only, passive stepping |
 | `tests/test_cad_spec.py` | one solid per visual primitive, rigid placements, ground plane at z = 0 and height 1.70 m, macro is valid Python, macro keeps its UNVERIFIED note |
 
 `pytest.ini` sets `testpaths = tests` so the suite does not collect the earlier `robs/` code.
