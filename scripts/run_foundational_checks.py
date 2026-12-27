@@ -6,7 +6,7 @@ Runs the checks that a Day 1 exit condition actually depends on:
   - the MJCF and the URDF both compile in MuJoCo with the same topology
   - MuJoCo forward kinematics agrees with the independent FK in atlas_core
   - joint limits and link masses agree between config and both models
-  - a passive simulation step probe runs without numerical failure
+  - a zero-control simulation step probe runs without numerical failure
   - the CAD spec covers every visual solid
 
 Writes simulation/results/foundational_checks.json and .md. Exit 0 = all pass.
@@ -177,39 +177,46 @@ def compare_masses(model, cfg, mujoco, checks, label):
 
 
 def probe_simulation(model, mujoco, cfg, checks):
-    """Passive step probe. There is no controller in this release, so a fall is expected."""
+    """Zero-control step probe. Actuators exist but are unpowered; a fall is expected."""
+    expected_actuators = len(cfg["joints"])
     data = mujoco.MjData(model)
     mujoco.mj_resetData(model, data)
     mujoco.mj_forward(model, data)
+    data.ctrl[:] = 0.0
     start_height = float(data.xpos[1][2])
     period = 1.0
     steps = int(round(period / model.opt.timestep))
     finite = True
     for _ in range(steps):
+        data.ctrl[:] = 0.0
         mujoco.mj_step(model, data)
         if not (np.all(np.isfinite(data.qpos)) and np.all(np.isfinite(data.qvel))):
             finite = False
             break
     end_height = float(data.xpos[1][2])
     ncon = int(data.ncon)
+    ctrl_abs_max = float(np.max(np.abs(data.ctrl))) if model.nu else 0.0
     probe = {
         "duration_s": period,
         "steps": steps,
         "timestep_s": float(model.opt.timestep),
         "actuators": int(model.nu),
+        "control_abs_max": ctrl_abs_max,
         "finite_state": finite,
         "pelvis_height_start_m": start_height,
         "pelvis_height_end_m": end_height,
         "contacts_at_end": ncon,
         "interpretation": (
-            "Passive model, no controller, no actuators. Motion after release is unconstrained "
-            "collapse and is expected. This probe only shows the physics steps without numerical "
+            "Zero-control unpowered probe: the model carries one torque motor per hinge joint, all "
+            "held at zero control, and no controller. Motion after release is unconstrained collapse "
+            "under gravity and is expected. This probe only shows the physics steps without numerical "
             "failure. It is NOT a stability, balance or walking result."
         ),
     }
-    record(checks, "simulation: passive step probe stays numerically finite", finite and (model.nu == 0),
+    record(checks, "simulation: zero-control unpowered step probe stays numerically finite",
+           finite and (model.nu == expected_actuators) and ctrl_abs_max == 0.0,
            f"{steps} steps at dt={model.opt.timestep}s; pelvis z {start_height:.3f} -> {end_height:.3f} m; "
-           f"actuators in model={model.nu} (none expected at this stage)")
+           f"actuators in model={model.nu} (expected {expected_actuators}, control held at zero; collapse expected)")
     return probe
 
 

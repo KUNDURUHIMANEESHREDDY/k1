@@ -1,8 +1,8 @@
 {
   "config": "C:\\Users\\himan\\Downloads\\robs\\requirements\\atlas01_config.json",
-  "config_sha256": "ac331e568f0fa810a45ea75f245b14f6f23b745fc20fbd792e83e252e7317cd5",
-  "checks_total": 15,
-  "checks_passed": 15,
+  "config_sha256": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+  "checks_total": 16,
+  "checks_passed": 16,
   "passed": true,
   "checks": [
     {
@@ -64,6 +64,11 @@
       "name": "actuators: declared torque exceeds the static load case with margin",
       "ok": true,
       "detail": "25 joints sized against a static load case; margins range 1.00x to 24.00x"
+    },
+    {
+      "name": "actuation: config torque motor and joint impedance parameters cover every joint",
+      "ok": true,
+      "detail": "25 joints covered exactly once; all gains, armature and damping finite and positive; gear_ratio=1.0, status=PROVISIONAL_ASSUMED_ACTUATOR_PARAMETERS, source=ASSUMED_CONTROL_DESIGN_PLACEHOLDER_NOT_SUPPLIER_DATA"
     },
     {
       "name": "sensors: every sensor references a known link and type",

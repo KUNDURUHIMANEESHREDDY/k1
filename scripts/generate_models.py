@@ -144,18 +144,26 @@ def _mjcf_geom(prim, link_name, role, indent):
     return f"{indent}<geom {' '.join(attrs)}/>"
 
 
+def _mjcf_joint(joint, indent):
+    """Emit one hinge joint with its config-driven damping and armature."""
+    actuation = ACTUATION_GLOBAL["joints"][joint["name"]]
+    lower, upper = joint["limit_rad"]
+    axis = " ".join(num(v) for v in joint["axis"])
+    return (
+        f"{indent}<joint name=\"{joint['name']}\" type=\"hinge\" axis=\"{axis}\" "
+        f"range=\"{num(lower)} {num(upper)}\" "
+        f"damping=\"{num(actuation['damping_nms_per_rad'])}\" "
+        f"armature=\"{num(actuation['armature_kg_m2'])}\"/>"
+    )
+
+
 def _mjcf_body(link, children, joints_to_child, indent="    "):
     """Emit a link body together with the joint that produces it and its descendants."""
     name = link["name"]
     inertial = core.link_inertial(link)
     lines = [f"{indent}<body name=\"{name}\">"]
     for joint in joints_to_child.get(name, []):
-        lower, upper = joint["limit_rad"]
-        axis = " ".join(num(v) for v in joint["axis"])
-        lines.append(
-            f"{indent}  <joint name=\"{joint['name']}\" type=\"hinge\" axis=\"{axis}\" "
-            f"range=\"{num(lower)} {num(upper)}\"/>"
-        )
+        lines.append(_mjcf_joint(joint, indent + "  "))
     com = " ".join(num(v) for v in inertial["com_m"])
     m = inertial["inertia_kg_m2"]
     full = " ".join(num(v, 8) for v in (m[0, 0], m[1, 1], m[2, 2], m[0, 1], m[0, 2], m[1, 2]))
@@ -183,12 +191,7 @@ def _mjcf_child_body(link, indent):
     inertial = core.link_inertial(link)
     lines = []
     for joint in joints_to_child_global.get(name, []):
-        lower, upper = joint["limit_rad"]
-        axis = " ".join(num(v) for v in joint["axis"])
-        lines.append(
-            f"{indent}<joint name=\"{joint['name']}\" type=\"hinge\" axis=\"{axis}\" "
-            f"range=\"{num(lower)} {num(upper)}\"/>"
-        )
+        lines.append(_mjcf_joint(joint, indent))
     com = " ".join(num(v) for v in inertial["com_m"])
     m = inertial["inertia_kg_m2"]
     full = " ".join(num(v, 8) for v in (m[0, 0], m[1, 1], m[2, 2], m[0, 1], m[0, 2], m[1, 2]))
@@ -234,10 +237,11 @@ link_map_global = {}
 children_global = {}
 joints_to_child_global = {}
 SENSORS_BY_LINK = {}
+ACTUATION_GLOBAL = {"gear_ratio": 1.0, "joints": {}}
 
 
 def generate_mjcf(cfg, sha):
-    global link_map_global, children_global, joints_to_child_global, SENSORS_BY_LINK
+    global link_map_global, children_global, joints_to_child_global, SENSORS_BY_LINK, ACTUATION_GLOBAL
     link_map_global = core.link_map(cfg)
     children_global = core.joints_by_parent(cfg)
     joints_to_child_global = {}
@@ -246,6 +250,7 @@ def generate_mjcf(cfg, sha):
     SENSORS_BY_LINK = {}
     for sensor in cfg["sensors"]:
         SENSORS_BY_LINK.setdefault(sensor["link"], []).append(sensor)
+    ACTUATION_GLOBAL = cfg["actuation"]
 
     sim = cfg["simulation_defaults"]
     root_name = cfg["frames"]["root_link"]
@@ -297,6 +302,15 @@ def generate_mjcf(cfg, sha):
         elif sensor["type"] == "foot_contact":
             lines.append(f"    <touch name=\"{sensor['name']}\" site=\"{sensor['name']}_site\"/>")
     lines.append("  </sensor>")
+    lines.append("  <actuator>")
+    gear = num(ACTUATION_GLOBAL["gear_ratio"])
+    for joint in cfg["joints"]:
+        torque = num(joint["torque_max_nm"])
+        lines.append(
+            f"    <motor name=\"{joint['name']}_actuator\" joint=\"{joint['name']}\" "
+            f"gear=\"{gear}\" ctrlrange=\"-{torque} {torque}\" forcerange=\"-{torque} {torque}\"/>"
+        )
+    lines.append("  </actuator>")
     lines.append("</mujoco>")
     return "\n".join(lines) + "\n"
 

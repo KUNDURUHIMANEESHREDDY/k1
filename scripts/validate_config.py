@@ -27,6 +27,7 @@ REQUIRED_TOP_LEVEL = (
     "frames",
     "simulation_defaults",
     "torque_justification",
+    "actuation",
     "links",
     "joints",
     "sensors",
@@ -46,6 +47,13 @@ REQUIRED_JOINT_KEYS = (
     "velocity_max_rad_s",
     "torque_max_nm",
     "group",
+)
+
+ACTUATION_JOINT_KEYS = (
+    "kp_nm_per_rad",
+    "kv_nms_per_rad",
+    "armature_kg_m2",
+    "damping_nms_per_rad",
 )
 
 
@@ -293,6 +301,46 @@ def check_torque(cfg):
     return result("actuators: declared torque exceeds the static load case with margin", ok, detail)
 
 
+def check_actuation(cfg):
+    actuation = cfg.get("actuation", {})
+    joint_names = [joint["name"] for joint in cfg["joints"]]
+    entries = actuation.get("joints", {})
+    issues = []
+    missing_labels = [
+        key for key in ("status", "source")
+        if not str(actuation.get(key, "")).strip()
+    ]
+    if missing_labels:
+        issues.append(f"missing labels={missing_labels}")
+    gear = actuation.get("gear_ratio")
+    if isinstance(gear, bool) or not isinstance(gear, (int, float)) or not math.isfinite(gear) or gear <= 0:
+        issues.append(f"gear_ratio must be finite and > 0 (got {gear!r})")
+    missing_joints = [name for name in joint_names if name not in entries]
+    unknown_joints = sorted(set(entries) - set(joint_names))
+    if missing_joints:
+        issues.append(f"joints without actuation={missing_joints}")
+    if unknown_joints:
+        issues.append(f"unknown joints={unknown_joints}")
+    for name in sorted(set(entries) & set(joint_names)):
+        entry = entries[name]
+        if not isinstance(entry, dict):
+            issues.append(f"{name}: entry is not an object")
+            continue
+        for key in ACTUATION_JOINT_KEYS:
+            if key not in entry:
+                issues.append(f"{name}: missing {key}")
+                continue
+            value = entry[key]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                issues.append(f"{name}: {key} must be finite and positive (got {value!r})")
+    ok = not issues
+    detail = "; ".join(issues) if issues else (
+        f"{len(joint_names)} joints covered exactly once; all gains, armature and damping finite and positive; "
+        f"gear_ratio={gear}, status={actuation.get('status')}, source={actuation.get('source')}"
+    )
+    return result("actuation: config torque motor and joint impedance parameters cover every joint", ok, detail)
+
+
 def check_sensors(cfg):
     links = core.link_map(cfg)
     issues = []
@@ -357,6 +405,7 @@ def run_all(cfg):
     if cfg["validation_rules"].get("require_mirror_pairs", True):
         checks.append(check_mirror(cfg))
     checks.append(check_torque(cfg))
+    checks.append(check_actuation(cfg))
     checks.append(check_sensors(cfg))
     checks.append(check_camera_clearance(cfg))
     checks.append(check_claims(cfg))

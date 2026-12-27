@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/run_foundational_checks.py",
-  "config_sha256": "ac331e568f0fa810a45ea75f245b14f6f23b745fc20fbd792e83e252e7317cd5",
+  "config_sha256": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
   "environment": {
     "python": "3.11.9",
     "platform": "Windows-10-10.0.26340-SP0",
@@ -52,7 +52,7 @@
     {
       "name": "config: structural validation passes",
       "ok": true,
-      "detail": "15/15 checks passed"
+      "detail": "16/16 checks passed"
     },
     {
       "name": "generated artefacts are in sync with the canonical config",
@@ -105,9 +105,9 @@
       "detail": "total 47.3000 kg (config 47.3000 kg), max link error 0.000e+00 kg ()"
     },
     {
-      "name": "simulation: passive step probe stays numerically finite",
+      "name": "simulation: zero-control unpowered step probe stays numerically finite",
       "ok": true,
-      "detail": "500 steps at dt=0.002s; pelvis z 0.900 -> 0.457 m; actuators in model=0 (none expected at this stage)"
+      "detail": "500 steps at dt=0.002s; pelvis z 0.900 -> 0.719 m; actuators in model=25 (expected 25, control held at zero; collapse expected)"
     },
     {
       "name": "cad: one solid per visual primitive",
@@ -140,12 +140,13 @@
     "duration_s": 1.0,
     "steps": 500,
     "timestep_s": 0.002,
-    "actuators": 0,
+    "actuators": 25,
+    "control_abs_max": 0.0,
     "finite_state": true,
     "pelvis_height_start_m": 0.9,
-    "pelvis_height_end_m": 0.45668666386908263,
-    "contacts_at_end": 29,
-    "interpretation": "Passive model, no controller, no actuators. Motion after release is unconstrained collapse and is expected. This probe only shows the physics steps without numerical failure. It is NOT a stability, balance or walking result."
+    "pelvis_height_end_m": 0.7190414197646832,
+    "contacts_at_end": 22,
+    "interpretation": "Zero-control unpowered probe: the model carries one torque motor per hinge joint, all held at zero control, and no controller. Motion after release is unconstrained collapse under gravity and is expected. This probe only shows the physics steps without numerical failure. It is NOT a stability, balance or walking result."
   },
   "cad_spec": {
     "solids": 26,

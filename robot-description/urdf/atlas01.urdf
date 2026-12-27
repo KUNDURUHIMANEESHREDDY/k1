@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- GENERATED FILE - DO NOT EDIT. Source: requirements/atlas01_config.json sha256=ac331e568f0fa810a45ea75f245b14f6f23b745fc20fbd792e83e252e7317cd5 -->
+<!-- GENERATED FILE - DO NOT EDIT. Source: requirements/atlas01_config.json sha256=83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8 -->
 <!-- Zero pose: standing. Units: m, kg, rad. Status: PROVISIONAL_DIGITAL_PROTOTYPE. -->
 <robot name="atlas01">
   <!-- URDF has no floating base. The root link is attached to a virtual world link by a

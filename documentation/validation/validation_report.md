@@ -1,8 +1,8 @@
 # ATLAS-01 configuration validation report
 
-- Config: `requirements/atlas01_config.json` sha256 `ac331e568f0fa810a45ea75f245b14f6f23b745fc20fbd792e83e252e7317cd5`
+- Config: `requirements/atlas01_config.json` sha256 `83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8`
 - Status: `PROVISIONAL_DIGITAL_PROTOTYPE` - Digital engineering model. Not physically validated. Not manufacturing-ready.
-- Checks passed: **15/15**
+- Checks passed: **16/16**
 
 This report proves internal consistency of the canonical configuration.
 It is not a physical validation.
@@ -23,6 +23,7 @@ It is not a physical validation.
 | mass: whole-body centre of mass inside the expected band | PASS | com_ratio=0.508, allowed=0.45-0.6, com_height=0.8643 m, com_xy=(0.0021, 0.0000) m |
 | symmetry: left/right mirror pairs match the mirror rule | PASS | 11 joint pairs and their links verified |
 | actuators: declared torque exceeds the static load case with margin | PASS | 25 joints sized against a static load case; margins range 1.00x to 24.00x |
+| actuation: config torque motor and joint impedance parameters cover every joint | PASS | 25 joints covered exactly once; all gains, armature and damping finite and positive; gear_ratio=1.0, status=PROVISIONAL_ASSUMED_ACTUATOR_PARAMETERS, source=ASSUMED_CONTROL_DESIGN_PLACEHOLDER_NOT_SUPPLIER_DATA |
 | sensors: every sensor references a known link and type | PASS | 5 sensors declared |
 | sensors: camera origins clear their own link geometry | PASS | 2 cameras clear of their link primitives |
 | claims: config asserts provisional status only | PASS | status=PROVISIONAL_DIGITAL_PROTOTYPE, offending_fields=[] |
