@@ -1,0 +1,80 @@
+{
+  "generated_by": "experiments/runner/runner.py",
+  "mission": "Mission 004 Task 5 nominal experiment runner",
+  "non_claims": "A simulation is not physical validation.",
+  "config_sha256": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+  "model_path": "simulation/mujoco/atlas01.xml",
+  "family": "nominal",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26340-SP0",
+    "mujoco": "4.2.0",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2"
+  },
+  "simulation": {
+    "duration_s": 10.0,
+    "timestep_s": 0.002,
+    "planned_steps": 5000,
+    "evaluation_window_s": [
+      2.0,
+      10.0
+    ],
+    "nominal_pelvis_height_m": 0.9000000000000001,
+    "controller": "joint-space PD standing controller; zero-pose target clamped to limits, target rate-limited by configured velocity limit, torque clipped to configured torque_max_nm, velocity-limit torque guard",
+    "gains_source": "requirements/atlas01_config.json actuation.joints (assumed placeholders)"
+  },
+  "criteria_definitions": {
+    "duration_s": 10.0,
+    "window_s": [
+      2.0,
+      10.0
+    ],
+    "pelvis_z_mean_tolerance_m": 0.02,
+    "pelvis_z_max_deviation_m": 0.05,
+    "pelvis_vertical_drift_m": 0.01,
+    "pelvis_vertical_drift_reference_window_s": [
+      2.0,
+      3.0
+    ],
+    "pelvis_vertical_drift_last_window_s": 1.0,
+    "pelvis_horizontal_drift_m": 0.05,
+    "max_tilt_deg": 5.0,
+    "joint_limit_violation_rad": 0.001,
+    "both_feet_contact_fraction": 0.95,
+    "non_foot_floor_contact_steps": 0,
+    "foot_slip_m": 0.02,
+    "torque_limit_tolerance_nm": 1e-06,
+    "max_utilisation": 0.8,
+    "max_hinge_speed_rad_s": 0.1,
+    "hinge_speed_limit_tolerance_rad_s": 1e-09,
+    "repeatability_tolerance": 1e-09,
+    "repeats": 5
+  },
+  "criteria": [],
+  "runs": [],
+  "repeatability": {
+    "repeats": 0,
+    "all_runs_passed": false,
+    "metrics_identical": false,
+    "tolerance": 1e-09,
+    "max_metric_diff": null,
+    "differences": [],
+    "scalar_metrics_compared": 0,
+    "passed": false
+  },
+  "overall_passed": false,
+  "failure_reasons": [
+    "scenario validation: schema.check \u2014 missing required field",
+    "scenario validation: schema.check2 \u2014 type mismatch"
+  ],
+  "timing": {
+    "wall_time_s": 0.0
+  },
+  "evidence_files": [
+    "simulation/results/mission_004/mission_004_nominal.json",
+    "simulation/results/mission_004/mission_004_nominal.md",
+    "simulation/results/mission_004/mission_004_nominal_log.csv",
+    "simulation/results/mission_004/mission_004_nominal.png"
+  ]
+}
