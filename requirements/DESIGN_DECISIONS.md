@@ -97,15 +97,52 @@ exceed 5 N*m. The validator reports the achieved ratio per joint.
 This is a sanity floor, not a specification. There is no dynamic model, no duty cycle, no thermal
 limit and no gearbox data behind these numbers.
 
-## DD-11 Simulation model is passive
+## DD-11 Simulation model was passive (superseded for Mission 002 by DD-13)
 
-The MJCF contains joints, limits, inertias, contact geometry, an IMU site, stereo head cameras and
-foot contact sites. It contains **no actuators**. Choosing actuator dynamics (kp, kv, gear ratio,
-armature, damping) is a control decision and belongs with the standing controller in Day 2. Until
-then the model falls under gravity, which is correct behaviour for an unactuated mechanism.
+At the Mission 001 baseline the MJCF contained joints, limits, inertias, contact geometry, an IMU
+site, stereo head cameras and foot contact sites, and **no actuators** (`model.nu == 0`). That was
+correct for the unactuated baseline: the model fell under gravity when released. Mission 002
+replaces this for the generated model with the assumed actuator model in DD-13; the baseline
+statement is kept here only as history.
 
 ## DD-12 Where the actuator numbers live
 
 `torque_max_nm` and `velocity_max_rad_s` are in the config per joint, are emitted into URDF `<limit
-effort velocity>`, and will drive MJCF actuators in Day 2. The config is the only place they are
-written.
+effort velocity>`, and drive the generated MJCF torque motors and the controller clamps. Each
+`<motor>` uses gear 1.0 with control and force ranges of +/- `torque_max_nm`; the standing
+controller clips commanded torque to `torque_max_nm` and rate-limits its target by
+`velocity_max_rad_s`. The config is the only place they are written.
+
+## DD-13 Assumed actuator parameters and standing controller
+
+`requirements/atlas01_config.json` carries an `actuation` block with status
+`PROVISIONAL_ASSUMED_ACTUATOR_PARAMETERS` and source
+`ASSUMED_CONTROL_DESIGN_PLACEHOLDER_NOT_SUPPLIER_DATA`. It holds `gear_ratio` 1.0 and per-joint
+assumed `kp_nm_per_rad`, `kv_nms_per_rad`, `armature_kg_m2` and `damping_nms_per_rad`.
+`scripts/generate_models.py` emits one torque motor per hinge joint, joint damping and armature
+from this block; `scripts/validate_config.py` checks that every joint is covered exactly once
+with finite positive values.
+
+`control/standing.py` is a simulated joint-space PD standing controller. Its target is the zero
+pose clamped to `limit_rad` and rate-limited by `velocity_max_rad_s`; torque is clipped to
+`torque_max_nm` and a velocity-limit guard removes torque that would push an at-limit joint
+faster. All gains and limits are read from the config, never duplicated in controller code.
+
+Cost and boundary: these values are control-design assumptions for simulation, not supplier data,
+not measured hardware properties, and no actuator has been selected. They are a placeholder that
+supplier selection and dynamic load analysis must replace. No DoF, dimension, mass or limit was
+changed.
+
+## DD-14 Floor-only robot collision policy
+
+At the zero pose, non-adjacent link primitives overlap (for example hands and forearms through
+the thighs, pelvis and hip links, shoulder and torso): measured 46 robot-robot contacts with
+penetration up to about 0.07 m. With robot-robot collision enabled, nominal standing failed at
+every gain.
+
+User architecture decision: robot collision geoms collide with the floor only. The generated
+MJCF sets `contype="2"` and `conaffinity="1"` on robot collision geoms while the floor keeps
+`contype="1"`, so robot self-collision is disabled for Mission 002. Consequence: the simulation
+can pass through poses a real robot could not reach. Risk R-08 stays open and this policy is
+recorded as a documented limitation. No geometry, dimension, mass or limit change was made to
+remove the overlap.

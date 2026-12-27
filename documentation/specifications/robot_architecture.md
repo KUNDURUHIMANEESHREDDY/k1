@@ -129,6 +129,23 @@ are the two neck joints at exactly the 5 N*m floor, `ankle_pitch` at 1.08x the m
 and `shoulder_pitch` at 1.13x. No actuator has been selected from a supplier; these are sizing
 targets, not part numbers.
 
+## Actuator model and collision policy (Mission 002)
+
+The generated MJCF has 25 torque motors, one per hinge joint, driven by the config `actuation`
+block. That block is labelled `PROVISIONAL_ASSUMED_ACTUATOR_PARAMETERS` with source
+`ASSUMED_CONTROL_DESIGN_PLACEHOLDER_NOT_SUPPLIER_DATA`: assumed control-design placeholders for
+simulation, not supplier data, and no hardware is selected. Each motor has gear ratio 1.0 and
+control and force ranges of +/- the joint `torque_max_nm`; joint `damping` and `armature` come
+from the config. The simulated standing controller in `control/standing.py` uses the config
+`kp_nm_per_rad` and `kv_nms_per_rad` gains on a zero-pose target clamped to `limit_rad`,
+rate-limited by `velocity_max_rad_s`, with torque clipped to `torque_max_nm` and a velocity-limit
+guard.
+
+Robot collision geoms collide with the floor only (`contype="2"`, `conaffinity="1"`);
+robot self-collision is disabled. Non-adjacent link primitives overlap at the zero pose (46
+robot-robot contacts, up to about 0.07 m), so this is a documented limitation, R-08 stays open,
+and no geometry, mass or limit was changed to remove the overlap.
+
 ## Sensors
 
 | Sensor | Link | Origin in link frame (m) | Notes |
@@ -156,9 +173,11 @@ identical, so the two can diverge later without a format change.
 
 ## What this architecture does not establish
 
-No claim of standing, balance, walking, manipulation or physical safety. The inertia tensors are
-derived from primitive volumes at uniform density. The simulation model has no actuators and no
-controller and falls under gravity when released. The CAD layout has no mating features, tolerances
-or fasteners; links interpenetrate at the joints and no clearance has been checked. The FreeCAD
-assembly (26 solids, z 0.000 to 1.700 m) was verified against the generated spec on FreeCAD 26.3.0
-and is a layout model, not manufacturing-ready engineering.
+No claim of physical standing, balance recovery, walking, manipulation or physical safety. The
+inertia tensors are derived from primitive volumes at uniform density. A simulated nominal
+standing hold is recorded in `simulation/results/mission_002_standing.md` using assumed actuator
+and control parameters and floor-only robot collision; it is not a physical validation, and
+without a controller the model falls under gravity when released. The CAD layout has no mating
+features, tolerances or fasteners; links interpenetrate at the joints and no clearance has been
+checked. The FreeCAD assembly (26 solids, z 0.000 to 1.700 m) was verified against the generated
+spec on FreeCAD 26.3.0 and is a layout model, not manufacturing-ready engineering.

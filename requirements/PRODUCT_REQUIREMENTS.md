@@ -1,6 +1,7 @@
 # ATLAS-01 Product Requirements
 
-Release: v0.1-alpha, Mission 001 (project foundation and engineering architecture).
+Release: v0.1-alpha, Mission 001 (project foundation and engineering architecture) and Mission 002
+(actuator dynamics and controlled standing).
 
 ## 1. Purpose
 
@@ -41,9 +42,12 @@ disagree, the config is the source of truth and this document is wrong.
 
 ## 4. Non-goals for v0.1-alpha
 
-- No standing, balance, walking, manipulation or safety claim of any kind.
+- No walking, balance recovery, manipulation or safety claim of any kind. Mission 002 provides a
+  simulated nominal standing hold only.
 - No learned policies, no Isaac Lab, no ROS 2 nodes (directories exist and stay empty).
-- No actuators or controller in the simulation model. The MJCF is a passive mechanism.
+- No actuator or controller claim beyond the simulation model: the MJCF has 25 config-driven
+  torque motors and `control/standing.py` is a simulated PD standing controller, both with
+  assumed control-design parameters. Simulation only.
 - No manufacturing drawings, tolerances, fasteners, bearings or mating features.
 - No supplier selection, no prices, no procurement.
 - No physical validation of any kind.
@@ -56,6 +60,10 @@ disagree, the config is the source of truth and this document is wrong.
 4. Estimated mass and inertia are not measured properties.
 5. Actuator sizing from a static load case is not a purchased, tested actuator.
 6. A part number does not appear in this release, and none should be assumed from a torque figure.
+7. A simulated nominal standing hold is not physical standing, balance recovery or walking
+   validation.
+8. The `actuation` gains, armature, damping and gear ratio are assumed control-design placeholders,
+   not supplier data or measured hardware properties.
 
 ## 6. Exit criteria for Mission 001
 
@@ -63,11 +71,31 @@ disagree, the config is the source of truth and this document is wrong.
 | --- | --- |
 | The structure is defined consistently across config, description and CAD | met, checked by generation drift test |
 | Model loads and passes documented structural and simulation checks | met for config, URDF, MJCF and the FreeCAD assembly (26 solids, z 0.000 to 1.700 m) |
-| Test suite exists and runs | met, 34 tests |
+| Test suite exists and runs | met, 39 tests (Mission 001 close-out; 65 tests after Mission 002) |
 | Evidence on disk | `simulation/results/foundational_checks.*`, `documentation/validation/validation_report.md` |
 | Residual blockers reported, not hidden | none on the build machine; remaining findings are risks, not blockers |
 
-## 7. Open decisions for the architecture review
+## 7. Mission 002 status summary
+
+Mission 002 ("Actuator Dynamics and Controlled Standing") is implemented on branch `mission-002`:
+
+- The canonical config has a labelled `actuation` block with status
+  `PROVISIONAL_ASSUMED_ACTUATOR_PARAMETERS` and source
+  `ASSUMED_CONTROL_DESIGN_PLACEHOLDER_NOT_SUPPLIER_DATA`. Values are assumed control-design
+  placeholders, not supplier data, and no hardware is selected.
+- The generated MJCF has 25 torque motors (gear 1.0, torque and velocity limits from the joint
+  config), joint damping and armature from the config, and floor-only robot collision
+  (self-collision disabled; R-08 open). The 25-DoF allocation (12 legs + 10 arms + 1 waist + 2
+  neck) is unchanged; A1-A5 remain open.
+- `control/standing.py` implements a joint-space PD standing controller on the zero-pose target
+  with config-sourced gains and limits. `scripts/run_mission002_standing.py` produces the
+  evidence under `simulation/results/mission_002_standing.*`.
+- All 18 pre-registered nominal standing criteria pass in simulation, with 5/5 deterministic
+  repeats; see `documentation/validation/mission_002_report.md`.
+- Limits: simulated nominal standing hold only. No physical validation, no disturbance rejection,
+  no balance recovery, no walking and no manipulation claim.
+
+## 8. Open decisions for the architecture review
 
 These are deliberately left open for the reviewer rather than settled unilaterally:
 
