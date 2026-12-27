@@ -25,10 +25,19 @@ GENERATED_BANNER = (
 
 # --------------------------------------------------------------------- config
 
+_CONFIG_CACHE = {}
+
+
 def load_config(path=None):
     path = Path(path) if path else DEFAULT_CONFIG
+    key = str(path)
+    cached = _CONFIG_CACHE.get(key)
+    if cached is not None:
+        return cached
     with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+        config = json.load(fh)
+    _CONFIG_CACHE[key] = config
+    return config
 
 
 def config_sha256(path=None):
