@@ -107,7 +107,7 @@
     {
       "name": "simulation: zero-control unpowered step probe stays numerically finite",
       "ok": true,
-      "detail": "500 steps at dt=0.002s; pelvis z 0.900 -> 0.719 m; actuators in model=25 (expected 25, control held at zero; collapse expected)"
+      "detail": "500 steps at dt=0.002s; pelvis z 0.900 -> 0.899 m; actuators in model=25 (expected 25, control held at zero; collapse expected)"
     },
     {
       "name": "cad: one solid per visual primitive",
@@ -144,8 +144,8 @@
     "control_abs_max": 0.0,
     "finite_state": true,
     "pelvis_height_start_m": 0.9,
-    "pelvis_height_end_m": 0.7190414197646832,
-    "contacts_at_end": 22,
+    "pelvis_height_end_m": 0.898880605998712,
+    "contacts_at_end": 8,
     "interpretation": "Zero-control unpowered probe: the model carries one torque motor per hinge joint, all held at zero control, and no controller. Motion after release is unconstrained collapse under gravity and is expected. This probe only shows the physics steps without numerical failure. It is NOT a stability, balance or walking result."
   },
   "cad_spec": {

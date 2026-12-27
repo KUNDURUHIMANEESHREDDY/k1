@@ -140,7 +140,9 @@ def _mjcf_geom(prim, link_name, role, indent):
     if role == "visual":
         attrs.append(f"group=\"{MATERIAL_VISUAL_GROUP}\" contype=\"0\" conaffinity=\"0\" material=\"atlas_body\"")
     else:
-        attrs.append(f"group=\"{MATERIAL_COLLISION_GROUP}\" contype=\"1\" conaffinity=\"1\"")
+        # Collide with the floor (contype 1) only; robot self-collision stays disabled
+        # because adjacent and hanging-arm collision geoms overlap at the zero pose.
+        attrs.append(f"group=\"{MATERIAL_COLLISION_GROUP}\" contype=\"2\" conaffinity=\"1\"")
     return f"{indent}<geom {' '.join(attrs)}/>"
 
 
