@@ -31,7 +31,7 @@ tested.
 python scripts/validate_config.py            # 16/16 structural checks on the canonical config
 python scripts/generate_models.py            # regenerate URDF, MJCF, CAD spec from the config
 python scripts/generate_models.py --check    # fail if generated files drifted from the config
-python -m pytest -q                          # 65 tests
+python -m pytest -q                          # 110 tests
 python scripts/run_foundational_checks.py    # 17/17 checks including FreeCAD, writes simulation/results/
 python scripts/run_mission002_standing.py    # simulated standing evidence, evaluates predefined criteria
 ```
