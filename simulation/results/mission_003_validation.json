@@ -181,7 +181,7 @@
           "right_knee_pitch",
           "left_knee_pitch"
         ],
-        "wall_time_s": 3.180911399977049
+        "wall_time_s": 2.962061600002926
       },
       {
         "run": 2,
@@ -286,7 +286,7 @@
           "right_knee_pitch",
           "left_knee_pitch"
         ],
-        "wall_time_s": 3.212738900008844
+        "wall_time_s": 2.8687058000068646
       },
       {
         "run": 3,
@@ -391,7 +391,7 @@
           "right_knee_pitch",
           "left_knee_pitch"
         ],
-        "wall_time_s": 3.287617299996782
+        "wall_time_s": 3.127933000010671
       },
       {
         "run": 4,
@@ -496,7 +496,7 @@
           "right_knee_pitch",
           "left_knee_pitch"
         ],
-        "wall_time_s": 3.243468800006667
+        "wall_time_s": 3.0176977000082843
       },
       {
         "run": 5,
@@ -601,7 +601,7 @@
           "right_knee_pitch",
           "left_knee_pitch"
         ],
-        "wall_time_s": 3.2527395999932196
+        "wall_time_s": 2.945508599979803
       }
     ],
     "run_count": 5,
@@ -12504,8 +12504,8 @@
   "baseline_passed": true,
   "failure_reasons": [],
   "timing": {
-    "wall_time_s": 211.78282779999427,
-    "gate_a_plus_bc_wall_time_s": 211.74789490000694
+    "wall_time_s": 189.1561291999824,
+    "gate_a_plus_bc_wall_time_s": 189.1220420000027
   },
   "evidence_files": [
     "simulation/results/mission_003_validation.json",

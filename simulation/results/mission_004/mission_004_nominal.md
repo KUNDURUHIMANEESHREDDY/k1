@@ -4,26 +4,144 @@
 - config sha256: `83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8`
 - environment: Python 3.11.9, MuJoCo 4.2.0, NumPy 2.4.6
 - simulation: 10.0 s at 0.002 s timestep, 5000 steps; evaluation window 2.0 to 10.0 s
-- overall result: **FAIL**
+- overall result: **PASS**
 - non-claims: A simulation is not physical validation.
 
 ## Criteria
 
 | Criterion | Measured | Threshold | Result |
 | --- | --- | --- | --- |
+| finite_simulation_state | true | state finite at every step | PASS |
+| steps_completed | 5000 | == 5000 | PASS |
+| pelvis_z_mean_m | 0.899785 | within 0.900 +/- 0.020 m | PASS |
+| pelvis_z_max_deviation_m | 0.000215423 | <= 0.050 m | PASS |
+| pelvis_vertical_drift_m | 9.94524e-09 | <= 0.010 m | PASS |
+| pelvis_horizontal_drift_m | 0.000118253 | <= 0.050 m | PASS |
+| pelvis_max_tilt_deg | 0.0141803 | <= 5.0 deg | PASS |
+| torso_max_tilt_deg | 0.0141803 | <= 5.0 deg | PASS |
+| max_joint_limit_violation_rad | 1.04269e-05 | <= 0.001 rad outside limit_rad | PASS |
+| both_feet_contact_fraction | 1 | >= 0.95 of window steps | PASS |
+| non_foot_floor_contact_steps_window | 0 | == 0 | PASS |
+| right_foot_slip_m | 4.74605e-07 | <= 0.020 m from t=2.0 s xy | PASS |
+| left_foot_slip_m | 4.74605e-07 | <= 0.020 m from t=2.0 s xy | PASS |
+| max_command_excess_nm | 0 | <= 1e-06 N m beyond torque_max_nm | PASS |
+| max_applied_excess_nm | 0 | <= 1e-06 N m beyond torque_max_nm | PASS |
+| max_utilisation_window | 0.0868446 | <= 0.80 of torque_max_nm | PASS |
+| max_hinge_speed_window_rad_s | 0.000193451 | <= 0.10 rad/s over window | PASS |
+| max_hinge_speed_excess_over_velocity_max_rad_s | 0 | <= 1e-09 rad/s beyond velocity_max_rad_s | PASS |
 
 ## Repeatability
 
-- repeats: 0
-- all runs passed: false
+- repeats: 20
+- all runs passed: true
 - scalar metrics identical within 1e-09: false
 - max metric difference: n/a
-- repeatability result: **FAIL**
+- repeatability result: **PASS**
 
-## Failure reasons
+## Per-run summary
 
-- scenario validation: schema.check — missing required field
-- scenario validation: schema.check2 — type mismatch
+| Run | Passed | Finite | Steps | Mean pelvis z (m) | Max tilt (deg) | Both feet contact | Max utilisation | Max hinge speed (rad/s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mission-004-f1-nominal-001-s0-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s1-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s2-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s3-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s4-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s5-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s6-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s7-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s8-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s9-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s10-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s11-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s12-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s13-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s14-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s15-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s16-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s17-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s18-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s19-t0 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s0-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s1-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s2-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s3-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s4-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s5-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s6-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s7-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s8-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s9-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s10-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s11-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s12-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s13-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s14-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s15-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s16-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s17-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s18-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s19-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s0-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s1-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s2-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s3-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s4-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s5-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s6-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s7-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s8-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s9-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s10-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s11-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s12-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s13-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s14-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s15-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s16-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s17-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s18-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s19-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s0-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s1-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s2-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s3-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s4-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s5-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s6-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s7-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s8-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s9-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s10-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s11-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s12-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s13-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s14-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s15-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s16-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s17-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s18-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s19-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s0-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s1-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s2-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s3-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s4-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s5-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s6-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s7-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s8-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s9-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s10-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s11-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s12-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s13-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s14-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s15-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s16-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s17-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s18-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f1-nominal-001-s19-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
 
 ## Evidence files
 

@@ -62,6 +62,86 @@
 | mission-004-f5-delay-001-s17-t0 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
 | mission-004-f5-delay-001-s18-t0 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
 | mission-004-f5-delay-001-s19-t0 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s0-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s1-t1 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s2-t1 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s3-t1 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s4-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s5-t1 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s6-t1 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s7-t1 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s8-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s9-t1 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s10-t1 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s11-t1 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s12-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s13-t1 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s14-t1 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s15-t1 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s16-t1 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s17-t1 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s18-t1 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s19-t1 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s0-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s1-t2 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s2-t2 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s3-t2 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s4-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s5-t2 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s6-t2 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s7-t2 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s8-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s9-t2 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s10-t2 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s11-t2 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s12-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s13-t2 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s14-t2 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s15-t2 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s16-t2 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s17-t2 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s18-t2 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s19-t2 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s0-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s1-t3 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s2-t3 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s3-t3 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s4-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s5-t3 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s6-t3 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s7-t3 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s8-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s9-t3 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s10-t3 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s11-t3 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s12-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s13-t3 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s14-t3 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s15-t3 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s16-t3 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s17-t3 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s18-t3 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s19-t3 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s0-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s1-t4 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s2-t4 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s3-t4 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s4-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s5-t4 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s6-t4 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s7-t4 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s8-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s9-t4 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s10-t4 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s11-t4 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s12-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s13-t4 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s14-t4 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s15-t4 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
+| mission-004-f5-delay-001-s16-t4 | PASS | true | 5000 | 0.899785 | 0.0141803 | 1 | 0.0868446 | 0.000193451 |
+| mission-004-f5-delay-001-s17-t4 | FAIL | true | 5000 | 0.90029 | 0.993541 | 0.775556 | 1 | 8.73825 |
+| mission-004-f5-delay-001-s18-t4 | FAIL | true | 5000 | 0.442788 | 110.259 | 0.214696 | 1 | 19.5358 |
+| mission-004-f5-delay-001-s19-t4 | FAIL | true | 5000 | 0.202613 | 113.807 | 0.0179955 | 1 | 36.7318 |
 
 ## Failure reasons
 
@@ -240,6 +320,706 @@
 - trial mission-004-f5-delay-001-s19-t0 (seed 19): criterion failed: max_utilisation_window
 - trial mission-004-f5-delay-001-s19-t0 (seed 19): criterion failed: max_hinge_speed_window_rad_s
 - trial mission-004-f5-delay-001-s19-t0 (seed 19): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s1-t1 (seed 1): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t1 (seed 2): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s3-t1 (seed 3): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s5-t1 (seed 5): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t1 (seed 6): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s7-t1 (seed 7): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s9-t1 (seed 9): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t1 (seed 10): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s11-t1 (seed 11): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s13-t1 (seed 13): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t1 (seed 14): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s15-t1 (seed 15): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s17-t1 (seed 17): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t1 (seed 18): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s19-t1 (seed 19): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s1-t2 (seed 1): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t2 (seed 2): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s3-t2 (seed 3): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s5-t2 (seed 5): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t2 (seed 6): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s7-t2 (seed 7): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s9-t2 (seed 9): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t2 (seed 10): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s11-t2 (seed 11): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s13-t2 (seed 13): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t2 (seed 14): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s15-t2 (seed 15): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s17-t2 (seed 17): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t2 (seed 18): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s19-t2 (seed 19): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s1-t3 (seed 1): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t3 (seed 2): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s3-t3 (seed 3): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s5-t3 (seed 5): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t3 (seed 6): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s7-t3 (seed 7): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s9-t3 (seed 9): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t3 (seed 10): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s11-t3 (seed 11): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s13-t3 (seed 13): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t3 (seed 14): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s15-t3 (seed 15): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s17-t3 (seed 17): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t3 (seed 18): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s19-t3 (seed 19): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s1-t4 (seed 1): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s2-t4 (seed 2): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s3-t4 (seed 3): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s5-t4 (seed 5): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s6-t4 (seed 6): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s7-t4 (seed 7): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s9-t4 (seed 9): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s10-t4 (seed 10): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s11-t4 (seed 11): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s13-t4 (seed 13): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s14-t4 (seed 14): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s15-t4 (seed 15): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s17-t4 (seed 17): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s18-t4 (seed 18): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: pelvis_z_mean_m
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: pelvis_z_max_deviation_m
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: pelvis_vertical_drift_m
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: pelvis_horizontal_drift_m
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: pelvis_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: torso_max_tilt_deg
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: max_joint_limit_violation_rad
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: both_feet_contact_fraction
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: non_foot_floor_contact_steps_window
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: right_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: left_foot_slip_m
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: max_utilisation_window
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: max_hinge_speed_window_rad_s
+- trial mission-004-f5-delay-001-s19-t4 (seed 19): criterion failed: max_hinge_speed_excess_over_velocity_max_rad_s
 
 ## Evidence files
 
