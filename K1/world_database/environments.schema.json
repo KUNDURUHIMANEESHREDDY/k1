@@ -1,0 +1,566 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "K1 world database - environment entry",
+  "description": "A measurable real-world environment property record for the ATLAS-01 K1 world database. Simulation-agnostic: records environment facts with units, uncertainty, source provenance, and evidence tier, never robot numbers. No values are invented by the schema; unknowns are represented explicitly as nulls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "environment_id",
+    "family",
+    "building_type",
+    "properties",
+    "source_provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment_id": {
+      "type": "string",
+      "pattern": "^ENV-[A-Z]+-[A-Z0-9-]+$"
+    },
+    "family": {
+      "enum": [
+        "residential",
+        "industrial",
+        "commercial",
+        "outdoor",
+        "controlled_testing",
+        "environmental_conditions"
+      ]
+    },
+    "building_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "floor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "material": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "friction": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "roughness": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "stairs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rise": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "tread": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "width": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "doors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "height": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "opening_force": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "corridors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "turning_clearance": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "ramps": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gradient": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "surface": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "illuminance": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "shadows": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "temperature": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minimum": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "normal": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "maximum": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "humidity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "relative_humidity": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "obstacles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dimensions": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "location": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "mobility": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        },
+        "human_activity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "density": {
+              "$ref": "#/$defs/measurement_block"
+            },
+            "movement_patterns": {
+              "$ref": "#/$defs/measurement_block"
+            }
+          }
+        }
+      }
+    },
+    "source_provenance": {
+      "$ref": "#/$defs/source_provenance"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "measurement_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "uncertainty",
+        "measurement_method",
+        "source",
+        "evidence_tier",
+        "confidence",
+        "applicable"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "measurement_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_tier": {
+          "enum": [
+            "measured",
+            "published",
+            "derived",
+            "provisional",
+            null
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unverified"
+          ]
+        },
+        "applicable": {
+          "enum": [
+            true,
+            false,
+            "pending"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "const": "unverified"
+              },
+              "evidence_tier": {
+                "type": "null"
+              },
+              "source": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence_tier"
+            ],
+            "properties": {
+              "evidence_tier": {
+                "enum": [
+                  "measured",
+                  "published",
+                  "derived"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence_tier"
+            ],
+            "properties": {
+              "evidence_tier": {
+                "const": "provisional"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "confidence": {
+                "enum": [
+                  "low",
+                  "medium"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence_tier"
+            ],
+            "properties": {
+              "evidence_tier": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "unit",
+        "method",
+        "value",
+        "range"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "absolute",
+            "range",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "range": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "absolute"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "range": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "range"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "range": {
+                "type": "object"
+              },
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "range": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "publication_date",
+        "document_version",
+        "original_url",
+        "source_type",
+        "extracted_parameters",
+        "applicability",
+        "confidence_limitations",
+        "evidence_tier"
+      ],
+      "properties": {
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extracted_parameters": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applicability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence_limitations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_tier": {
+          "enum": [
+            "measured",
+            "published",
+            "derived",
+            "provisional",
+            null
+          ]
+        }
+      }
+    }
+  }
+}
