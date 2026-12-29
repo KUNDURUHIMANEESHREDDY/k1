@@ -1,28 +1,52 @@
 """Mission 002 controlled standing simulation runner (evidence generator).
 
 Runs the config-driven joint PD standing controller on the generated MJCF through
-control.standing.run_repeated and writes evidence under simulation/results:
-  - mission_002_standing.json
-  - mission_002_standing.md
-  - mission_002_standing_log.csv (nominal run)
-  - mission_002_standing.png (nominal run, 4 panels)
+control.standing.run_repeated and writes evidence into a run-specific directory
+under simulation/results:
+
+    simulation/results/<run_id>/
+    |-- raw/
+    |   |-- mission_002_standing_log.csv   # per-step nominal simulation log
+    |   +-- provenance_manifest.json       # run provenance (code, config, env)
+    |-- summary/
+    |   |-- mission_002_standing.json      # machine-readable summary
+    |   |-- mission_002_standing.md        # human-readable summary
+    |   +-- mission_002_standing.png       # 4-panel plot
+    +-- _COMPLETE                          # completion sentinel, written last
+
+The run ID is ``<mission>-<UTC timestamp>-<short git sha>`` (scripts/provenance.py).
+Run directories are never overwritten: if the run directory already exists,
+provenance.create_run_directory raises FileExistsError before anything is written.
+The ``_COMPLETE`` sentinel is the final file written and only when the exit code
+is 0; a run directory without the sentinel (crashed, interrupted, or non-zero
+exit) must not be treated as complete evidence.
+
+Backward compatibility: the summary files are also copied to the legacy flat
+paths (simulation/results/mission_002_standing.json/.md/.png) only when those
+files do not already exist. Historical evidence is read-only and never
+overwritten; a skipped legacy copy is logged as a warning.
 
 Exit code 0 only when every predefined standing criterion and repeatability pass.
-Simulated nominal standing hold only; not physical validation.
+Simulated nominal standing hold only; not physical validation. Console stdout
+and stderr are not captured; the evidence files are the run record.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import json
+import os
 import platform
+import shutil
 import sys
 import time
 from pathlib import Path
 
 import atlas_core as core
 import numpy as np
+import provenance
 
 REPO_ROOT = core.REPO_ROOT
 if str(REPO_ROOT) not in sys.path:
@@ -30,11 +54,77 @@ if str(REPO_ROOT) not in sys.path:
 
 from control import standing
 
+MISSION_NAME = "mission-002"
+__version__ = "1.0"
+
 RESULTS_DIR = core.REPO_ROOT / "simulation" / "results"
+CONFIG_PATH = core.REPO_ROOT / "requirements" / "atlas01_config.json"
+SCENARIOS_DIR = core.REPO_ROOT / "requirements" / "scenarios"
+SCHEMA_PATHS = (SCENARIOS_DIR / "schema.json",)
+SCENARIO_PATHS = (SCENARIOS_DIR / "nominal.json",)
 NON_CLAIMS = (
     "Simulated nominal standing hold only. Not physical validation. "
     "No balance-recovery, disturbance-rejection or walking claim."
 )
+
+
+# ------------------------------------------------- evidence integrity helpers
+
+
+def _utc_now_stamp() -> str:
+    """Current UTC time formatted as ``YYYYMMDDTHHMMSSZ``."""
+    moment = datetime.datetime.now(datetime.timezone.utc)
+    return moment.strftime("%Y%m%dT%H%M%SZ")
+
+
+def _existing_paths(paths: tuple[Path, ...]) -> list[Path]:
+    """Keep only the candidate paths that exist on disk.
+
+    Scenario/schema files are optional inputs; absent files are simply not
+    hashed into the provenance manifest.
+    """
+    return [Path(path) for path in paths if Path(path).is_file()]
+
+
+def _write_legacy_copy(source: Path, legacy_path: Path) -> bool:
+    """Copy a freshly written summary file to the legacy flat path when free.
+
+    Backward compatibility for tooling that reads ``simulation/results/<name>``.
+    Historical evidence is read-only: if the legacy destination already exists
+    the copy is skipped with a warning and the existing file is never
+    overwritten. Returns True when the copy was written.
+    """
+    try:
+        provenance.check_evidence_destination(legacy_path)
+    except FileExistsError:
+        print(
+            f"[WARN] legacy evidence destination exists; skipping legacy copy "
+            f"(historical evidence is read-only): {legacy_path}"
+        )
+        return False
+    shutil.copyfile(source, legacy_path)
+    return True
+
+
+def _write_completion_sentinel(
+    run_dir: Path, finished_at: str, exit_code: int
+) -> None:
+    """Write the ``_COMPLETE`` sentinel as the final action of a successful run.
+
+    Written only after every raw file, summary file and the provenance manifest
+    have been flushed, and only when the exit code is 0. The write is atomic
+    (staging file plus ``os.replace``) so an observer never sees a partial
+    sentinel. A run directory without ``_COMPLETE`` is incomplete or failed.
+    """
+    staging = run_dir / "_COMPLETE.tmp"
+    sentinel = run_dir / "_COMPLETE"
+    payload = json.dumps(
+        {"finished_at": finished_at, "exit_code": exit_code},
+        indent=2,
+        sort_keys=True,
+    ) + "\n"
+    staging.write_text(payload, encoding="utf-8", newline="\n")
+    os.replace(staging, sentinel)
 
 
 def _fmt(value):
@@ -207,6 +297,8 @@ def write_markdown(path, payload):
         "# Mission 002 controlled standing evidence",
         "",
         "- generated by: `scripts/run_mission002_standing.py`",
+        f"- run id: `{payload['run_id']}`",
+        f"- run directory: `{payload['run_dir']}`",
         f"- config sha256: `{payload['config_sha256']}`",
         (
             f"- environment: Python {payload['environment']['python']}, "
@@ -284,12 +376,27 @@ def write_markdown(path, payload):
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
-def main(argv=None):
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", default=str(RESULTS_DIR))
+    parser.add_argument(
+        "--out-dir",
+        default=str(RESULTS_DIR),
+        help=(
+            "base directory for the run-specific evidence directory "
+            "(default: simulation/results). A unique run-ID subdirectory is "
+            "created inside it; an existing run directory is never overwritten."
+        ),
+    )
     args = parser.parse_args(argv)
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    base_dir = Path(args.out_dir)
+
+    # Run identity and destination are fixed before any simulation or write so
+    # a destination collision fails fast. FileExistsError propagates by design.
+    run_id = provenance.generate_run_id(MISSION_NAME)
+    run_dir = provenance.create_run_directory(base_dir, run_id)
+    raw_dir = run_dir / "raw"
+    summary_dir = run_dir / "summary"
+    started_at = _utc_now_stamp()
 
     cfg = core.load_config()
     sha = core.config_sha256()
@@ -366,24 +473,25 @@ def main(argv=None):
     except Exception as exc:  # noqa: BLE001
         matplotlib_version = f"unavailable ({exc})"
 
-    json_path = out_dir / "mission_002_standing.json"
-    md_path = out_dir / "mission_002_standing.md"
-    csv_path = out_dir / "mission_002_standing_log.csv"
-    png_path = out_dir / "mission_002_standing.png"
+    exit_code = 0 if overall_passed else 1
+
+    json_path = summary_dir / "mission_002_standing.json"
+    md_path = summary_dir / "mission_002_standing.md"
+    csv_path = raw_dir / "mission_002_standing_log.csv"
+    png_path = summary_dir / "mission_002_standing.png"
 
     evidence_files = [
-        "simulation/results/mission_002_standing.json",
-        "simulation/results/mission_002_standing.md",
-        "simulation/results/mission_002_standing_log.csv",
-        "simulation/results/mission_002_standing.png",
+        "raw/mission_002_standing_log.csv",
+        "summary/mission_002_standing.json",
+        "summary/mission_002_standing.md",
+        "summary/mission_002_standing.png",
+        "raw/provenance_manifest.json",
     ]
-    if out_dir != RESULTS_DIR:
-        evidence_files = [
-            str(path) for path in (json_path, md_path, csv_path, png_path)
-        ]
 
     payload = {
         "generated_by": "scripts/run_mission002_standing.py",
+        "run_id": run_id,
+        "run_dir": str(run_dir),
         "mission": "Mission 002 Phase 3-4 controlled standing simulation",
         "non_claims": NON_CLAIMS,
         "config_sha256": sha,
@@ -433,6 +541,44 @@ def main(argv=None):
     )
     write_markdown(md_path, payload)
 
+    # Backward-compatible legacy copies; skipped when the historical flat
+    # evidence already exists (it is read-only).
+    for source, name in (
+        (json_path, "mission_002_standing.json"),
+        (md_path, "mission_002_standing.md"),
+        (png_path, "mission_002_standing.png"),
+    ):
+        _write_legacy_copy(source, RESULTS_DIR / name)
+
+    # Provenance manifest: written after every evidence file, before the sentinel.
+    finished_at = _utc_now_stamp()
+    manifest = provenance.generate_provenance_manifest(
+        run_id=run_id,
+        mission_name=MISSION_NAME,
+        config_path=CONFIG_PATH,
+        schema_paths=_existing_paths(SCHEMA_PATHS),
+        scenario_paths=_existing_paths(SCENARIO_PATHS),
+        runner_version=__version__,
+        dependency_versions={
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "mujoco": mujoco_version,
+            "numpy": np.__version__,
+            "matplotlib": matplotlib_version,
+        },
+        git_fingerprint=provenance.get_git_fingerprint(core.REPO_ROOT),
+        exit_code=exit_code,
+        started_at=started_at,
+        finished_at=finished_at,
+    )
+    provenance.write_provenance_manifest(
+        manifest, raw_dir / "provenance_manifest.json"
+    )
+
+    # Completion sentinel: the final file written, only for a zero exit code.
+    if exit_code == 0:
+        _write_completion_sentinel(run_dir, finished_at, exit_code)
+
     for row in nominal_criteria:
         print(
             f"[{'PASS' if row['passed'] else 'FAIL'}] {row['name']}: "
@@ -446,9 +592,10 @@ def main(argv=None):
     if failure_reasons:
         for reason in failure_reasons:
             print(f"[REASON] {reason}")
+    print(f"run id: {run_id}")
     print(f"overall: {'PASS' if overall_passed else 'FAIL'}")
     print(f"evidence: {json_path}, {md_path}, {csv_path}, {png_path}")
-    return 0 if overall_passed else 1
+    return exit_code
 
 
 if __name__ == "__main__":

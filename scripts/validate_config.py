@@ -4,6 +4,14 @@ Checks the canonical config's schema, kinematic graph, mirror symmetry,
 provisional actuator sizing and geometric targets. Emits a machine-readable
 summary and a Markdown validation report. Exit code 0 = all checks passed.
 
+Every run carries a provenance manifest: run id, config/schema/scenario
+SHA-256 hashes, runner and dependency versions, the repository git
+fingerprint, UTC start/finish times, the exit code and the failed checks.
+The manifest is embedded in the ``--json`` summary, rendered as a
+Provenance section of the ``--report``, written with ``--manifest-out``, or
+printed to stdout when neither ``--json`` nor ``--report`` is used. No
+manifest is produced for a config that cannot be loaded.
+
 This validator proves internal consistency only. It is not a physical
 validation and it does not prove the design will work.
 """
@@ -11,14 +19,20 @@ validation and it does not prove the design will work.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import math
+import platform
 import sys
 from pathlib import Path
 
 import numpy as np
 
 import atlas_core as core
+import provenance
+
+# Version of this validator, recorded as ``runner_version`` in manifests.
+__version__ = "1.0"
 
 REQUIRED_TOP_LEVEL = (
     "schema_version",
@@ -412,6 +426,167 @@ def run_all(cfg):
     return checks
 
 
+# ---------------------------------------------------------------- provenance
+
+def _utc_iso_now() -> str:
+    """Current UTC time as an ISO-8601 string with a ``Z`` suffix."""
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _dependency_versions() -> dict[str, str]:
+    """Runtime versions recorded in the provenance manifest."""
+    return {
+        "python": platform.python_version(),
+        "platform": sys.platform,
+        "numpy": np.__version__,
+    }
+
+
+def _discover_schema_and_scenario_paths(repo_root: Path) -> tuple[list[Path], list[Path]]:
+    """Locate schema and scenario inputs under ``requirements/scenarios``.
+
+    *schema.json* is treated as the schema file; every other ``*.json`` file
+    in the directory is treated as a scenario file. Both lists are empty when
+    the directory or the files do not exist.
+    """
+    scenarios_dir = Path(repo_root) / "requirements" / "scenarios"
+    schema_paths: list[Path] = []
+    scenario_paths: list[Path] = []
+    if scenarios_dir.is_dir():
+        schema_file = scenarios_dir / "schema.json"
+        if schema_file.is_file():
+            schema_paths.append(schema_file)
+        for candidate in sorted(scenarios_dir.glob("*.json")):
+            if candidate.is_file() and candidate != schema_file:
+                scenario_paths.append(candidate)
+    return schema_paths, scenario_paths
+
+
+def _load_config_strict(config_path: Path) -> dict:
+    """Load a JSON config, rejecting missing or invalid files with clear errors.
+
+    Raises ``FileNotFoundError`` when *config_path* is not an existing file
+    and ``json.JSONDecodeError`` when it does not parse as JSON. No provenance
+    is produced for a config that cannot be loaded.
+    """
+    config_path = Path(config_path)
+    if not config_path.is_file():
+        raise FileNotFoundError(f"config file does not exist: {config_path}")
+    try:
+        with open(config_path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except json.JSONDecodeError as exc:
+        raise json.JSONDecodeError(
+            f"invalid JSON in config file {config_path}: {exc.msg}", exc.doc, exc.pos
+        ) from exc
+
+
+def validate_config(config_path: Path) -> list[dict]:
+    """Load the config at *config_path* and run every structural check.
+
+    Path-based form of the existing ``run_all(cfg)`` API: the config is
+    loaded strictly (``FileNotFoundError`` for a missing file,
+    ``json.JSONDecodeError`` for invalid JSON) and the check results are
+    returned. No provenance is produced; see
+    ``validate_config_with_provenance`` for that.
+    """
+    return run_all(_load_config_strict(config_path))
+
+
+def validate_config_with_provenance(
+    config_path: Path,
+    schema_paths: list[Path] | None = None,
+    scenario_paths: list[Path] | None = None,
+    run_id: str | None = None,
+) -> dict:
+    """Run validation and assemble a provenance manifest for the run.
+
+    Returns a dict with the keys:
+
+    - ``config``: the config path as a string
+    - ``cfg``: the loaded canonical config
+    - ``checks``: every check result (name/ok/detail)
+    - ``failed_checks``: only the checks that failed
+    - ``passed``: True when every check passed
+    - ``manifest``: the provenance manifest - run id, config/schema/scenario
+      SHA-256 hashes, runner and dependency versions, the repository git
+      fingerprint, UTC start/finish times, exit code, the ``complete`` flag
+      (True only when every check passed), the failed checks, and warnings
+      (for example unavailable git provenance or missing schema/scenario
+      files)
+
+    *schema_paths* / *scenario_paths* default to discovery under
+    ``requirements/scenarios`` when ``None``; an explicit list is used as
+    given. *run_id* defaults to ``provenance.generate_run_id("validator")``.
+
+    Raises ``FileNotFoundError`` / ``json.JSONDecodeError`` before any
+    manifest is produced when the config cannot be loaded. A crashing check
+    is recorded as a failed check so the manifest is never lost.
+    """
+    config_path = Path(config_path)
+    if schema_paths is None or scenario_paths is None:
+        discovered_schema, discovered_scenarios = _discover_schema_and_scenario_paths(core.REPO_ROOT)
+        schema_paths = discovered_schema if schema_paths is None else schema_paths
+        scenario_paths = discovered_scenarios if scenario_paths is None else scenario_paths
+    schema_paths = [Path(p) for p in schema_paths]
+    scenario_paths = [Path(p) for p in scenario_paths]
+
+    started_at = _utc_iso_now()
+    cfg = _load_config_strict(config_path)
+    try:
+        checks = run_all(cfg)
+    except Exception as exc:  # a crashing check is a validation failure, not a lost manifest
+        checks = [
+            result(
+                "validator: the check suite ran to completion without crashing",
+                False,
+                f"{type(exc).__name__}: {exc}",
+            )
+        ]
+    failed = [c for c in checks if not c["ok"]]
+    exit_code = 1 if failed else 0
+    finished_at = _utc_iso_now()
+
+    git_fingerprint = provenance.get_git_fingerprint(core.REPO_ROOT)
+    manifest = provenance.generate_provenance_manifest(
+        run_id=run_id or provenance.generate_run_id("validator"),
+        mission_name="validator",
+        config_path=config_path,
+        schema_paths=schema_paths,
+        scenario_paths=scenario_paths,
+        runner_version=__version__,
+        dependency_versions=_dependency_versions(),
+        git_fingerprint=git_fingerprint,
+        exit_code=exit_code,
+        started_at=started_at,
+        finished_at=finished_at,
+    )
+    manifest["schema_files"] = [str(p) for p in schema_paths]
+    manifest["scenario_files"] = [str(p) for p in scenario_paths]
+    manifest["failed_checks"] = [
+        {"name": c["name"], "detail": c["detail"]} for c in failed
+    ]
+
+    warnings: list[str] = []
+    if git_fingerprint.get("warning"):
+        warnings.append(f"git provenance unavailable: {git_fingerprint['warning']}")
+    if not schema_paths:
+        warnings.append("no schema file present under requirements/scenarios; schema_hashes is empty")
+    if not scenario_paths:
+        warnings.append("no scenario file present under requirements/scenarios; scenario_hashes is empty")
+    if warnings:
+        manifest["warnings"] = warnings
+
+    return {
+        "config": str(config_path),
+        "cfg": cfg,
+        "checks": checks,
+        "failed_checks": failed,
+        "passed": not failed,
+        "manifest": manifest,
+    }
+
+
 # ------------------------------------------------------------------- report
 
 def _joint_rows(cfg):
@@ -432,7 +607,49 @@ def _joint_rows(cfg):
     return rows
 
 
-def render_report(cfg, checks):
+def _render_provenance_section(manifest):
+    """Markdown lines for the report's Provenance section (additive)."""
+    git = manifest.get("git", {})
+    deps = manifest.get("dependency_versions", {})
+    lines = ["## Provenance", ""]
+    lines.append(f"- Run ID: `{manifest.get('run_id', 'unknown')}`")
+    lines.append(f"- Config sha256: `{manifest.get('config_sha256', 'unknown')}`")
+    schema_files = manifest.get("schema_files", [])
+    scenario_files = manifest.get("scenario_files", [])
+    lines.append(
+        "- Schema files: "
+        + (", ".join(f"`{p}`" for p in schema_files) if schema_files
+           else "none present; schema hash not recorded")
+    )
+    lines.append(
+        "- Scenario files: "
+        + (", ".join(f"`{p}`" for p in scenario_files) if scenario_files
+           else "none present; scenario hash not recorded")
+    )
+    lines.append(f"- Runner: `scripts/validate_config.py` version {manifest.get('runner_version', 'unknown')}")
+    lines.append(
+        f"- Python {deps.get('python', 'unknown')} on {deps.get('platform', 'unknown')}, "
+        f"numpy {deps.get('numpy', 'unknown')}"
+    )
+    lines.append(
+        f"- Git: commit `{git.get('commit', 'unknown')}`, branch `{git.get('branch', 'unknown')}`, "
+        f"dirty={git.get('dirty')}"
+    )
+    lines.append(f"- Started: {manifest.get('started_at', 'unknown')}")
+    lines.append(f"- Finished: {manifest.get('finished_at', 'unknown')}")
+    lines.append(f"- Exit code: {manifest.get('exit_code')}, complete: {manifest.get('complete')}")
+    failed = manifest.get("failed_checks", [])
+    if failed:
+        lines.append(f"- Failed checks: {len(failed)}")
+        for check in failed:
+            lines.append(f"  - {check['name']}: {check['detail']}")
+    for warning in manifest.get("warnings", []):
+        lines.append(f"- Warning: {warning}")
+    lines.append("")
+    return lines
+
+
+def render_report(cfg, checks, provenance=None):
     metrics = core.model_metrics(cfg)
     passed = sum(1 for c in checks if c["ok"])
     lines = []
@@ -445,6 +662,8 @@ def render_report(cfg, checks):
     lines.append("This report proves internal consistency of the canonical configuration.")
     lines.append("It is not a physical validation.")
     lines.append("")
+    if provenance is not None:
+        lines.extend(_render_provenance_section(provenance))
     lines.append("## Check results")
     lines.append("")
     lines.append("| Check | Result | Detail |")
@@ -515,11 +734,20 @@ def main(argv=None):
     parser.add_argument("--config", default=str(core.DEFAULT_CONFIG))
     parser.add_argument("--json", dest="json_out", default=None)
     parser.add_argument("--report", dest="report_out", default=None)
+    parser.add_argument(
+        "--manifest-out",
+        dest="manifest_out",
+        default=None,
+        help="write the provenance manifest as JSON to PATH (in addition to any --json embedding)",
+    )
     args = parser.parse_args(argv)
 
-    cfg = core.load_config(args.config)
-    checks = run_all(cfg)
-    failed = [c for c in checks if not c["ok"]]
+    config_path = Path(args.config)
+    schema_paths, scenario_paths = _discover_schema_and_scenario_paths(core.REPO_ROOT)
+    outcome = validate_config_with_provenance(config_path, schema_paths, scenario_paths)
+    checks = outcome["checks"]
+    failed = outcome["failed_checks"]
+    manifest = outcome["manifest"]
 
     for check in checks:
         print(f"[{'PASS' if check['ok'] else 'FAIL'}] {check['name']}")
@@ -528,17 +756,24 @@ def main(argv=None):
     print(f"\n{len(checks) - len(failed)}/{len(checks)} checks passed")
 
     summary = {
-        "config": str(args.config),
-        "config_sha256": core.config_sha256(args.config),
+        "config": outcome["config"],
+        "config_sha256": core.config_sha256(config_path),
         "checks_total": len(checks),
         "checks_passed": len(checks) - len(failed),
         "passed": not failed,
         "checks": checks,
+        "provenance": manifest,
     }
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     if args.report_out:
-        Path(args.report_out).write_text(render_report(cfg, checks), encoding="utf-8", newline="\n")
+        Path(args.report_out).write_text(
+            render_report(outcome["cfg"], checks, provenance=manifest), encoding="utf-8", newline="\n"
+        )
+    if args.manifest_out:
+        provenance.write_provenance_manifest(manifest, Path(args.manifest_out))
+    if not args.json_out and not args.report_out:
+        print(json.dumps(manifest, indent=2))
     return 1 if failed else 0
 
 
