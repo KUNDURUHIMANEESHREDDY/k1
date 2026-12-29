@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-CT-VTL-001",
+  "family": "controlled_testing",
+  "building_type": "vibration_test_lab",
+  "location": "India",
+  "properties": {
+    "temperature": {
+      "minimum": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "normal": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "maximum": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "humidity": {
+      "relative_humidity": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS); International Electrotechnical Commission (IEC)",
+    "publication_date": "<PII type=\"CASE_ID\" id=\"114\"/>-6:2007 (Edition 7.0, 2007; standard confirmed); BIS adoption IS (Part 2/Sec 6):2007 (reviewed 2025)",
+    "document_version": "<PII type=\"CASE_ID\" id=\"114\"/>-6:2007 Environmental testing - Part 2-6: Tests - Test Fc: Vibration (sinusoidal). BIS adoption: IS (Part 2/Sec 6):2007 'Environmental Testing Part 2 Tests Section 6 Test Fc: Vibration sinusoidal', reviewed 2025 (BIS standards page).",
+    "original_url": "https://standards.bis.gov.in/ ; https://www.intertek.com/automotive/standards/iec-60068-2-6/ ; https://www.itcindia.org/iec-60068-2-6-vibration-testing-2-2/",
+    "source_type": "International standard (IEC) / Indian national standard (BIS adoption): environmental testing, vibration sinusoidal Test Fc",
+    "extracted_parameters": "Test Fc: Vibration (sinusoidal) - standardized method to assess a specimen's ability to withstand sinusoidal vibration and determine mechanical robustness, by applying controlled sinusoidal vibration over defined frequencies and vibration levels. Test programme parameters are not universal; the applicable product specification determines the severity and test parameters. Parameter categories (no universal numeric values): frequency range, vibration amplitude (displacement/acceleration), sweep rate, number of sweep cycles, test duration, test axes, operating or non-operating condition, specimen mounting arrangement, functional monitoring requirements, acceptance criteria (per ITC India / Intertek summaries of <PII type=\"CASE_ID\" id=\"114\"/>-6 Test Fc). IEC lists <PII type=\"CASE_ID\" id=\"114\"/>-6:2007 as the applicable publication (Edition 7.0). Test Fc is a test METHOD, not measured environmental conditions; no temperature, humidity, or vibration severity values are specified by the method itself and none are recorded here. Specific frequency range, amplitude, duration, and axis values were not verified from sources accessed and are recorded as not specified rather than invented.",
+    "applicability": "Vibration test laboratories performing IS (Part 2/Sec 6):2007 / <PII type=\"CASE_ID\" id=\"114\"/>-6 Test Fc sinusoidal vibration testing on components, equipment, and electrical/electronic products. NOT a record of measured temperature, humidity, or vibration levels; Test Fc severities are product-specification dependent.",
+    "confidence_limitations": "Document identity (<PII type=\"CASE_ID\" id=\"114\"/>-6:2007 Test Fc, Edition 7.0; BIS adoption IS (Part 2/Sec 6):2007, reviewed 2025) verified from the BIS standards page, ITC India, and Intertek. Test Fc parameter categories verified from ITC India and Intertek summaries. Specific numeric Test Fc parameters (frequency range, amplitude, duration, axes) NOT verified from sources accessed - the method states severity is set by the applicable product specification, so no universal values exist to record. No temperature/humidity values specified by Test Fc. No ATLAS-01 hardware specifications; no robot numbers; no invented values; no source URLs invented.",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian controlled test environment (vibration test lab, IS (Part 2/Sec 6):2007 / <PII type=\"CASE_ID\" id=\"114\"/>-6 Test Fc), not industrial/residential/outdoor. Staging: this file records a test METHOD reference (sinusoidal vibration Test Fc), never measured outdoor or building conditions and never measured vibration performance. Test Fc does not specify universal temperature/humidity conditions or vibration severity - those are product-specification dependent. All measurement blocks are null (no measured values). Test Fc parameter categories (frequency range, amplitude, duration, axes, etc.) documented in source_provenance without numeric values because none are universal or verified. No ATLAS-01 robot numbers; no invented values."
+}
