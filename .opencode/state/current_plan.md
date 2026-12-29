@@ -1,87 +1,81 @@
-# Plan — robs humanoid simulator (MuJoCo v1, Isaac Lab v2 target)
+# AGENT 1 — Industrial & Testing — K1 Environment Families (Priority 1)
 
-## Status
-Greenfield FEATURE (pivoted from PyBullet single-arm plan). Python 3.11.9, pip works. **MuJoCo 4.2.0 installed & verified** (mujoco + mujoco.viewer + glfw + pyopengl all import). Isaac Lab / Isaac Sim NOT installed — heavy NVIDIA Omniverse download, can't verify here; documented as v2 port target.
+Task type: FEATURE — K1 world-database environment datasets
+Priority: 1
+Authorization: Plan approved in direction; Task 1 (warehouse.json) explicitly authorized. Delegating now.
+Repo: C:\Users\himan\Downloads\robs (KUNDURUHIMANEESHREDDY/k1, private)
+Branch: main (c95c571); create dedicated working branch per supervisor decision; do not push
+Status: Task 1 in delegation
 
-## User decisions (locked)
-- Simulators: **both MuJoCo (v1, verified) + Isaac Lab (v2 target)**
-- Robot: **full humanoid** — bipedal, "everything like a human" (arms, legs, torso, head, sensors)
-- Conditions: **real physics** — actuator torque/speed caps, battery mass, center of gravity, domain randomization
-- First demo task: **walk to object → vision locate → grasp → lift → place on shelf → release** (locomotion + vision + manipulation on one body)
-- Baseline brain: **integrated AI/vision** — scripted walking + camera-based object detection + scripted grasp for v1 (learned policy = v2 replacement)
-- Buyer demo: OEMs / Physical AI labs; goal = first paying customer / pre-seed
+## Decisions (supervisor-approved; all open questions resolved)
+1. **Industrial scope**: `warehouse.json` (Group H storage) approved as second industrial entry. `factory.json` retained unchanged. Workshop/assembly plant deferred as future coverage candidates.
+2. **Controlled testing scope**: exactly two entries approved — `environmental_test_chamber.json` + `vibration_test_lab.json`. Use IS 196:2024 and Test Fc as research starting points; verify applicable requirements rather than assuming every cited condition applies universally.
+3. **Branch**: create a dedicated working branch; do not push. Preserve all existing commits and accepted work. No pushes/merges/PRs without explicit authorization. Keep agent changes isolated.
+4. **Live research**: confirmed — mandatory. Every standard/document must have verifiable document identity, source URL or authoritative reference, applicable clause/test method, evidence classification, and explicit limitations. Never present simulation parameters as measured physical performance.
 
-## Investigation Report
+## Investigation Report (verified from repo files)
 
 ### Conventions in scope
-No AGENTS.md, no .agents/skills/, no docs/_invariants/ (greenfield). Local conventions being established:
-- modules in snake_case under robs/
-- MuJoCo: mujoco.MjModel.from_xml_path / from_xml_string, mujoco.MjData, mujoco.viewer.launch_passive, mj_step in a timed loop
-- Hard Rule 5: every new module exposes one producer function consumed by a script in the same task
-- XML models (MJCF/URDF) live under robs/models/
+- Schema `K1/world_database/environments.schema.json` is K1-T06, **fixed; not modified** (residential index.md: "`K1/world_database/environments.schema.json` (K1-T06, fixed; **not modified**)").
+- Additive-only rule (audit.md): "K1 never modifies existing validated work. All K1 extensions are additive — new content only. K1 does not edit `atlas01_config.json`, URDF, MJCF, CAD spec, tests, or any Mission evidence."
+- No robot numbers in K1; robot numbers live read-only in `requirements/atlas01_config.json`.
+- "A simulation is not physical validation." Regulatory minimums are recorded as such, never as measured building conditions.
+- Null blocks for unknowns: `confidence: "unverified"`, `applicable: "pending"`, `evidence_tier: null`, `source: null`, `measurement_method: null`.
+- Populated blocks carry evidence tier "published" with exact citation + source URL; multi-variant limitations documented in `notes` + `source_provenance.extracted_parameters`.
+- Each entry: `schema_version: "1.0.0"`, `environment_id` matching `^ENV-[A-Z]+-[A-Z0-9-]+$`, `family`, `building_type`, `location`, `properties` (populated categories only), `source_provenance` (all 9 keys), `notes`.
+- Family enum includes `industrial` and `controlled_testing`.
+- Windows PowerShell 5.1; ASCII-only commands; UTF-8 no BOM, LF line endings.
+- "Research and verify exact IDs; never guess" — verify every standard ID against live sources; never fabricate ISO/IEC/BIS identifiers.
+- "Do not generate speculative bulk test cases" — tests are data-structure/evidence-integrity checks only, walking real entries.
 
 ### Existing objects this change extends
-None (greenfield). PyBullet plan in current_plan.md is superseded in full.
+- `K1/world_database/environments.schema.json` (read-only neighbor; fixed).
+- `K1/world_database/industrial/factory.json` — ENV-IN-FAC-001, family `industrial`, building_type `factory`, Indian Group G-1 (NBC SP 7:2016). Its `applicability` cross-references `warehouse.json` for Group H storage.
+- `K1/world_database/residential/{house,apartment,multi_storey}.json` + `index.md` + `coverage.md` + `test_residential_entries.py` — completed-family template to mirror.
+- `K1/world_database/test_environments.py` — schema acceptance tests (not modified).
+- `K1/research/coverage_report.md` — IS 196:2024 atmospheric test conditions (27 °C / 65 % RH / 1013 mbar; range 15–35 °C, 45–75 % RH); environmental test methods vibration Test Fc / damp heat Test Cab via BIS portal.
 
 ### Genuinely new surface
-- requirements.txt (mujoco, numpy, opencv-python-headless for vision)
-- robs/__init__.py
-- robs/sim.py — MuJoCo model load, step loop, viewer launch/close
-- robs/models/humanoid.xml — bipedal humanoid MJCF: joints, actuators, IMU, camera, torso/head/limbs, real masses + COM
-- robs/scene.py — ground plane, object block, shelf, camera/light placement
-- robs/locomotion.py — gait pattern producing joint targets to walk to a target
-- robs/vision.py — camera image -> object position (color-based CV detection)
-- robs/grasp.py — IK-ish grasp: approach, close fixed constraint on object, lift
-- robs/demo_pick_place.py — full task: walk → locate → grasp → lift → place → release
-- robs/run_sim.py — entry main() wiring sim+scene+humanoid+demo
-- robs/bom.yaml — off-the-shelf BOM (motors, sensors, compute) matching the simulated model
-- robs/isaac/humanoid.usd + robs/isaac/porting.md — Isaac Lab USD skeleton + porting doc (v2; unverified until Isaac Sim installed)
+- Task 1: `K1/world_database/industrial/warehouse.json` (Group H storage).
+- Task 2: `K1/world_database/controlled_testing/{environmental_test_chamber,vibration_test_lab}.json`.
+- Task 3: `index.md` + `coverage.md` for industrial and controlled_testing families.
+- Task 4: `test_industrial_entries.py` + `test_controlled_testing_entries.py`.
+- Task 5: validation run (no repo writes).
 
 ### Stored vs derived vs projected
-- Stored: MuJoCo body/joint positions, actuator states, object/shelf poses (live in physics server)
-- Derived: end-effector pose (site positions), object pixel->world via camera model, gait joint targets
-- Projected: BOM spec sheet maps simulated actuator specs to real part numbers
+- All environment values are **stored** (recorded in JSON). None derived or projected at entry level. No derived values introduced.
 
 ### Producers and consumers
-- Task 1: Producer init_sim in sim.py; Consumer main in run_sim.py
-- Task 2: Producer load_humanoid (from humanoid.xml); Consumer sim loop / demo
-- Task 3: Producer build_scene in scene.py; Consumer run_sim.py / demo
-- Task 4: Producer walk_to in locomotion.py; Consumer demo_pick_place.py
-- Task 5: Producer locate_object in vision.py + grasp in grasp.py; Consumer demo_pick_place.py
-- Task 6: Producer run_pick_place in demo_pick_place.py; Consumer main in run_sim.py (runs full demo)
-- Task 7: Producer constrained model (humanoid.xml edits) + bom.yaml; Consumer sim verifies torque/speed caps respected
-- Task 8: Producer usd_export skeleton in isaac/; Consumer porting.md (v2, blocked on Isaac Sim install)
+- Producer: Software Engineer (writes JSON entries, index.md, coverage.md, entry tests).
+- Consumer: jsonschema `Draft202012Validator` via `test_environments.py` and new family entry tests; Coordinator (evidence review / acceptance gate).
 
-### Open questions for the user
-None blocking v1. Isaac Lab v2 is documented but unverifiable until they install NVIDIA Isaac Sim/Omniverse.
+## Plan (execution order per supervisor)
 
-## Tasks (numbered; v1 tasks 1-7 are the shippable flagship demo)
+### Task 1 — Industrial family: warehouse.json (Group H storage) — COMPLETE
+Intent: Record an Indian Group H storage warehouse environment entry that completes the industrial family alongside the existing factory entry, with source provenance and no invented dimensions.
+Files: CREATE `K1/world_database/industrial/warehouse.json` ✅ created
+Producer/consumer: Producer — Software Engineer (warehouse.json). Consumer — schema validator + industrial entry test (Task 4, pending).
+Reviews: Software Engineer PASSED (schema + evidence integrity); Security Auditor APPROVED/PASS; Code Reviewer APPROVED.
+Result: `ENV-IN-WHS-001`, `family: "industrial"`, `building_type: "warehouse"`, `location: "India"`; 23 blocks (9 published / 14 null); no robot numbers; no invented values; all 9 source_provenance keys present.
 
-1. Scaffold project + core MuJoCo sim loop. Create requirements.txt, robs/__init__.py, robs/sim.py (init_sim, step, close), robs/run_sim.py (main: load empty model, viewer, step N seconds, close). Verifies MuJoCo GUI opens & closes cleanly. — DONE (Code Reviewer APPROVED; minor docstring/import/opencv findings to clean up during Task 2 edits).
-2. Humanoid body XML. Create robs/models/humanoid.xml (bipedal MJCF: torso, head, 2 arms, 2 legs with revolute joints, actuators, IMU + camera sensors, realistic masses/COM). load_humanoid returns model+data. EDIT robs/sim.py (load_humanoid + path detection in init_sim). EDIT robs/run_sim.py (use load_humanoid instead of empty model; clean up Task 1 review findings). **ACCEPTANCE: torso holds z≈0.95 and COM x≈0 for the full 5s (measured over time, not just at t=0). REJECTED once for collapse at 0.06s — must achieve standing stability before Task 3.**
-3. Scene + objects. Create robs/scene.py (build_scene: ground plane, object block, table/shelf, overhead light, camera aimed at workspace). Wire into run_sim.py.
-4. Locomotion policy. Create robs/locomotion.py (walk_to: gait pattern computes joint position targets to move base toward a target). Producer/consumer with demo.
-5. Vision + grasp. Create robs/vision.py (locate_object: camera image -> object world position via color threshold) and robs/grasp.py (approach target, fixed-constraint grasp, lift, release). Opencv-python-headless for image processing. — CODE DELIVERED (vision 700/700 block detection, torso stable, exit 0). BLOCKER: block on floor at z=0.06 below arm reach (~0.66); locomotion too slow (~1.5cm/5s) to reach block at x=1.0. Grasp→lift can't complete until fixed.
-5.5. FIX block reachability + locomotion speed. EDIT robs/scene.py (make block static, place at arm-reachable height z≈0.72). EDIT robs/locomotion.py (increase gait step amplitude so base reaches block in ~4s). **ACCEPTANCE: python robs/run_sim.py shows humanoid walk→locate→grasp→lift block, torso z≈0.95, exit 0.**
-6. Full pick-and-place demo. Create robs/demo_pick_place.py (run_pick_place: walk to object → vision locate → grasp → lift → place on shelf → release). Edit run_sim.py main() to run demo.
-7. Physics constraints + BOM spec sheet. Edit humanoid.xml (actuator torque/speed limits, add battery mass link to match real COM). Create robs/bom.yaml (off-the-shelf motors/sensors/compute part numbers mirroring simulated actuators). Verifies sim respects torque/speed caps.
-8. Isaac Lab port target (v2). Create robs/isaac/humanoid.usd skeleton + robs/isaac/porting.doc (MJCF→USD conversion path, Isaac Lab task setup). Marked unverified until Isaac Sim installed; does not block v1.
+### Task 2 — Controlled testing family: environment entries — COMPLETE
+Intent: Create the controlled_testing environment family with two entries: environmental test chamber (IS 196:2024 standard test atmosphere) and vibration test lab (Test Fc), with source provenance and explicit limitations — labelled as test-atmosphere/test-method reference values, never as measured outdoor or building conditions.
+Files: CREATE `K1/world_database/controlled_testing/environmental_test_chamber.json` (ENV-CT-ETC-001) ✅, `K1/world_database/controlled_testing/vibration_test_lab.json` (ENV-CT-VTL-001) ✅
+Reviews: Software Engineer PASSED (schema VALID + existing suite 12/12); Security Auditor APPROVED/PASS both files; Code Reviewer APPROVED/PASS both files.
+Result: both entries valid against schema; chamber records IS 196:2024 27 °C / 65 % RH / 1013 mbar + range 15–35 °C / 45–75 % RH / 860–1060 mbar as published reference values; vibration lab treats Test Fc as method only, all blocks null-blocked; no robot numbers; no invented values; all 9 source_provenance keys.
 
-## Conventions that apply (local, being established)
-- mujoco.viewer.launch_passive for GUI; viewer.close() balanced
-- mj_step in a timed loop (real-time-ish), never a single step
-- snake_case modules under robs/; XML models under robs/models/
-- vision uses opencv-python-headless (headless, no GUI backend needed)
+### Task 3 — Family index.md + coverage.md — COMPLETE
+Intent: Create evidence-report documents (index.md + coverage.md) for industrial and controlled_testing families, mirroring residential templates.
+Files: CREATE `K1/world_database/industrial/index.md`, `K1/world_database/industrial/coverage.md`, `K1/world_database/controlled_testing/index.md`, `K1/world_database/controlled_testing/coverage.md` ✅ all four created
+Reviews: Security Auditor PASS all four; Code Reviewer APPROVED/PASS (structure, boundary statement, no robot numbers, value traceability, tier honesty, internal consistency, UTF-8 no BOM/LF).
+Result: four docs verified; values trace to actual entry blocks; boundary statement present; no robot numbers; no existing files touched.
 
-## Failure modes to avoid
-- Viewer window closes immediately (keep viewer running loop, not script exit)
-- Humanoid falls over on load (stiff enough PD gains, feet contact, reasonable COM)
-- Vision threshold fails under MuJoCo lighting (tune HSV range, log object pixel coords to verify)
-- Fixed-constraint grasp jitters/drops object (constraint stiffness/damping, only grasp when close)
-- Torque/speed caps violated by gait targets (clamp targets to actuator limits in locomotion.py)
+### Task 4 — Entry-level validation tests — IN DELEGATION
+Files: CREATE `K1/world_database/industrial/test_industrial_entries.py`, `K1/world_database/controlled_testing/test_controlled_testing_entries.py`
+Producer/consumer: these test files are the consumer of the JSON entries produced in Tasks 1–2 (Hard Rule 5). They validate every entry against `environments.schema.json` and run evidence-integrity checks (provenance keys, null-block rules, source/tier rules, measured-not-regulatory, applicable flag + measurement_method on populated blocks), mirroring `test_residential_entries.py`. They do not test inline fixtures — they walk real entries.
 
-## Out of scope
-- Isaac Lab runtime verification (needs Isaac Sim install — v2), learned neural policies (v2), multi-robot, ROS2 integration, hardware manufacturing, video recording.
+### Task 5 — Schema validation run + evidence review (acceptance gate)
+Files: N/A — verification run only.
 
----
-**Old PyBullet plan fully superseded.** Awaiting your approval to begin delegating Task 1.
+## Next step
+Delegate Task 4 (entry-level validation tests) to Software Engineer. Do not start Task 5 until Task 4 is complete, secured, and independently reviewed.

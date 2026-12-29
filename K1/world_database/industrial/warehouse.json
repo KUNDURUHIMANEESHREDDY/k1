@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-IN-WHS-001",
+  "family": "industrial",
+  "building_type": "warehouse",
+  "location": "India",
+  "properties": {
+    "floor": {
+      "material": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "friction": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "stairs": {
+      "rise": {
+        "value": 0.15,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum riser height for non-residential / other buildings)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum permitted riser 150 mm, non-residential / other buildings incl. storage)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.2.4.3.1 (General): maximum height of riser 150 mm for other buildings; per Karnataka State Fire and Emergency Services Group H Storage building checklist quoting NBC Part 4",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "tread": {
+        "value": 0.30,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum tread width without nosing for non-residential / other buildings)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum tread width without nosing 300 mm, non-residential / other buildings incl. storage)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.2.4.3.1 (General): minimum width of tread without nosing 300 mm for other buildings; per Karnataka State Fire and Emergency Services Group H Storage building checklist quoting NBC Part 4",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "width": {
+        "value": 1.50,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum clear stair width, Storage H)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum clear stair width 1.50 m for Storage H)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.2.4.3.2 (internal staircases): minimum width 1.50 m; per Karnataka State Fire and Emergency Services Group H Storage building checklist: '1) Storage H : 1.50 m' quoting Clause 4.4.2.4.3.2",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "doors": {
+      "width": {
+        "value": 1.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum exit doorway width, non-assembly occupancy)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum exit door width 1000 mm, non-assembly occupancy incl. storage)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.2.4.1 doorways(b): no exit doorway shall be less than 1000 mm in width except assembly buildings (2000 mm); Group H storage is non-assembly, so 1000 mm applies",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "height": {
+        "value": 2.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum exit door height)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum exit door height 2000 mm)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.2.4.1 doorways(b): doorways shall be not less than 2000 mm in height",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "opening_force": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "corridors": {
+      "width": {
+        "value": 1.5,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum corridor/exit access width, non-residential)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum corridor/exit access width 1.5 m, non-residential; rack aisles serving as exit access fall under this minimum, NBC prescribes no separate rack-aisle width)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.3: minimum corridor/exit access width 1.5 m for non-residential buildings (residential 1.0 m); secondary source (InfraLens NBC Part 4 summary), clause not directly verified from NBC text",
+        "evidence_tier": "published",
+        "confidence": "low",
+        "applicable": true
+      },
+      "turning_clearance": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "ramps": {
+      "gradient": {
+        "value": "1:12",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum ramp gradient, Table 10 row i: 150-300 mm level difference)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum ramp gradient for small level differences)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, Table 10 (B-6.2.2): level difference 150-300 mm -> gradient 1:12, width 1 200 mm",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "surface": {
+        "value": "non-glare, smooth, level, even, slip-resistant",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (surface finish)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; ramp surface requirement)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-6.2.4 (ramp and landing surfaces): non-glare, smooth, level, even and slip-resistant even when wet",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "lighting": {
+      "illuminance": {
+        "value": 150,
+        "unit": "lux",
+        "uncertainty": {
+          "type": "range",
+          "unit": "lux",
+          "method": "NBC Part 8 Table 4 range 100-150-200 lux (three successive steps); middle value (150 lux) = recommended service illuminance per 4.1.3.2; higher step used when low reflectance/contrast, errors costly, critical visual work, or accuracy/productivity matters",
+          "value": null,
+          "range": {
+            "min": 100,
+            "max": 200
+          }
+        },
+        "measurement_method": "published code requirement (exact printed range; middle value recorded as recommended service illuminance)",
+        "source": "NBC (SP 7:2016) Vol. 2, Part 8 Building Services, Section 1 Lighting and Natural Ventilation, Table 4 Recommended Values of Illuminance (Clauses 4.1.3, 4.1.3.2, 4.3.2 & 4.3.2.1), warehouse/storage item: range 100-150-200 lux; middle value 150 lux = recommended service illuminance (per hublit Light Lab NBC India data and hilums warehouse lighting reference, both citing NBC Part 8)",
+        "evidence_tier": "published",
+        "confidence": "low",
+        "applicable": true
+      },
+      "shadows": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "temperature": {
+      "minimum": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "normal": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "maximum": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "humidity": {
+      "relative_humidity": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "obstacles": {
+      "dimensions": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "location": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "mobility": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "human_activity": {
+      "density": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "movement_patterns": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS); Government of India - Ministry of Housing and Urban Affairs (MoHUA); Karnataka State Fire and Emergency Services",
+    "publication_date": "SP 7:2016 (2016); SP 7:2026 established and SP 7:2016 withdrawn 2026 (Gazette of India notification CG-DL-E-30042026-272177); Karnataka State Fire and Emergency Services Group H Storage building checklist",
+    "document_version": "NBC (SP 7:2016) Vol. 1 Part 4 Fire and Life Safety (Group H storage, Clauses 3.1.9, 4.4.2.4.1, 4.4.2.4.3.1, 4.4.2.4.3.2, 4.4.3, Table 22, Cl. 4.6); NBC (SP 7:2016) Vol. 1 Part 3 Table 10 B-6.2.2 and B-6.2.4 (ramps); NBC (SP 7:2016) Vol. 2 Part 8 Building Services Section 1 Table 4 (lighting); SP 7:2026 NBCS (current edition, excluded from values)",
+    "original_url": "https://standards.bis.gov.in/ ; https://ksfes.karnataka.gov.in/storage/pdf-files/Classifications%20of%20building/Group%20H%20Storage%20building%20%20High%20hazard.pdf ; https://egazette.gov.in/WriteReadData/2026/272177.pdf ; https://dfes.goa.gov.in/wp-content/uploads/2026/05/sp7_2026_nbcs-212-1480.pdf ; https://www.hublit.com/light-lab ; https://infralens.in/code/NBC Part-4-2016 ; https://hilums.com/applications/warehouse ; https://ukfireservices.com/uttarakhand_fire/wp-content/uploads/2016/06/nbc_part4_fls.pdf",
+    "source_type": "Indian national building code (BIS) / Indian government fire-safety and emergency-services documentation - Indian building standard",
+    "extracted_parameters": "Group H (Storage) definition NBC Part 4 Cl. 3.1.9 (warehouses, godowns, cold stores, truck terminals, transit sheds, storehouses); stair clear width Storage H 1.50 m (ksfes Group H checklist quoting NBC Part 4 Cl. 4.4.2.4.3.2); stair riser max 150 mm and tread min 300 mm without nosing (Cl. 4.4.2.4.3.1, other buildings incl. storage); exit door width min 1000 mm and height min 2000 mm (Cl. 4.4.2.4.1 doorways(b), non-assembly incl. storage); corridor/exit access min 1.5 m non-residential (Cl. 4.4.3, secondary source); ramp max gradient 1:12 for 150-300 mm level differences, width 1200 mm (Table 10 B-6.2.2); ramp surface non-glare/smooth/level/even/slip-resistant (B-6.2.4); lighting warehouse/storage range 100-150-200 lux, middle value 150 lux recommended service illuminance (Part 8 Table 4); Group H travel distance 22.5 m non-sprinklered / 45 m sprinklered (Part 4 Table 22, secondary InfraLens); sprinklers mandatory for Group H regardless of height (Part 4 Cl. 4.6); minimum two staircases (ksfes Group H checklist); floor material/friction, storage temperature/humidity, rack/pallet dimensions, staffing density/movement patterns NOT specified in NBC SP 7:2016 for Group H — recorded as null blocks with documented gap; fire separation and floor load NOT recorded — no schema block exists and no NBC value extracted",
+    "applicability": "Indian Group H (Storage) buildings — warehouses, godowns, cold stores, truck terminals, transit sheds, storehouses; NOT applicable to Group G industrial, Group J hazardous, residential, or other occupancies; rack storage configuration, floor load, fire separation and obstacle/human-activity parameters not recorded (no schema block / no NBC value)",
+    "confidence_limitations": "Regulatory minimums, not measured building conditions; no actual warehouse dimensions, racking, floor load, lighting or occupancy patterns measured on site; Group H recorded per Karnataka State Fire and Emergency Services Group H checklist and NBC Part 4 / Part 8 secondary summaries, but full NBC text not read directly; stair/door/ramp values carried from general egress and accessibility clauses (also apply to Group G industrial) — Group H-specific confirmation via ksfes stair width 1.50 m only; corridor width 1.50 m from a secondary source (InfraLens summary of Cl. 4.4.3, not directly verified), confidence low; lighting value from secondary lighting references (hublit/hilums) citing NBC Part 8 Table 4, exact sub-item number not directly verified, confidence low; SP 7:2016 withdrawn 2026 in favor of SP 7:2026 (National Building Construction Standards 2026) - values recorded reflect the 2016 edition as cited; local bye-laws and adopted edition authoritative; no ATLAS-01 hardware specifications; no robot numbers; no invented dimensions, standard IDs, or source URLs",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian industrial warehouse typology (Group H storage, Indian building standards), not international. Staging: this file records regulatory/minimum-requirement values from Indian national codes; it is not a measured building specification. Group H distinctives recorded where verifiable: Storage H stair width 1.50 m (ksfes Group H checklist), exit door 1000 mm x 2000 mm (non-assembly), lighting 150 lux recommended service illuminance (middle of NBC Part 8 Table 4 range 100-150-200 lux). Not recorded (no schema block / no NBC value extracted): fire separation, floor load, rack/pallet dimensions, obstacle mobility, staffing density and movement patterns — documented as null blocks with explicit gaps rather than invented. NBC Part 8 lighting range 100-150-200 lux (middle 150 lux recommended service illuminance) documented; loading-bay item 16.2.3.4 also 100-150-200 per hublit. Stair/door/ramp values carried from general egress clauses (also apply to Group G industrial); Group H-specific confirmation limited to ksfes stair width 1.50 m. SP 7 edition-status: BIS record and Gazette notification confirm SP 7:2016 withdrawn 2026 and SP 7:2026 established the same day — values recorded reflect the 2016 edition as cited; check local adoption before any construction use. No ATLAS-01 robot numbers; no invented dimensions; no measured building data."
+}
