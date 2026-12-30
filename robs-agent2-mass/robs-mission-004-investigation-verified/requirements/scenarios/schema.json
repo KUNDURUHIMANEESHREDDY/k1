@@ -1,0 +1,668 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robs:mission-004:scenario-schema",
+  "title": "ATLAS-01 Mission 004 experiment scenario",
+  "description": "Schema for Mission 004 scenario files consumed by every experiment. SIMULATION ONLY: a simulation is not physical validation and this schema makes no physical claim. Each scenario declares exactly one test family (F1-F6: nominal, actuator_variation, sensor_variation, terrain_variation, delay_variation, combined_uncertainty), the sha256 of requirements/atlas01_config.json at creation time (detects config drift), a list of integer seeds, per-parameter provenance tiers (manufacturer / derived / provisional; no manufacturer specification exists for any actuator or sensor parameter, so every unsupplied parameter is classified provisional with an explicit replacement trigger), per-family parameter ranges and per-family acceptance rules. Acceptance rules are per-family; there is no single overall success percentage. Delay quantization is documented as requested vs actual simulated delay per scenario.",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "family",
+    "config_hash",
+    "seeds",
+    "provenance",
+    "parameter_ranges",
+    "acceptance_rules",
+    "simulation_only",
+    "notes"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique scenario identifier."
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "nominal",
+        "actuator_variation",
+        "sensor_variation",
+        "terrain_variation",
+        "delay_variation",
+        "combined_uncertainty"
+      ],
+      "description": "Test family (F1-F6). Exactly one per scenario file."
+    },
+    "config_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of requirements/atlas01_config.json at scenario creation time; the validator fails on mismatch (config drift guard)."
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Integer seeds for this scenario. Task 9 requires >= 20 distinct seeds per family; the schema allows any list."
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance_document"
+    },
+    "parameter_ranges": {
+      "$ref": "#/$defs/parameter_ranges_document"
+    },
+    "acceptance_rules": {
+      "$ref": "#/$defs/acceptance_rules_document"
+    },
+    "simulation_only": {
+      "const": true,
+      "description": "Marker that this scenario is simulation only."
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable scenario description."
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "nominal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameter_ranges": {
+            "required": [
+              "nominal"
+            ]
+          },
+          "acceptance_rules": {
+            "required": [
+              "nominal"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "actuator_variation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameter_ranges": {
+            "required": [
+              "actuator_variation"
+            ]
+          },
+          "acceptance_rules": {
+            "required": [
+              "actuator_variation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "sensor_variation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameter_ranges": {
+            "required": [
+              "sensor_variation"
+            ]
+          },
+          "acceptance_rules": {
+            "required": [
+              "sensor_variation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "terrain_variation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameter_ranges": {
+            "required": [
+              "terrain_variation"
+            ]
+          },
+          "acceptance_rules": {
+            "required": [
+              "terrain_variation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "delay_variation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameter_ranges": {
+            "required": [
+              "delay_variation"
+            ]
+          },
+          "acceptance_rules": {
+            "required": [
+              "delay_variation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "combined_uncertainty"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameter_ranges": {
+            "required": [
+              "combined_uncertainty"
+            ]
+          },
+          "acceptance_rules": {
+            "required": [
+              "combined_uncertainty"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "tier_entry": {
+      "type": "object",
+      "required": [
+        "tier"
+      ],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "manufacturer",
+            "derived",
+            "provisional"
+          ],
+          "description": "Provenance tier of the parameter. No manufacturer specification exists for any actuator or sensor parameter; unsupplied parameters are provisional."
+        },
+        "replacement_trigger": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Condition under which a provisional parameter is replaced by supplier data. Required when tier is provisional."
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "provisional"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "replacement_trigger"
+            ]
+          }
+        }
+      ]
+    },
+    "provenance_map": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Map from parameter name to its tier entry.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z0-9_./-]+$": {
+          "$ref": "#/$defs/tier_entry"
+        }
+      }
+    },
+    "provenance_document": {
+      "type": "object",
+      "required": [
+        "actuation",
+        "sensing",
+        "delay",
+        "terrain"
+      ],
+      "properties": {
+        "actuation": {
+          "$ref": "#/$defs/provenance_map"
+        },
+        "sensing": {
+          "$ref": "#/$defs/provenance_map"
+        },
+        "delay": {
+          "$ref": "#/$defs/provenance_map"
+        },
+        "terrain": {
+          "$ref": "#/$defs/provenance_map"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Per-parameter tier classification across the actuator, sensing, delay and terrain families."
+    },
+    "nominal_block": {
+      "type": "object",
+      "required": [
+        "variation"
+      ],
+      "properties": {
+        "variation": {
+          "const": "none",
+          "description": "Nominal scenario: no parameter variation."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable note for the nominal block."
+        }
+      },
+      "additionalProperties": false,
+      "description": "F1 nominal: no variation. All values are read from requirements/atlas01_config.json."
+    },
+    "actuator_block": {
+      "type": "object",
+      "required": [
+        "parameters",
+        "variation_percent",
+        "targets",
+        "torque_limits_enforced",
+        "speed_limits_enforced"
+      ],
+      "properties": {
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "torque_max_nm",
+              "velocity_max_rad_s",
+              "kp_nm_per_rad",
+              "kv_nms_per_rad",
+              "damping_nms_per_rad",
+              "armature_kg_m2"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Exactly the actuator parameters that may vary: torque_max_nm, velocity_max_rad_s, kp_nm_per_rad, kv_nms_per_rad, damping_nms_per_rad, armature_kg_m2."
+        },
+        "variation_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Symmetric variation applied to each listed parameter, as percent of the config base value (nominal: +/-10%)."
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "joint",
+              "parameter"
+            ],
+            "properties": {
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Joint name from requirements/atlas01_config.json."
+              },
+              "parameter": {
+                "type": "string",
+                "enum": [
+                  "torque_max_nm",
+                  "velocity_max_rad_s",
+                  "kp_nm_per_rad",
+                  "kv_nms_per_rad",
+                  "damping_nms_per_rad",
+                  "armature_kg_m2"
+                ],
+                "description": "Actuator parameter varied on this joint."
+              }
+            },
+            "additionalProperties": false
+          },
+          "uniqueItems": true,
+          "description": "Optional per-joint, per-parameter variation targets. Every named joint must exist in the config."
+        },
+        "torque_limits_enforced": {
+          "const": true,
+          "description": "Joint torque_max_nm limits remain enforced under variation."
+        },
+        "speed_limits_enforced": {
+          "const": true,
+          "description": "Joint velocity_max_rad_s limits remain enforced under variation."
+        }
+      },
+      "additionalProperties": false,
+      "description": "F2 actuator variation: which parameters vary by +/-10%; torque and speed limits enforced under variation."
+    },
+    "sensor_block": {
+      "type": "object",
+      "required": [
+        "noise",
+        "bias",
+        "update_rate_hz",
+        "dropout_probability",
+        "targets"
+      ],
+      "properties": {
+        "noise": {
+          "type": "object",
+          "required": [
+            "distribution",
+            "std",
+            "units"
+          ],
+          "properties": {
+            "distribution": {
+              "type": "string",
+              "enum": [
+                "gaussian",
+                "uniform",
+                "none"
+              ],
+              "description": "Noise distribution type."
+            },
+            "std": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Noise standard deviation in the declared units."
+            },
+            "units": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Units of the noise std (e.g. rad, rad/s, N*m)."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Noise distribution with numeric std and units. Multipliers alone are insufficient."
+        },
+        "bias": {
+          "type": "number",
+          "description": "Constant sensor bias in the sensor's native units."
+        },
+        "update_rate_hz": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Sensor update rate in Hz."
+        },
+        "dropout_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability of a dropped sensor update per sample."
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Sensor names from requirements/atlas01_config.json this variation applies to."
+        }
+      },
+      "additionalProperties": false,
+      "description": "F3 sensor variation: noise distribution, std and units, bias, update rate (Hz), dropout probability. Anticipates sensor integration reaching controller inputs (Task 7)."
+    },
+    "delay_block": {
+      "type": "object",
+      "required": [
+        "requested_ms",
+        "timestep_s",
+        "documented_actual_timesteps",
+        "note"
+      ],
+      "properties": {
+        "requested_ms": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [
+              1,
+              5,
+              10,
+              20
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Requested delay values in ms, each from {1, 5, 10, 20}."
+        },
+        "timestep_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Simulation timestep in seconds; must equal requirements/atlas01_config.json simulation_defaults.timestep_s."
+        },
+        "documented_actual_timesteps": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueItems": true,
+          "description": "Actual simulated delay in timesteps: round(delay_ms / (timestep_s * 1000)) per requested delay, same order as requested_ms. At dt = 0.002 s the requested 1/5/10/20 ms quantize to 0.5/2.5/5/10 timesteps before rounding."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable note documenting requested vs actual simulated delay."
+        }
+      },
+      "additionalProperties": false,
+      "description": "F4 delay variation: requested vs actual simulated delay, with delay quantization documented (1 ms at a 2 ms timestep cannot be exact)."
+    },
+    "terrain_block": {
+      "type": "object",
+      "required": [
+        "friction",
+        "slope_deg",
+        "geometry",
+        "payload_kg"
+      ],
+      "properties": {
+        "friction": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min, max] floor friction coefficient."
+        },
+        "slope_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min, max] ground slope in degrees."
+        },
+        "geometry": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Terrain geometry identifier (e.g. flat_plane)."
+        },
+        "payload_kg": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min, max] payload mass in kg."
+        }
+      },
+      "additionalProperties": false,
+      "description": "F5 terrain variation: friction, slope, terrain geometry and payload, independently configurable."
+    },
+    "combined_block": {
+      "type": "object",
+      "required": [
+        "actuator",
+        "sensor",
+        "delay",
+        "terrain"
+      ],
+      "properties": {
+        "actuator": {
+          "$ref": "#/$defs/actuator_block"
+        },
+        "sensor": {
+          "$ref": "#/$defs/sensor_block"
+        },
+        "delay": {
+          "$ref": "#/$defs/delay_block"
+        },
+        "terrain": {
+          "$ref": "#/$defs/terrain_block"
+        }
+      },
+      "additionalProperties": false,
+      "description": "F6 combined uncertainty: simultaneous uncertainty across actuator, sensor, delay and terrain."
+    },
+    "parameter_ranges_document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nominal": {
+          "$ref": "#/$defs/nominal_block"
+        },
+        "actuator_variation": {
+          "$ref": "#/$defs/actuator_block"
+        },
+        "sensor_variation": {
+          "$ref": "#/$defs/sensor_block"
+        },
+        "terrain_variation": {
+          "$ref": "#/$defs/terrain_block"
+        },
+        "delay_variation": {
+          "$ref": "#/$defs/delay_block"
+        },
+        "combined_uncertainty": {
+          "$ref": "#/$defs/combined_block"
+        }
+      },
+      "description": "Per-family variation ranges. The block matching the scenario family is required; the validator cross-checks names and base values against requirements/atlas01_config.json."
+    },
+    "rule_entry": {
+      "type": "object",
+      "required": [
+        "metric",
+        "operator",
+        "threshold",
+        "unit"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Metric name the rule is evaluated against."
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "<=",
+            ">=",
+            "=="
+          ],
+          "description": "Comparison operator."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "PASS/FAIL threshold value."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unit of the threshold."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Human-readable note on the threshold origin."
+        }
+      },
+      "additionalProperties": false,
+      "description": "One named PASS/FAIL acceptance rule with an explicit threshold."
+    },
+    "rule_set": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/rule_entry"
+      },
+      "description": "Named PASS/FAIL acceptance rules for one family. Thresholds are fixed before execution and never changed after seeing results without approval."
+    },
+    "acceptance_rules_document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nominal": {
+          "$ref": "#/$defs/rule_set"
+        },
+        "actuator_variation": {
+          "$ref": "#/$defs/rule_set"
+        },
+        "sensor_variation": {
+          "$ref": "#/$defs/rule_set"
+        },
+        "terrain_variation": {
+          "$ref": "#/$defs/rule_set"
+        },
+        "delay_variation": {
+          "$ref": "#/$defs/rule_set"
+        },
+        "combined_uncertainty": {
+          "$ref": "#/$defs/rule_set"
+        }
+      },
+      "description": "Per-family acceptance rules. No single overall success percentage; each family carries its own rule set."
+    }
+  }
+}

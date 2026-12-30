@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-RES-MST-001",
+  "family": "residential",
+  "building_type": "multi_storey",
+  "location": "India",
+  "properties": {
+    "floor": {
+      "material": {
+        "value": "clay tile (carborundum finish)",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - qualitative slip-resistance rating, not a measurement",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published slip-resistance table",
+        "source": "Harmonised Guidelines and Standards for Universal Accessibility in India 2021 (MoHUA, March 2022), Appendix 2 'Slip resistance materials' table, row 1: Clay tiles (carborundum finish) - very good dry / very good wet",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "friction": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "roughness": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "stairs": {
+      "rise": {
+        "value": 0.15,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum riser height)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum permitted riser)",
+        "source": "NBC (SP 7:2016) Vol. 1, 12.18.1.3; SP 73:2023, Staircase general requirements (a)-(b): maximum riser 150 mm (one/two-family dwellings may use 190 mm)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "tread": {
+        "value": 0.3,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum tread width)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum tread width)",
+        "source": "NBC (SP 7:2016) Vol. 1, 12.18.1.2; SP 73:2023, Staircase general requirements (a): minimum tread width 300 mm (one/two-family dwellings 250 mm)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "width": {
+        "value": 1.5,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum clear width)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum clear stair width, high-rise residential)",
+        "source": "SP 73:2023 Table 38 (High-rise residential: 1.50 m); NBC (SP 7:2016) Vol. 1, 12.18.1.1(c) Residential hotel (A-5 and A-6): 1.50 m",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "doors": {
+      "width": {
+        "value": 1.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum exit door width)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum exit door width, non-assembly)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 4, 4.4.2.4.1(b): no exit doorway less than 1 000 mm in width (assembly buildings >= 2 000 mm); SP 73:2023 (exit door minimum width 1 m)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "height": {
+        "value": 2.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum exit door height)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; exit door minimum height, non-assembly)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 4, 4.4.2.4.1(b): doorways shall be not less than 2 000 mm in height (exit doors); SP 73:2023 general requirements (exit door minimum height 2.0 m)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "opening_force": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "corridors": {
+      "width": {
+        "value": 1.5,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum unobstructed corridor width)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum unobstructed corridor width, group housing/public buildings)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-5.2.2: minimum unobstructed width 1 500 mm, with a preference for 1 800 mm; Karnataka SP 73:2023: minimum unobstructed width 1.50 m (rooms both sides: 2.10 m)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "turning_clearance": {
+        "value": 1.5,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum turning circle diameter)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; turning circle diameter at corridor direction changes)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-5.2.2: changes of direction within a corridor shall have a turning circle with a diameter of 1 500 mm or more; MoHUA Harmonised Guidelines 2021, sec 4.4 fig 4.4 (1500 x 1500)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "ramps": {
+      "gradient": {
+        "value": "1:12",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum gradient, Table 10 row i: 150-300 mm level difference)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum ramp gradient for small level differences)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, Table 10 (B-6.2.2): level difference 150-300 mm -> gradient 1:12, width 1 200 mm",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "surface": {
+        "value": "non-glare, smooth, level, even, slip-resistant",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (surface finish)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; ramp surface requirement)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-6.2.4 (ramp and landing surfaces): non-glare, smooth, level, even and slip-resistant even when wet",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "lighting": {
+      "illuminance": {
+        "value": 100,
+        "unit": "lux",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum illumination level)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum corridor illumination)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-5.2.8: minimum illumination level at the corridor and manoeuvring zone shall be 100 lux",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "shadows": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS); Government of India - Ministry of Housing and Urban Affairs (MoHUA)",
+    "publication_date": "SP 7:2016 (2016); MoHUA Harmonised Guidelines 2021 (finalized March 2022); SP 73:2023 (2023)",
+    "document_version": "NBC (SP 7:2016) Vol. 1; SP 73:2023 (Standardized Development and Building Regulations, 2023); MoHUA Harmonised Guidelines and Standards for Universal Accessibility in India (2021)",
+    "original_url": "https://www.bis.gov.in/wp-content/uploads/2024/02/SP-73-Standardized-Development-and-Building-Regulations-2023.pdf ; https://archive.org/details/nationalbuilding01 ; https://www.mohua.gov.in/static/uploads/2026/03/8db1bdd5f890ef8949337f084e4596d0.pdf",
+    "source_type": "Indian building standard / national code (BIS); Indian government accessibility guidelines (MoHUA) - Indian building standard",
+    "extracted_parameters": "Stair minimum clear width 1.50 m (high-rise residential, SP 73:2023 Table 38, 15 m+ height; also 12.18.1.1(c) residential hotel A-5/A-6 1.50 m); minimum tread width 300 mm; maximum riser 150 mm; max 12 risers per flight; minimum clear headroom 2.2 m; exit door >= 1.00 m width / >= 2.00 m height (SP 7:2016 Part 4 4.4.2.4.1); accessible entrance door >= 900 mm (NBC Part 3 B-5.1; B-5.3.2.1 minimum clear opening 900 mm); minimum unobstructed corridor width 1.50 m (preference 1.80 m; 2.10 m when rooms on both sides, Karnataka SP 73:2023); turning circle 1.50 m diameter at direction changes; ramp max gradient 1:12 (150-300 mm level difference, Table 10); ramp surface non-glare/smooth/level/even/slip-resistant; corridor lighting minimum 100 lux (NBC Part 3 B-5.2.8; stairs minimum 150 lux B-6.3.4; Harmonised Guidelines 4.4.6 150 lux); floor surfaces stable/firm/level/slip-resistant (Appendix 2 slip-resistance table: 14 materials documented; schema records one value - clay tile (carborundum finish)); floor slip-resistance qualitative ratings only, no numeric coefficient",
+    "applicability": "Indian multi-storey residential buildings (high-rise, 15 m+ height; group housing; SP 73:2023 Table 38); exit requirements per NBC Part 4 (Fire and Life Safety); NBC Part 3 accessibility annex applies to public/group housing",
+    "confidence_limitations": "Regulatory minimums, not measured building conditions; no actual multi-storey building dimensions or conditions measured on site; NBC Part 3 applies to public/group housing; SP 7:2016 superseded in favor of SP 7:2026 (check local adoption); Harmonised Guidelines 2021 corridor lighting (150 lux) and NBC Part 3 (100 lux) differ - recorded value follows NBC Part 3; stair-width 15 m threshold per SP 73:2023 Table 38 boundary",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian multi-storey residential building (Indian building standard), not international. Staging: this file records regulatory/minimum-requirement values from Indian national codes and government accessibility guidelines; it is not a measured building specification. Multi-variant limitation: sources document multiple documented floor materials (clay tile - very good dry/wet; carpet - very good dry / good wet; rubber - very good dry/wet; PVC - very good dry / poor-fair wet; concrete - good dry / poor-fair wet; etc. - 14 materials, MoHUA Harmonised Guidelines 2021 Appendix 2); the schema records one value (clay tile (carborundum finish)); variants documented in source_provenance.extracted_parameters. Corridor width literature differs: NBC Part 3 B-5.2.2 (minimum 1 500 mm, preference 1 800 mm) vs Karnataka SP 73:2023 (1.50 m minimum; 2.10 m when rooms are on both sides; hospitals 2.40 m) - recorded value follows the NBC minimum; the rooms-both-sides variant is documented in extracted_parameters. Stair minimum clear width documented by SP 73:2023 Table 38 at 1.25 m (up to 15 m height) and 1.50 m (high-rise) - recorded value follows the high-rise (>15 m) row for a multi-storey building. No ATLAS-01 hardware specifications; no invented dimensions; no measured building data."
+}

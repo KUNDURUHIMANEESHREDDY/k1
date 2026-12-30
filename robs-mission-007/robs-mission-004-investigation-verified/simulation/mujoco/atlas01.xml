@@ -1,0 +1,209 @@
+<mujoco model="atlas01">
+  <!-- GENERATED FILE - DO NOT EDIT. Source: requirements/atlas01_config.json sha256=83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8 -->
+  <!-- Zero pose standing. Root link pitched in at z=0.9 m (derived from geometry). -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.1 0.15 0.2" rgb2="0.2 0.3 0.4" width="100" height="100"/>
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true"/>
+    <material name="atlas_body" rgba="0.72 0.75 0.8 1" specular="0.15" shininess="0.3"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.7 0.7 0.7"/>
+    <geom name="floor" type="plane" size="5 5 0.1" material="grid" friction="1 0.5 0.1" condim="3"/>
+    <body name="pelvis" pos="0 0 0.9">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0" mass="5.5" fullinertia="0.039966667 0.027316667 0.049316667 0 0 0"/>
+      <geom name="pelvis_visual" type="box" size="0.1 0.13 0.07" pos="0 0 0" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+      <geom name="pelvis_collision" type="box" size="0.1 0.13 0.07" pos="0 0 0" group="3" contype="2" conaffinity="1"/>
+      <body name="torso_link" pos="0 0 0.05">
+        <joint name="waist_yaw" type="hinge" axis="0 0 1" range="-0.79 0.79" damping="1" armature="0.05"/>
+        <inertial pos="0 0 1.5" mass="7.5" fullinertia="12.81225 12.792 0.09225 0 0 0"/>
+        <geom name="torso_link_visual" type="box" size="0.12 0.15 0.18" pos="0 0 0.2" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+        <geom name="torso_link_collision" type="box" size="0.12 0.15 0.18" pos="0 0 0.2" group="3" contype="2" conaffinity="1"/>
+        <site name="imu_torso_site" pos="0 0 0.2" size="0.01"/>
+        <body name="neck_link" pos="0 0 0.49">
+          <joint name="neck_yaw" type="hinge" axis="0 0 1" range="-1.22 1.22" damping="0.5" armature="0.01"/>
+          <inertial pos="0 0 0.01" mass="0.5" fullinertia="0.00036979167 0.00036979167 0.00050625 0 0 0"/>
+          <geom name="neck_link_visual" type="cylinder" size="0.045 0.02" pos="0 0 0.02" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+          <geom name="neck_link_collision" type="cylinder" size="0.045 0.02" pos="0 0 0.02" group="3" contype="2" conaffinity="1"/>
+          <body name="head" pos="0 0 0">
+            <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.79 0.7" damping="0.5" armature="0.01"/>
+            <inertial pos="0.02 0 0.28" mass="2" fullinertia="0.05072 0.05092 0.01172 0 -0.0028 0"/>
+            <geom name="head_visual" type="sphere" size="0.12" pos="0.01 0 0.14" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+            <geom name="head_collision" type="sphere" size="0.12" pos="0.01 0 0.14" group="3" contype="2" conaffinity="1"/>
+            <camera name="camera_head_left" pos="0.14 0.035 0.14" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+            <camera name="camera_head_right" pos="0.14 -0.035 0.14" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+          </body>
+        </body>
+        <body name="right_shoulder_link" pos="0 -0.2 0.435">
+          <joint name="right_shoulder_pitch" type="hinge" axis="0 -1 0" range="-0.87 2.79" damping="0.8" armature="0.02"/>
+          <inertial pos="0 0 0" mass="0.8" fullinertia="0.000968 0.000968 0.000968 0 0 0"/>
+          <geom name="right_shoulder_link_visual" type="sphere" size="0.055" pos="0 0 0" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+          <geom name="right_shoulder_link_collision" type="sphere" size="0.055" pos="0 0 0" group="3" contype="2" conaffinity="1"/>
+          <body name="right_shoulder_roll_link" pos="0 0 0">
+            <joint name="right_shoulder_roll" type="hinge" axis="-1 0 0" range="-0.35 2.62" damping="0.8" armature="0.02"/>
+            <inertial pos="0 0 -0.028" mass="0.8" fullinertia="0.00090666667 0.00090666667 0.0010816 0 0 0"/>
+            <geom name="right_shoulder_roll_link_visual" type="cylinder" size="0.052 0.035" pos="0 0 -0.035" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+            <geom name="right_shoulder_roll_link_collision" type="cylinder" size="0.052 0.035" pos="0 0 -0.035" group="3" contype="2" conaffinity="1"/>
+            <body name="right_upper_arm_link" pos="0 0 0">
+              <joint name="right_shoulder_yaw" type="hinge" axis="0 0 -1" range="-1.22 1.22" damping="0.5" armature="0.01"/>
+              <inertial pos="0 0 -0.195" mass="1.3" fullinertia="0.009685 0.009685 0.001625 0 0 0"/>
+              <geom name="right_upper_arm_link_visual" type="cylinder" size="0.05 0.12" pos="0 0 -0.15" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+              <geom name="right_upper_arm_link_collision" type="cylinder" size="0.05 0.12" pos="0 0 -0.15" group="3" contype="2" conaffinity="1"/>
+              <body name="right_forearm_link" pos="0 0 -0.3">
+                <joint name="right_elbow_pitch" type="hinge" axis="0 -1 0" range="0 2.53" damping="0.6" armature="0.015"/>
+                <inertial pos="0 0 -0.156" mass="1.2" fullinertia="0.0062059 0.0062059 0.0011094 0 0 0"/>
+                <geom name="right_forearm_link_visual" type="cylinder" size="0.043 0.11" pos="0 0 -0.13" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                <geom name="right_forearm_link_collision" type="cylinder" size="0.043 0.11" pos="0 0 -0.13" group="3" contype="2" conaffinity="1"/>
+                <body name="right_hand_link" pos="0 0 -0.27">
+                  <joint name="right_wrist_roll" type="hinge" axis="0 0 -1" range="-1.57 1.57" damping="0.3" armature="0.005"/>
+                  <inertial pos="0 0 -0.045" mass="0.9" fullinertia="0.0012525 0.0015225 0.00123 0 0 0"/>
+                  <geom name="right_hand_link_visual" type="box" size="0.05 0.04 0.05" pos="0 0 -0.05" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                  <geom name="right_hand_link_collision" type="box" size="0.05 0.04 0.05" pos="0 0 -0.05" group="3" contype="2" conaffinity="1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="left_shoulder_link" pos="0 0.2 0.435">
+          <joint name="left_shoulder_pitch" type="hinge" axis="0 -1 0" range="-0.87 2.79" damping="0.8" armature="0.02"/>
+          <inertial pos="0 0 0" mass="0.8" fullinertia="0.000968 0.000968 0.000968 0 0 0"/>
+          <geom name="left_shoulder_link_visual" type="sphere" size="0.055" pos="0 0 0" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+          <geom name="left_shoulder_link_collision" type="sphere" size="0.055" pos="0 0 0" group="3" contype="2" conaffinity="1"/>
+          <body name="left_shoulder_roll_link" pos="0 0 0">
+            <joint name="left_shoulder_roll" type="hinge" axis="1 0 0" range="-0.35 2.62" damping="0.8" armature="0.02"/>
+            <inertial pos="0 0 -0.028" mass="0.8" fullinertia="0.00090666667 0.00090666667 0.0010816 0 0 0"/>
+            <geom name="left_shoulder_roll_link_visual" type="cylinder" size="0.052 0.035" pos="0 0 -0.035" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+            <geom name="left_shoulder_roll_link_collision" type="cylinder" size="0.052 0.035" pos="0 0 -0.035" group="3" contype="2" conaffinity="1"/>
+            <body name="left_upper_arm_link" pos="0 0 0">
+              <joint name="left_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.22 1.22" damping="0.5" armature="0.01"/>
+              <inertial pos="0 0 -0.195" mass="1.3" fullinertia="0.009685 0.009685 0.001625 0 0 0"/>
+              <geom name="left_upper_arm_link_visual" type="cylinder" size="0.05 0.12" pos="0 0 -0.15" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+              <geom name="left_upper_arm_link_collision" type="cylinder" size="0.05 0.12" pos="0 0 -0.15" group="3" contype="2" conaffinity="1"/>
+              <body name="left_forearm_link" pos="0 0 -0.3">
+                <joint name="left_elbow_pitch" type="hinge" axis="0 -1 0" range="0 2.53" damping="0.6" armature="0.015"/>
+                <inertial pos="0 0 -0.156" mass="1.2" fullinertia="0.0062059 0.0062059 0.0011094 0 0 0"/>
+                <geom name="left_forearm_link_visual" type="cylinder" size="0.043 0.11" pos="0 0 -0.13" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                <geom name="left_forearm_link_collision" type="cylinder" size="0.043 0.11" pos="0 0 -0.13" group="3" contype="2" conaffinity="1"/>
+                <body name="left_hand_link" pos="0 0 -0.27">
+                  <joint name="left_wrist_roll" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.3" armature="0.005"/>
+                  <inertial pos="0 0 -0.045" mass="0.9" fullinertia="0.0012525 0.0015225 0.00123 0 0 0"/>
+                  <geom name="left_hand_link_visual" type="box" size="0.05 0.04 0.05" pos="0 0 -0.05" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                  <geom name="left_hand_link_collision" type="box" size="0.05 0.04 0.05" pos="0 0 -0.05" group="3" contype="2" conaffinity="1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_yaw_link" pos="0 -0.1 0">
+        <joint name="right_hip_yaw" type="hinge" axis="0 0 -1" range="-0.61 0.61" damping="1" armature="0.05"/>
+        <inertial pos="0 0 -0.027" mass="0.9" fullinertia="0.0010881 0.0010881 0.00162 0 0 0"/>
+        <geom name="right_hip_yaw_link_visual" type="cylinder" size="0.06 0.03" pos="0 0 -0.03" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+        <geom name="right_hip_yaw_link_collision" type="cylinder" size="0.06 0.03" pos="0 0 -0.03" group="3" contype="2" conaffinity="1"/>
+        <body name="right_hip_roll_link" pos="0 0 0">
+          <joint name="right_hip_roll" type="hinge" axis="-1 0 0" range="-0.35 0.79" damping="1.5" armature="0.08"/>
+          <inertial pos="0 0 -0.027" mass="0.9" fullinertia="0.001143 0.001143 0.0017298 0 0 0"/>
+          <geom name="right_hip_roll_link_visual" type="cylinder" size="0.062 0.03" pos="0 0 -0.03" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+          <geom name="right_hip_roll_link_collision" type="cylinder" size="0.062 0.03" pos="0 0 -0.03" group="3" contype="2" conaffinity="1"/>
+          <body name="right_thigh_link" pos="0 0 0">
+            <joint name="right_hip_pitch" type="hinge" axis="0 -1 0" range="-0.52 2.09" damping="2" armature="0.1"/>
+            <inertial pos="0 0 -0.88" mass="4" fullinertia="1.791225 1.791225 0.01125 0 0 0"/>
+            <geom name="right_thigh_link_visual" type="cylinder" size="0.075 0.18" pos="0 0 -0.22" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+            <geom name="right_thigh_link_collision" type="cylinder" size="0.075 0.18" pos="0 0 -0.22" group="3" contype="2" conaffinity="1"/>
+            <body name="right_shin_link" pos="0 0 -0.44">
+              <joint name="right_knee_pitch" type="hinge" axis="0 1 0" range="0 2.35" damping="2" armature="0.1"/>
+              <inertial pos="0 0 -0.64" mass="3.2" fullinertia="0.65303787 0.65303787 0.0053824 0 0 0"/>
+              <geom name="right_shin_link_visual" type="cylinder" size="0.058 0.17" pos="0 0 -0.2" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+              <geom name="right_shin_link_collision" type="cylinder" size="0.058 0.17" pos="0 0 -0.2" group="3" contype="2" conaffinity="1"/>
+              <body name="right_ankle_link" pos="0 0 -0.4">
+                <joint name="right_ankle_pitch" type="hinge" axis="0 -1 0" range="-0.79 0.44" damping="1" armature="0.05"/>
+                <inertial pos="0 0 0" mass="0.7" fullinertia="0.000448 0.000448 0.000448 0 0 0"/>
+                <geom name="right_ankle_link_visual" type="sphere" size="0.04" pos="0 0 0" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                <geom name="right_ankle_link_collision" type="sphere" size="0.04" pos="0 0 0" group="3" contype="2" conaffinity="1"/>
+                <body name="right_foot_link" pos="0 0 0">
+                  <joint name="right_ankle_roll" type="hinge" axis="-1 0 0" range="-0.44 0.44" damping="0.8" armature="0.03"/>
+                  <inertial pos="0.024 0 -0.036" mass="1.2" fullinertia="0.0012132 0.0061824 0.0065892 0 2.88e-05 0"/>
+                  <geom name="right_foot_link_visual" type="box" size="0.12 0.045 0.03" pos="0.02 0 -0.03" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                  <geom name="right_foot_link_collision" type="box" size="0.12 0.045 0.03" pos="0.02 0 -0.03" group="3" contype="2" conaffinity="1"/>
+                  <site name="foot_contact_right_site" pos="0.02 0 -0.06" size="0.01"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="left_hip_yaw_link" pos="0 0.1 0">
+        <joint name="left_hip_yaw" type="hinge" axis="0 0 1" range="-0.61 0.61" damping="1" armature="0.05"/>
+        <inertial pos="0 0 -0.027" mass="0.9" fullinertia="0.0010881 0.0010881 0.00162 0 0 0"/>
+        <geom name="left_hip_yaw_link_visual" type="cylinder" size="0.06 0.03" pos="0 0 -0.03" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+        <geom name="left_hip_yaw_link_collision" type="cylinder" size="0.06 0.03" pos="0 0 -0.03" group="3" contype="2" conaffinity="1"/>
+        <body name="left_hip_roll_link" pos="0 0 0">
+          <joint name="left_hip_roll" type="hinge" axis="1 0 0" range="-0.35 0.79" damping="1.5" armature="0.08"/>
+          <inertial pos="0 0 -0.027" mass="0.9" fullinertia="0.001143 0.001143 0.0017298 0 0 0"/>
+          <geom name="left_hip_roll_link_visual" type="cylinder" size="0.062 0.03" pos="0 0 -0.03" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+          <geom name="left_hip_roll_link_collision" type="cylinder" size="0.062 0.03" pos="0 0 -0.03" group="3" contype="2" conaffinity="1"/>
+          <body name="left_thigh_link" pos="0 0 0">
+            <joint name="left_hip_pitch" type="hinge" axis="0 -1 0" range="-0.52 2.09" damping="2" armature="0.1"/>
+            <inertial pos="0 0 -0.88" mass="4" fullinertia="1.791225 1.791225 0.01125 0 0 0"/>
+            <geom name="left_thigh_link_visual" type="cylinder" size="0.075 0.18" pos="0 0 -0.22" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+            <geom name="left_thigh_link_collision" type="cylinder" size="0.075 0.18" pos="0 0 -0.22" group="3" contype="2" conaffinity="1"/>
+            <body name="left_shin_link" pos="0 0 -0.44">
+              <joint name="left_knee_pitch" type="hinge" axis="0 1 0" range="0 2.35" damping="2" armature="0.1"/>
+              <inertial pos="0 0 -0.64" mass="3.2" fullinertia="0.65303787 0.65303787 0.0053824 0 0 0"/>
+              <geom name="left_shin_link_visual" type="cylinder" size="0.058 0.17" pos="0 0 -0.2" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+              <geom name="left_shin_link_collision" type="cylinder" size="0.058 0.17" pos="0 0 -0.2" group="3" contype="2" conaffinity="1"/>
+              <body name="left_ankle_link" pos="0 0 -0.4">
+                <joint name="left_ankle_pitch" type="hinge" axis="0 -1 0" range="-0.79 0.44" damping="1" armature="0.05"/>
+                <inertial pos="0 0 0" mass="0.7" fullinertia="0.000448 0.000448 0.000448 0 0 0"/>
+                <geom name="left_ankle_link_visual" type="sphere" size="0.04" pos="0 0 0" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                <geom name="left_ankle_link_collision" type="sphere" size="0.04" pos="0 0 0" group="3" contype="2" conaffinity="1"/>
+                <body name="left_foot_link" pos="0 0 0">
+                  <joint name="left_ankle_roll" type="hinge" axis="1 0 0" range="-0.44 0.44" damping="0.8" armature="0.03"/>
+                  <inertial pos="0.024 0 -0.036" mass="1.2" fullinertia="0.0012132 0.0061824 0.0065892 0 2.88e-05 0"/>
+                  <geom name="left_foot_link_visual" type="box" size="0.12 0.045 0.03" pos="0.02 0 -0.03" group="2" contype="0" conaffinity="0" material="atlas_body"/>
+                  <geom name="left_foot_link_collision" type="box" size="0.12 0.045 0.03" pos="0.02 0 -0.03" group="3" contype="2" conaffinity="1"/>
+                  <site name="foot_contact_left_site" pos="0.02 0 -0.06" size="0.01"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <accelerometer name="imu_torso_acc" site="imu_torso_site"/>
+    <gyro name="imu_torso_gyro" site="imu_torso_site"/>
+    <touch name="foot_contact_left" site="foot_contact_left_site"/>
+    <touch name="foot_contact_right" site="foot_contact_right_site"/>
+  </sensor>
+  <actuator>
+    <motor name="waist_yaw_actuator" joint="waist_yaw" gear="1" ctrlrange="-60 60" forcerange="-60 60"/>
+    <motor name="neck_yaw_actuator" joint="neck_yaw" gear="1" ctrlrange="-5 5" forcerange="-5 5"/>
+    <motor name="neck_pitch_actuator" joint="neck_pitch" gear="1" ctrlrange="-5 5" forcerange="-5 5"/>
+    <motor name="right_shoulder_pitch_actuator" joint="right_shoulder_pitch" gear="1" ctrlrange="-40 40" forcerange="-40 40"/>
+    <motor name="right_shoulder_roll_actuator" joint="right_shoulder_roll" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="right_shoulder_yaw_actuator" joint="right_shoulder_yaw" gear="1" ctrlrange="-20 20" forcerange="-20 20"/>
+    <motor name="right_elbow_pitch_actuator" joint="right_elbow_pitch" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="right_wrist_roll_actuator" joint="right_wrist_roll" gear="1" ctrlrange="-8 8" forcerange="-8 8"/>
+    <motor name="left_shoulder_pitch_actuator" joint="left_shoulder_pitch" gear="1" ctrlrange="-40 40" forcerange="-40 40"/>
+    <motor name="left_shoulder_roll_actuator" joint="left_shoulder_roll" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="left_shoulder_yaw_actuator" joint="left_shoulder_yaw" gear="1" ctrlrange="-20 20" forcerange="-20 20"/>
+    <motor name="left_elbow_pitch_actuator" joint="left_elbow_pitch" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="left_wrist_roll_actuator" joint="left_wrist_roll" gear="1" ctrlrange="-8 8" forcerange="-8 8"/>
+    <motor name="right_hip_yaw_actuator" joint="right_hip_yaw" gear="1" ctrlrange="-60 60" forcerange="-60 60"/>
+    <motor name="right_hip_roll_actuator" joint="right_hip_roll" gear="1" ctrlrange="-120 120" forcerange="-120 120"/>
+    <motor name="right_hip_pitch_actuator" joint="right_hip_pitch" gear="1" ctrlrange="-150 150" forcerange="-150 150"/>
+    <motor name="right_knee_pitch_actuator" joint="right_knee_pitch" gear="1" ctrlrange="-150 150" forcerange="-150 150"/>
+    <motor name="right_ankle_pitch_actuator" joint="right_ankle_pitch" gear="1" ctrlrange="-100 100" forcerange="-100 100"/>
+    <motor name="right_ankle_roll_actuator" joint="right_ankle_roll" gear="1" ctrlrange="-50 50" forcerange="-50 50"/>
+    <motor name="left_hip_yaw_actuator" joint="left_hip_yaw" gear="1" ctrlrange="-60 60" forcerange="-60 60"/>
+    <motor name="left_hip_roll_actuator" joint="left_hip_roll" gear="1" ctrlrange="-120 120" forcerange="-120 120"/>
+    <motor name="left_hip_pitch_actuator" joint="left_hip_pitch" gear="1" ctrlrange="-150 150" forcerange="-150 150"/>
+    <motor name="left_knee_pitch_actuator" joint="left_knee_pitch" gear="1" ctrlrange="-150 150" forcerange="-150 150"/>
+    <motor name="left_ankle_pitch_actuator" joint="left_ankle_pitch" gear="1" ctrlrange="-100 100" forcerange="-100 100"/>
+    <motor name="left_ankle_roll_actuator" joint="left_ankle_roll" gear="1" ctrlrange="-50 50" forcerange="-50 50"/>
+  </actuator>
+</mujoco>

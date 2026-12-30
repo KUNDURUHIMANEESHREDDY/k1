@@ -1,0 +1,5 @@
+trial_id,seed,passed,simulation_ok,state_finite,failure_reasons,wall_time_s,steps_completed,pelvis_max_tilt_deg,max_utilisation_window,max_command_excess_nm,max_applied_excess_nm
+mission-004-f3-sensor-001-s0,0,1,1,1,,1.641984,5000,0.0216949,0.0868446,0,0
+mission-004-f3-sensor-001-s1,1,1,1,1,,1.454013,5000,0.026092,0.0868446,0,0
+mission-004-f3-sensor-001-s2,2,1,1,1,,1.449867,5000,0.0229613,0.0868446,0,0
+mission-004-f3-sensor-001-s3,3,1,1,1,,1.529310,5000,0.0599987,0.0868446,0,0

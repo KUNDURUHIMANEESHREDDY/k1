@@ -1,0 +1,212 @@
+{
+  "scenario_id": "mission-004-f3-sensor-001",
+  "family": "sensor_variation",
+  "config_hash": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "provenance": {
+    "actuation": {
+      "kp_nm_per_rad": {
+        "tier": "derived"
+      },
+      "kv_nms_per_rad": {
+        "tier": "derived"
+      },
+      "armature_kg_m2": {
+        "tier": "derived"
+      },
+      "damping_nms_per_rad": {
+        "tier": "derived"
+      }
+    },
+    "sensing": {
+      "imu_torso": {
+        "tier": "derived"
+      },
+      "camera_head_left": {
+        "tier": "derived"
+      },
+      "camera_head_right": {
+        "tier": "derived"
+      },
+      "foot_contact_left": {
+        "tier": "derived"
+      },
+      "foot_contact_right": {
+        "tier": "derived"
+      }
+    },
+    "delay": {
+      "control_delay_ms": {
+        "tier": "derived"
+      }
+    },
+    "terrain": {
+      "floor_friction": {
+        "tier": "derived"
+      }
+    }
+  },
+  "parameter_ranges": {
+    "sensor_variation": {
+      "noise": {
+        "distribution": "gaussian",
+        "std": 0.02,
+        "units": "rad"
+      },
+      "bias": 0.005,
+      "update_rate_hz": 200.0,
+      "dropout_probability": 0.01,
+      "targets": [
+        "imu_torso",
+        "foot_contact_left",
+        "foot_contact_right"
+      ]
+    }
+  },
+  "acceptance_rules": {
+    "sensor_variation": {
+      "steps_completed": {
+        "metric": "steps_completed",
+        "operator": "==",
+        "threshold": 5000,
+        "unit": "steps",
+        "notes": "duration_s 10.0 / timestep_s 0.002 from STANDING_CRITERIA (control/standing.py)"
+      },
+      "pelvis_z_mean_deviation_m": {
+        "metric": "pelvis_z_mean_deviation_m",
+        "operator": "<=",
+        "threshold": 0.02,
+        "unit": "m",
+        "notes": "pelvis_z_mean_tolerance_m 0.020 within nominal pelvis height over window [2.0, 10.0] s"
+      },
+      "pelvis_z_max_deviation_m": {
+        "metric": "pelvis_z_max_deviation_m",
+        "operator": "<=",
+        "threshold": 0.05,
+        "unit": "m",
+        "notes": "pelvis_z_max_deviation_m 0.050"
+      },
+      "pelvis_vertical_drift_m": {
+        "metric": "pelvis_vertical_drift_m",
+        "operator": "<=",
+        "threshold": 0.01,
+        "unit": "m",
+        "notes": "pelvis_vertical_drift_m 0.010 between reference window [2.0, 3.0] s and last 1.0 s"
+      },
+      "pelvis_horizontal_drift_m": {
+        "metric": "pelvis_horizontal_drift_m",
+        "operator": "<=",
+        "threshold": 0.05,
+        "unit": "m",
+        "notes": "pelvis_horizontal_drift_m 0.050 from t=0 xy"
+      },
+      "pelvis_max_tilt_deg": {
+        "metric": "pelvis_max_tilt_deg",
+        "operator": "<=",
+        "threshold": 5.0,
+        "unit": "deg",
+        "notes": "max_tilt_deg 5.0 (pelvis and torso)"
+      },
+      "torso_max_tilt_deg": {
+        "metric": "torso_max_tilt_deg",
+        "operator": "<=",
+        "threshold": 5.0,
+        "unit": "deg",
+        "notes": "max_tilt_deg 5.0 (pelvis and torso)"
+      },
+      "max_joint_limit_violation_rad": {
+        "metric": "max_joint_limit_violation_rad",
+        "operator": "<=",
+        "threshold": 0.001,
+        "unit": "rad",
+        "notes": "joint_limit_violation_rad 0.001 outside limit_rad"
+      },
+      "both_feet_contact_fraction": {
+        "metric": "both_feet_contact_fraction",
+        "operator": ">=",
+        "threshold": 0.95,
+        "unit": "fraction of window steps",
+        "notes": "both_feet_contact_fraction 0.95"
+      },
+      "non_foot_floor_contact_steps_window": {
+        "metric": "non_foot_floor_contact_steps_window",
+        "operator": "<=",
+        "threshold": 0,
+        "unit": "steps",
+        "notes": "non_foot_floor_contact_steps 0"
+      },
+      "right_foot_slip_m": {
+        "metric": "right_foot_slip_m",
+        "operator": "<=",
+        "threshold": 0.02,
+        "unit": "m",
+        "notes": "foot_slip_m 0.020 from t=2.0 s xy"
+      },
+      "left_foot_slip_m": {
+        "metric": "left_foot_slip_m",
+        "operator": "<=",
+        "threshold": 0.02,
+        "unit": "m",
+        "notes": "foot_slip_m 0.020 from t=2.0 s xy"
+      },
+      "max_command_excess_nm": {
+        "metric": "max_command_excess_nm",
+        "operator": "<=",
+        "threshold": 1e-06,
+        "unit": "N*m",
+        "notes": "torque_limit_tolerance_nm 1e-6 beyond torque_max_nm"
+      },
+      "max_applied_excess_nm": {
+        "metric": "max_applied_excess_nm",
+        "operator": "<=",
+        "threshold": 1e-06,
+        "unit": "N*m",
+        "notes": "torque_limit_tolerance_nm 1e-6 beyond torque_max_nm"
+      },
+      "max_utilisation_window": {
+        "metric": "max_utilisation_window",
+        "operator": "<=",
+        "threshold": 0.8,
+        "unit": "of torque_max_nm",
+        "notes": "max_utilisation 0.80"
+      },
+      "max_hinge_speed_window_rad_s": {
+        "metric": "max_hinge_speed_window_rad_s",
+        "operator": "<=",
+        "threshold": 0.1,
+        "unit": "rad/s",
+        "notes": "max_hinge_speed_rad_s 0.10 over window"
+      },
+      "max_hinge_speed_excess_over_velocity_max_rad_s": {
+        "metric": "max_hinge_speed_excess_over_velocity_max_rad_s",
+        "operator": "<=",
+        "threshold": 1e-09,
+        "unit": "rad/s",
+        "notes": "hinge_speed_limit_tolerance_rad_s 1e-9 beyond velocity_max_rad_s"
+      }
+    }
+  },
+  "simulation_only": true,
+  "notes": "F3 sensor noise 0.02 rad gaussian, bias 0.005, 200 Hz, 1% dropout."
+}

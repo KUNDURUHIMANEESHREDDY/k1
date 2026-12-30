@@ -1,0 +1,165 @@
+{
+  "generated_by": "scripts/run_foundational_checks.py",
+  "config_sha256": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26340-SP0",
+    "mujoco": "4.2.0",
+    "numpy": "2.4.6",
+    "freecad": "C:\\Users\\himan\\AppData\\Local\\Programs\\FreeCAD 26.3\\bin\\freecadcmd.exe",
+    "freecad_result": {
+      "executable": "C:\\Users\\himan\\AppData\\Local\\Programs\\FreeCAD 26.3\\bin\\freecadcmd.exe",
+      "ok": true,
+      "freecad_version": "26.3.0",
+      "verdict": {
+        "bbox_max_m": [
+          0.14,
+          0.255,
+          1.7
+        ],
+        "bbox_min_m": [
+          -0.12,
+          -0.255,
+          0.0
+        ],
+        "errors": [],
+        "expected_solids": 26,
+        "fcstd_present": true,
+        "fcstd_solids": 26,
+        "freecad_version": "26.3.0",
+        "height_m": 1.7,
+        "link_groups": 26,
+        "ok": true,
+        "placement_max_error": 4.85722573273506e-17,
+        "step_bbox_z": [
+          0.0,
+          1.7
+        ],
+        "step_present": true,
+        "step_volume_m3": 0.077045978,
+        "total_volume_m3": 0.077045978,
+        "volume_max_error": 6.938893903907228e-18
+      },
+      "returncode": 0
+    }
+  },
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": []
+  },
+  "checks": [
+    {
+      "name": "config: structural validation passes",
+      "ok": true,
+      "detail": "16/16 checks passed"
+    },
+    {
+      "name": "generated artefacts are in sync with the canonical config",
+      "ok": true,
+      "detail": "3 artefacts up to date"
+    },
+    {
+      "name": "mjcf: compiles in MuJoCo with the expected topology",
+      "ok": true,
+      "detail": "hinges=25, free=1, nq=32, nv=31, nbody=27, ngeom=53"
+    },
+    {
+      "name": "urdf: compiles in MuJoCo with the expected topology",
+      "ok": true,
+      "detail": "hinges=25, free=1, nq=32, nv=31, nbody=27, ngeom=26"
+    },
+    {
+      "name": "mjcf and urdf describe the same mechanism",
+      "ok": true,
+      "detail": "mjcf=(32, 31, 26, 27) urdf=(32, 31, 26, 27)"
+    },
+    {
+      "name": "mjcf: forward kinematics matches atlas_core at the zero pose",
+      "ok": true,
+      "detail": "max position error 5.551e-17 m (worst link: right_ankle_link)"
+    },
+    {
+      "name": "urdf: forward kinematics matches atlas_core at the zero pose",
+      "ok": true,
+      "detail": "max position error 0.000e+00 m (worst link: )"
+    },
+    {
+      "name": "mjcf: hinge ranges match the config",
+      "ok": true,
+      "detail": "missing=[], max range error 0.000e+00 rad (worst joint: )"
+    },
+    {
+      "name": "urdf: hinge ranges match the config",
+      "ok": true,
+      "detail": "missing=[], max range error 0.000e+00 rad (worst joint: )"
+    },
+    {
+      "name": "mjcf: link masses match the config",
+      "ok": true,
+      "detail": "total 47.3000 kg (config 47.3000 kg), max link error 0.000e+00 kg ()"
+    },
+    {
+      "name": "urdf: link masses match the config",
+      "ok": true,
+      "detail": "total 47.3000 kg (config 47.3000 kg), max link error 0.000e+00 kg ()"
+    },
+    {
+      "name": "simulation: zero-control unpowered step probe stays numerically finite",
+      "ok": true,
+      "detail": "500 steps at dt=0.002s; pelvis z 0.900 -> 0.899 m; actuators in model=25 (expected 25, control held at zero; collapse expected)"
+    },
+    {
+      "name": "cad: one solid per visual primitive",
+      "ok": true,
+      "detail": "solids=26, expected=26"
+    },
+    {
+      "name": "cad: specified solid layout spans the target height",
+      "ok": true,
+      "detail": "z from 0.0000 to 1.7000 m (height 1.7000 m)"
+    },
+    {
+      "name": "cad: FreeCAD assembly holds one solid per spec entry with spec placements",
+      "ok": true,
+      "detail": "FreeCAD 26.3.0: solids=26/26, link groups=26, placement max error 4.857e-17, volume max error 6.939e-18"
+    },
+    {
+      "name": "cad: FreeCAD assembly stands on z=0 and reaches the target height",
+      "ok": true,
+      "detail": "bbox z 0.0 to 1.7 m, height 1.7 m, xy bbox [-0.12, -0.255] to [0.14, 0.255]"
+    },
+    {
+      "name": "cad: STEP export carries the same volume as the FCStd",
+      "ok": true,
+      "detail": "step volume 0.077045978 m3 vs fcstd 0.077045978 m3, step z [0.0, 1.7]"
+    }
+  ],
+  "blockers": [],
+  "simulation_probe": {
+    "duration_s": 1.0,
+    "steps": 500,
+    "timestep_s": 0.002,
+    "actuators": 25,
+    "control_abs_max": 0.0,
+    "finite_state": true,
+    "pelvis_height_start_m": 0.9,
+    "pelvis_height_end_m": 0.898880605998712,
+    "contacts_at_end": 8,
+    "interpretation": "Zero-control unpowered probe: the model carries one torque motor per hinge joint, all held at zero control, and no controller. Motion after release is unconstrained collapse under gravity and is expected. This probe only shows the physics steps without numerical failure. It is NOT a stability, balance or walking result."
+  },
+  "cad_spec": {
+    "solids": 26,
+    "bbox_min_m": [
+      -0.12,
+      -0.255,
+      5.551115123125783e-17
+    ],
+    "bbox_max_m": [
+      0.13999999999999999,
+      0.255,
+      1.7000000000000002
+    ],
+    "height_m": 1.7000000000000002
+  }
+}

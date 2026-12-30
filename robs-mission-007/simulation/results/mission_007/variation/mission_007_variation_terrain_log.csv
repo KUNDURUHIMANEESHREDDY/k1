@@ -1,0 +1,5 @@
+trial_id,seed,passed,simulation_ok,state_finite,failure_reasons,wall_time_s,steps_completed,pelvis_max_tilt_deg,max_utilisation_window,max_command_excess_nm,max_applied_excess_nm
+mission-004-f4-terrain-001-s0,0,1,1,1,,1.529456,5000,0.0141803,0.0868446,0,0
+mission-004-f4-terrain-001-s1,1,1,1,1,,1.509341,5000,0.0141733,0.0868437,0,0
+mission-004-f4-terrain-001-s2,2,1,1,1,,1.465844,5000,0.0141663,0.0868427,0,0
+mission-004-f4-terrain-001-s3,3,1,1,1,,1.493076,5000,0.0141592,0.0868417,0,0

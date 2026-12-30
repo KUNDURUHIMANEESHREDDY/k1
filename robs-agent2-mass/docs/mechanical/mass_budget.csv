@@ -1,0 +1,27 @@
+link_name,mass_kg,region,mirror_pair,actuator_module_mass_included,mass_classification,source
+pelvis,5.50,Pelvis,none (root link),Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[0].mass_kg
+torso_link,7.50,Torso,none (single link),Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[1].mass_kg
+neck_link,0.50,Neck,none (single link),Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[2].mass_kg
+head,2.00,Neck,none (single link),Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[3].mass_kg
+right_shoulder_link,0.80,Arms,right<->left pair with left_shoulder_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[4].mass_kg
+right_shoulder_roll_link,0.80,Arms,right<->left pair with left_shoulder_roll_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[5].mass_kg
+right_upper_arm_link,1.30,Arms,right<->left pair with left_upper_arm_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[6].mass_kg
+right_forearm_link,1.20,Arms,right<->left pair with left_forearm_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[7].mass_kg
+right_hand_link,0.90,Hands,right<->left pair with left_hand_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[8].mass_kg
+left_shoulder_link,0.80,Arms,right<->left pair with right_shoulder_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[9].mass_kg
+left_shoulder_roll_link,0.80,Arms,right<->left pair with right_shoulder_roll_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[10].mass_kg
+left_upper_arm_link,1.30,Arms,right<->left pair with right_upper_arm_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[11].mass_kg
+left_forearm_link,1.20,Arms,right<->left pair with right_forearm_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[12].mass_kg
+left_hand_link,0.90,Hands,right<->left pair with right_hand_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[13].mass_kg
+right_hip_yaw_link,0.90,Legs,right<->left pair with left_hip_yaw_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[14].mass_kg
+right_hip_roll_link,0.90,Legs,right<->left pair with left_hip_roll_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[15].mass_kg
+right_thigh_link,4.00,Legs,right<->left pair with left_thigh_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[16].mass_kg
+right_shin_link,3.20,Legs,right<->left pair with left_shin_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[17].mass_kg
+right_ankle_link,0.70,Legs,right<->left pair with left_ankle_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[18].mass_kg
+right_foot_link,1.20,Feet,right<->left pair with left_foot_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[19].mass_kg
+left_hip_yaw_link,0.90,Legs,right<->left pair with right_hip_yaw_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[20].mass_kg
+left_hip_roll_link,0.90,Legs,right<->left pair with right_hip_roll_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[21].mass_kg
+left_thigh_link,4.00,Legs,right<->left pair with right_thigh_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[22].mass_kg
+left_shin_link,3.20,Legs,right<->left pair with right_shin_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[23].mass_kg
+left_ankle_link,0.70,Legs,right<->left pair with right_ankle_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[24].mass_kg
+left_foot_link,1.20,Feet,right<->left pair with right_foot_link,Yes,PROVISIONAL_ESTIMATE,requirements/atlas01_config.json links[25].mass_kg

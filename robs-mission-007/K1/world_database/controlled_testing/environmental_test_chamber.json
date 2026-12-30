@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-CT-ETC-001",
+  "family": "controlled_testing",
+  "building_type": "environmental_test_chamber",
+  "location": "India",
+  "properties": {
+    "temperature": {
+      "minimum": {
+        "value": 15,
+        "unit": "\u00b0C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact published standard value (lower bound of permissible test measurement range, IS 196:2024)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published standard value (exact printed value; lower bound of permissible temperature range 15 deg C per IS 196:2024 Clause 3.1); reference condition for instrument testing, not a measured outdoor or building condition",
+        "source": "IS 196:2024, Atmospheric Conditions for Testing, Bureau of Indian Standards, Clause 3.1 (permissible temperature range 15 to 35 deg C); BIS standard page: https://standards.bis.gov.in/ ; IS 196 text (1966 edition, basis of revision): https://law.resource.org/pub/in/bis/S01/is.196.1966.pdf",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "normal": {
+        "value": 27,
+        "unit": "\u00b0C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact published standard value (standard test atmosphere temperature, IS 196:2024)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published standard value (exact printed value; standard test atmosphere temperature 27 deg C per IS 196:2024 Clause 3); reference condition for instrument testing, not a measured outdoor or building condition",
+        "source": "IS 196:2024, Atmospheric Conditions for Testing, Bureau of Indian Standards, Clause 3 (standard test atmosphere 27 deg C / 65 percent RH / 1013 mbar); BIS standard page: https://standards.bis.gov.in/ ; IS 196 text (1966 edition, basis of revision): https://law.resource.org/pub/in/bis/S01/is.196.1966.pdf",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "maximum": {
+        "value": 35,
+        "unit": "\u00b0C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact published standard value (upper bound of permissible test measurement range, IS 196:2024)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published standard value (exact printed value; upper bound of permissible temperature range 35 deg C per IS 196:2024 Clause 3.1); reference condition for instrument testing, not a measured outdoor or building condition",
+        "source": "IS 196:2024, Atmospheric Conditions for Testing, Bureau of Indian Standards, Clause 3.1 (permissible temperature range 15 to 35 deg C); BIS standard page: https://standards.bis.gov.in/ ; IS 196 text (1966 edition, basis of revision): https://law.resource.org/pub/in/bis/S01/is.196.1966.pdf",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "humidity": {
+      "relative_humidity": {
+        "value": 65,
+        "unit": "% RH",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact published standard value (standard test atmosphere relative humidity, IS 196:2024)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published standard value (exact printed value; standard test atmosphere relative humidity 65 percent per IS 196:2024 Clause 3); reference condition for instrument testing, not a measured outdoor or building condition",
+        "source": "IS 196:2024, Atmospheric Conditions for Testing, Bureau of Indian Standards, Clause 3 (standard test atmosphere 27 deg C / 65 percent RH / 1013 mbar); BIS standard page: https://standards.bis.gov.in/ ; IS 196 text (1966 edition, basis of revision): https://law.resource.org/pub/in/bis/S01/is.196.1966.pdf",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS)",
+    "publication_date": "IS 196:2024 (2024)",
+    "document_version": "IS 196:2024, Atmospheric Conditions for Testing, Bureau of Indian Standards",
+    "original_url": "https://standards.bis.gov.in/ ; https://law.resource.org/pub/in/bis/S01/is.196.1966.pdf",
+    "source_type": "Indian national standard (BIS): atmospheric conditions for testing",
+    "extracted_parameters": "Standard test atmosphere: temperature 27 deg C, relative humidity 65 percent, air pressure 1013 mbar (IS 196:2024 / IS 196 Clause 3). Permissible test measurement range: temperature 15 to 35 deg C, relative humidity 45 to 75 percent, air pressure 860 to 1060 mbar (IS 196 Clause 3.1). The standard atmosphere is a reference condition for instrument and material testing under IS 196:2024, not an outdoor or building environmental condition. Air pressure (1013 mbar standard; 860 to 1060 mbar range) has no schema block and is recorded in source_provenance only. The permissible humidity range 45 to 75 percent has no second humidity block (schema humidity has only relative_humidity) and is recorded in source_provenance and notes only; the schema block records the standard value 65 percent.",
+    "applicability": "Controlled test chambers and laboratories using the IS 196:2024 standard test atmosphere for testing atmospheric conditions and specimen/instrument conditioning. NOT applicable as measured outdoor or building conditions; the range 15-35 deg C / 45-75 percent RH is the permissible test measurement range, not a target operating band.",
+    "confidence_limitations": "Values verified from IS 196 text (1966 edition, basis of the IS 196:2024 revision) and the BIS IS 196:2024 standard page; IS 196:2024 full text not read directly (paywalled BIS standard). Standard atmosphere values (27 deg C / 65 percent RH / 1013 mbar) and range (15-35 deg C / 45-75 percent RH / 860-1060 mbar) confirmed by multiple secondary sources citing IS 196:2024. No ATLAS-01 hardware specifications; no robot numbers; no invented values; no source URLs invented.",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian controlled test environment (IS 196:2024 standard test atmosphere), not industrial/residential/outdoor. Staging: this file records published standard reference conditions for instrument and material testing, never measured outdoor or building conditions. Standard test atmosphere 27 deg C / 65 percent RH / 1013 mbar; permissible measurement range 15-35 deg C / 45-75 percent RH / 860-1060 mbar. Air pressure and the humidity range 45-75 percent have no schema block and are documented in source_provenance and notes only. Temperature/humidity blocks recorded as published reference values (evidence_tier published, never measured). No ATLAS-01 robot numbers; no invented values."
+}

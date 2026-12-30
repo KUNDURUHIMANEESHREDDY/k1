@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-RES-HSE-001",
+  "family": "residential",
+  "building_type": "house",
+  "location": "India",
+  "properties": {
+    "stairs": {
+      "rise": {
+        "value": 0.19,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum riser height)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum permitted riser, one/two-family dwellings)",
+        "source": "SP 73:2023, Staircase general requirements (b): maximum riser 190 mm (one/two-family private dwellings); NBC (SP 7:2016) Vol. 1, 12.18.1.3; IS 1634:1992, 5.3.2: riser not exceeding 190 mm",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "tread": {
+        "value": 0.25,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum tread width)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum tread width, one/two-family dwellings)",
+        "source": "SP 73:2023, Staircase general requirements (a): minimum tread width 250 mm (one/two-family private dwellings); NBC (SP 7:2016) Vol. 1, 12.18.1.2; IS 1634:1992, 5.3.1: going not less than 250 mm",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "width": {
+        "value": 1.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum clear stair width, one/two-family dwellings)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum clear stair width, one/two-family dwellings)",
+        "source": "SP 73:2023 Table 38 (Residential one/two-family private dwellings: 1.00 m); NBC (SP 7:2016) Vol. 1, 12.18.1.1(a): Residential (A-2) 1.00 m (row housing 2-storey: 0.75 m); IS 1634:1992, 5.5: width of stairs not less than 1.0 m",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "doors": {
+      "width": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS)",
+    "publication_date": "IS 1634:1992 (October 1992); SP 7:2016 (2016); SP 73:2023 (2023)",
+    "document_version": "IS 1634:1992 (Design and construction of wood stairs for houses, 2nd Revision); NBC (SP 7:2016) Vol. 1; SP 73:2023",
+    "original_url": "https://law.resource.org/pub/in/bis/S03/is.1634.1992.pdf ; https://www.bis.gov.in/wp-content/uploads/2024/02/SP-73-Standardized-Development-and-Building-Regulations-2023.pdf ; https://archive.org/details/nationalbuilding01",
+    "source_type": "Indian national standard (BIS): wood stairs for houses; Indian national code (BIS) - Indian building standard",
+    "extracted_parameters": "Stair minimum clear width 1.00 m (one/two-family dwellings); maximum riser 190 mm (one/two-family dwellings); minimum tread/going 250 mm (code) / treads >= 270 mm (wood stairs, IS 1634:1992 5.4); pitch <= 37 deg (IS 1634:1992 5.2); treads prevent slipping (IS 1634:1992 5.4); empirical rules: 2R+G in [530,630] mm and R*G in [0.40,0.50] x 10^3 mm^3 (IS 1634:1992 5.3.4); max 12 risers per flight; minimum clear headroom 2.2 m (NBC 12.18.2); row-housing 2-storey width variant 0.75 m",
+    "applicability": "Indian independent one/two-family private dwellings (SP 73:2023 one/two-family dwellings; NBC SP 7:2016 12.18.1.1(a) Residential A-2) and wood stairs specifically (IS 1634:1992); NOT applicable to multi-storey or public housing",
+    "confidence_limitations": "Regulatory minimums, not measured building conditions; no actual house dimensions or wood-stair dimensions measured on site; IS 1634:1992 covers wood stairs only (construction-timber-specific); NBC Part 3 accessibility annex (door/corridor/ramp requirements) applies to public/group housing, not private dwellings - no door/corridor/ramp/lighting source is published for private dwellings in the sources verified here; SP 7:2016 superseded in favor of SP 7:2026 (check local adoption)",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian independent residential house / one-two family private dwelling (Indian building standard), not international. Staging: this file records regulatory/minimum-requirement values from Indian national standards; it is not a measured building specification. Multi-variant limitation: wood-stair sources document tread >= 270 mm (IS 1634:1992 5.4) alongside code minimum 250 mm (SP 7:2016 / SP 73:2023) - the schema records the code minimum (0.25 m); the wood-stair variant is documented in source_provenance.extracted_parameters. Another documented variant: 0.75 m minimum width for 2-storey row housing (SP 73:2023 Table 38 footnote via NBC 12.18.1.1(a) note) - schema records 1.00 m (general one/two-family dwelling minimum); row-housing variant documented in extracted_parameters. No independent published door/corridor/ramp/lighting/floor/temperature/humidity source was verified for private dwellings - those categories are omitted (see coverage.md). No ATLAS-01 hardware specifications; no invented dimensions; no measured building data."
+}

@@ -1,0 +1,673 @@
+{
+  "generated_by": "scripts/run_mission007_variation.py",
+  "mission": "Mission 007 variation robustness",
+  "non_claims": "A simulation is not physical validation.",
+  "config_sha256": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+  "model_path": "simulation/mujoco/atlas01.xml",
+  "scenario": "mission-004-f2-actuator-001",
+  "key": "actuator-variation",
+  "family": "actuator_variation",
+  "label": "Actuator (+/-10% torque/speed/kp/kv/damping/armature)",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "total_trials": 4,
+  "passed": 4,
+  "failed": 0,
+  "success_rate": 1.0,
+  "overall_passed": true,
+  "failure_reasons": [],
+  "wall_time_s": 7.45500219999667,
+  "trials": [
+    {
+      "trial_id": "mission-004-f2-actuator-001-s0",
+      "seed": 0,
+      "config_hash": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+      "family": "actuator_variation",
+      "passed": true,
+      "simulation_ok": true,
+      "state_finite": true,
+      "failure_reasons": [],
+      "wall_time_s": 1.6574015000005602,
+      "metrics": {
+        "state_finite": true,
+        "steps_planned": 5000,
+        "steps_completed": 5000,
+        "duration_s": 10.0,
+        "timestep_s": 0.002,
+        "nominal_pelvis_height_m": 0.9000000000000001,
+        "window_sample_count": 4001,
+        "saturation_steps": 0,
+        "velocity_limited_steps": 0,
+        "failure_reasons": [],
+        "pelvis_z_mean_m": 0.8997846277384718,
+        "pelvis_z_mean_deviation_m": 0.000215372261528346,
+        "pelvis_z_max_deviation_m": 0.00021543346879804304,
+        "pelvis_max_tilt_deg": 0.019509472230589152,
+        "torso_max_tilt_deg": 0.019509472230589152,
+        "both_feet_contact_fraction": 1.0,
+        "non_foot_floor_contact_steps_window": 0,
+        "max_utilisation_window": 0.08797685558217243,
+        "max_hinge_speed_window_rad_s": 0.0002533337138366757,
+        "pelvis_vertical_drift_m": 6.023340715088921e-10,
+        "pelvis_horizontal_drift_m": 0.0001732662971221587,
+        "max_joint_limit_violation_rad": 1.139857035443219e-05,
+        "right_foot_slip_m": 5.347604545713198e-07,
+        "left_foot_slip_m": 5.347604545720753e-07,
+        "max_command_excess_nm": 0.0,
+        "max_applied_excess_nm": 0.0,
+        "max_commanded_applied_torque_diff_nm": 0.0,
+        "max_command_utilisation_overall": 0.10063525813863183,
+        "max_applied_utilisation_overall": 0.10063525813863183,
+        "max_hinge_speed_excess_over_velocity_max_rad_s": 0.0
+      },
+      "criteria": [
+        {
+          "name": "finite_simulation_state",
+          "measured": true,
+          "threshold": "state finite at every step",
+          "passed": true
+        },
+        {
+          "name": "steps_completed",
+          "measured": 5000,
+          "threshold": "== 5000",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_mean_m",
+          "measured": 0.8997846277384718,
+          "threshold": "within 0.900 +/- 0.020 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_max_deviation_m",
+          "measured": 0.00021543346879804304,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_vertical_drift_m",
+          "measured": 6.023340715088921e-10,
+          "threshold": "<= 0.010 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_horizontal_drift_m",
+          "measured": 0.0001732662971221587,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "torso_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "max_joint_limit_violation_rad",
+          "measured": 1.139857035443219e-05,
+          "threshold": "<= 0.001 rad outside limit_rad",
+          "passed": true
+        },
+        {
+          "name": "both_feet_contact_fraction",
+          "measured": 1.0,
+          "threshold": ">= 0.95 of window steps",
+          "passed": true
+        },
+        {
+          "name": "non_foot_floor_contact_steps_window",
+          "measured": 0,
+          "threshold": "== 0",
+          "passed": true
+        },
+        {
+          "name": "right_foot_slip_m",
+          "measured": 5.347604545713198e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "left_foot_slip_m",
+          "measured": 5.347604545720753e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "max_command_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_applied_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_utilisation_window",
+          "measured": 0.08797685558217243,
+          "threshold": "<= 0.80 of torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_window_rad_s",
+          "measured": 0.0002533337138366757,
+          "threshold": "<= 0.10 rad/s over window",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_excess_over_velocity_max_rad_s",
+          "measured": 0.0,
+          "threshold": "<= 1e-09 rad/s beyond velocity_max_rad_s",
+          "passed": true
+        }
+      ],
+      "requested_delay_ms": 0.0,
+      "actual_delay_timesteps": 0
+    },
+    {
+      "trial_id": "mission-004-f2-actuator-001-s1",
+      "seed": 1,
+      "config_hash": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+      "family": "actuator_variation",
+      "passed": true,
+      "simulation_ok": true,
+      "state_finite": true,
+      "failure_reasons": [],
+      "wall_time_s": 1.7299543999979505,
+      "metrics": {
+        "state_finite": true,
+        "steps_planned": 5000,
+        "steps_completed": 5000,
+        "duration_s": 10.0,
+        "timestep_s": 0.002,
+        "nominal_pelvis_height_m": 0.9000000000000001,
+        "window_sample_count": 4001,
+        "saturation_steps": 0,
+        "velocity_limited_steps": 0,
+        "failure_reasons": [],
+        "pelvis_z_mean_m": 0.8997846277384718,
+        "pelvis_z_mean_deviation_m": 0.000215372261528346,
+        "pelvis_z_max_deviation_m": 0.00021543346879804304,
+        "pelvis_max_tilt_deg": 0.019509472230589152,
+        "torso_max_tilt_deg": 0.019509472230589152,
+        "both_feet_contact_fraction": 1.0,
+        "non_foot_floor_contact_steps_window": 0,
+        "max_utilisation_window": 0.08797685558217243,
+        "max_hinge_speed_window_rad_s": 0.0002533337138366757,
+        "pelvis_vertical_drift_m": 6.023340715088921e-10,
+        "pelvis_horizontal_drift_m": 0.0001732662971221587,
+        "max_joint_limit_violation_rad": 1.139857035443219e-05,
+        "right_foot_slip_m": 5.347604545713198e-07,
+        "left_foot_slip_m": 5.347604545720753e-07,
+        "max_command_excess_nm": 0.0,
+        "max_applied_excess_nm": 0.0,
+        "max_commanded_applied_torque_diff_nm": 0.0,
+        "max_command_utilisation_overall": 0.10063525813863183,
+        "max_applied_utilisation_overall": 0.10063525813863183,
+        "max_hinge_speed_excess_over_velocity_max_rad_s": 0.0
+      },
+      "criteria": [
+        {
+          "name": "finite_simulation_state",
+          "measured": true,
+          "threshold": "state finite at every step",
+          "passed": true
+        },
+        {
+          "name": "steps_completed",
+          "measured": 5000,
+          "threshold": "== 5000",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_mean_m",
+          "measured": 0.8997846277384718,
+          "threshold": "within 0.900 +/- 0.020 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_max_deviation_m",
+          "measured": 0.00021543346879804304,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_vertical_drift_m",
+          "measured": 6.023340715088921e-10,
+          "threshold": "<= 0.010 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_horizontal_drift_m",
+          "measured": 0.0001732662971221587,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "torso_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "max_joint_limit_violation_rad",
+          "measured": 1.139857035443219e-05,
+          "threshold": "<= 0.001 rad outside limit_rad",
+          "passed": true
+        },
+        {
+          "name": "both_feet_contact_fraction",
+          "measured": 1.0,
+          "threshold": ">= 0.95 of window steps",
+          "passed": true
+        },
+        {
+          "name": "non_foot_floor_contact_steps_window",
+          "measured": 0,
+          "threshold": "== 0",
+          "passed": true
+        },
+        {
+          "name": "right_foot_slip_m",
+          "measured": 5.347604545713198e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "left_foot_slip_m",
+          "measured": 5.347604545720753e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "max_command_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_applied_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_utilisation_window",
+          "measured": 0.08797685558217243,
+          "threshold": "<= 0.80 of torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_window_rad_s",
+          "measured": 0.0002533337138366757,
+          "threshold": "<= 0.10 rad/s over window",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_excess_over_velocity_max_rad_s",
+          "measured": 0.0,
+          "threshold": "<= 1e-09 rad/s beyond velocity_max_rad_s",
+          "passed": true
+        }
+      ],
+      "requested_delay_ms": 0.0,
+      "actual_delay_timesteps": 0
+    },
+    {
+      "trial_id": "mission-004-f2-actuator-001-s2",
+      "seed": 2,
+      "config_hash": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+      "family": "actuator_variation",
+      "passed": true,
+      "simulation_ok": true,
+      "state_finite": true,
+      "failure_reasons": [],
+      "wall_time_s": 1.8636791999961133,
+      "metrics": {
+        "state_finite": true,
+        "steps_planned": 5000,
+        "steps_completed": 5000,
+        "duration_s": 10.0,
+        "timestep_s": 0.002,
+        "nominal_pelvis_height_m": 0.9000000000000001,
+        "window_sample_count": 4001,
+        "saturation_steps": 0,
+        "velocity_limited_steps": 0,
+        "failure_reasons": [],
+        "pelvis_z_mean_m": 0.8997846277384718,
+        "pelvis_z_mean_deviation_m": 0.000215372261528346,
+        "pelvis_z_max_deviation_m": 0.00021543346879804304,
+        "pelvis_max_tilt_deg": 0.019509472230589152,
+        "torso_max_tilt_deg": 0.019509472230589152,
+        "both_feet_contact_fraction": 1.0,
+        "non_foot_floor_contact_steps_window": 0,
+        "max_utilisation_window": 0.08797685558217243,
+        "max_hinge_speed_window_rad_s": 0.0002533337138366757,
+        "pelvis_vertical_drift_m": 6.023340715088921e-10,
+        "pelvis_horizontal_drift_m": 0.0001732662971221587,
+        "max_joint_limit_violation_rad": 1.139857035443219e-05,
+        "right_foot_slip_m": 5.347604545713198e-07,
+        "left_foot_slip_m": 5.347604545720753e-07,
+        "max_command_excess_nm": 0.0,
+        "max_applied_excess_nm": 0.0,
+        "max_commanded_applied_torque_diff_nm": 0.0,
+        "max_command_utilisation_overall": 0.10063525813863183,
+        "max_applied_utilisation_overall": 0.10063525813863183,
+        "max_hinge_speed_excess_over_velocity_max_rad_s": 0.0
+      },
+      "criteria": [
+        {
+          "name": "finite_simulation_state",
+          "measured": true,
+          "threshold": "state finite at every step",
+          "passed": true
+        },
+        {
+          "name": "steps_completed",
+          "measured": 5000,
+          "threshold": "== 5000",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_mean_m",
+          "measured": 0.8997846277384718,
+          "threshold": "within 0.900 +/- 0.020 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_max_deviation_m",
+          "measured": 0.00021543346879804304,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_vertical_drift_m",
+          "measured": 6.023340715088921e-10,
+          "threshold": "<= 0.010 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_horizontal_drift_m",
+          "measured": 0.0001732662971221587,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "torso_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "max_joint_limit_violation_rad",
+          "measured": 1.139857035443219e-05,
+          "threshold": "<= 0.001 rad outside limit_rad",
+          "passed": true
+        },
+        {
+          "name": "both_feet_contact_fraction",
+          "measured": 1.0,
+          "threshold": ">= 0.95 of window steps",
+          "passed": true
+        },
+        {
+          "name": "non_foot_floor_contact_steps_window",
+          "measured": 0,
+          "threshold": "== 0",
+          "passed": true
+        },
+        {
+          "name": "right_foot_slip_m",
+          "measured": 5.347604545713198e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "left_foot_slip_m",
+          "measured": 5.347604545720753e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "max_command_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_applied_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_utilisation_window",
+          "measured": 0.08797685558217243,
+          "threshold": "<= 0.80 of torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_window_rad_s",
+          "measured": 0.0002533337138366757,
+          "threshold": "<= 0.10 rad/s over window",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_excess_over_velocity_max_rad_s",
+          "measured": 0.0,
+          "threshold": "<= 1e-09 rad/s beyond velocity_max_rad_s",
+          "passed": true
+        }
+      ],
+      "requested_delay_ms": 0.0,
+      "actual_delay_timesteps": 0
+    },
+    {
+      "trial_id": "mission-004-f2-actuator-001-s3",
+      "seed": 3,
+      "config_hash": "83f65fb7d012471302a371a3c87c430097e3841f09377923d25882c0ff88f6e8",
+      "family": "actuator_variation",
+      "passed": true,
+      "simulation_ok": true,
+      "state_finite": true,
+      "failure_reasons": [],
+      "wall_time_s": 1.8976268000042182,
+      "metrics": {
+        "state_finite": true,
+        "steps_planned": 5000,
+        "steps_completed": 5000,
+        "duration_s": 10.0,
+        "timestep_s": 0.002,
+        "nominal_pelvis_height_m": 0.9000000000000001,
+        "window_sample_count": 4001,
+        "saturation_steps": 0,
+        "velocity_limited_steps": 0,
+        "failure_reasons": [],
+        "pelvis_z_mean_m": 0.8997846277384718,
+        "pelvis_z_mean_deviation_m": 0.000215372261528346,
+        "pelvis_z_max_deviation_m": 0.00021543346879804304,
+        "pelvis_max_tilt_deg": 0.019509472230589152,
+        "torso_max_tilt_deg": 0.019509472230589152,
+        "both_feet_contact_fraction": 1.0,
+        "non_foot_floor_contact_steps_window": 0,
+        "max_utilisation_window": 0.08797685558217243,
+        "max_hinge_speed_window_rad_s": 0.0002533337138366757,
+        "pelvis_vertical_drift_m": 6.023340715088921e-10,
+        "pelvis_horizontal_drift_m": 0.0001732662971221587,
+        "max_joint_limit_violation_rad": 1.139857035443219e-05,
+        "right_foot_slip_m": 5.347604545713198e-07,
+        "left_foot_slip_m": 5.347604545720753e-07,
+        "max_command_excess_nm": 0.0,
+        "max_applied_excess_nm": 0.0,
+        "max_commanded_applied_torque_diff_nm": 0.0,
+        "max_command_utilisation_overall": 0.10063525813863183,
+        "max_applied_utilisation_overall": 0.10063525813863183,
+        "max_hinge_speed_excess_over_velocity_max_rad_s": 0.0
+      },
+      "criteria": [
+        {
+          "name": "finite_simulation_state",
+          "measured": true,
+          "threshold": "state finite at every step",
+          "passed": true
+        },
+        {
+          "name": "steps_completed",
+          "measured": 5000,
+          "threshold": "== 5000",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_mean_m",
+          "measured": 0.8997846277384718,
+          "threshold": "within 0.900 +/- 0.020 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_z_max_deviation_m",
+          "measured": 0.00021543346879804304,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_vertical_drift_m",
+          "measured": 6.023340715088921e-10,
+          "threshold": "<= 0.010 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_horizontal_drift_m",
+          "measured": 0.0001732662971221587,
+          "threshold": "<= 0.050 m",
+          "passed": true
+        },
+        {
+          "name": "pelvis_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "torso_max_tilt_deg",
+          "measured": 0.019509472230589152,
+          "threshold": "<= 5.0 deg",
+          "passed": true
+        },
+        {
+          "name": "max_joint_limit_violation_rad",
+          "measured": 1.139857035443219e-05,
+          "threshold": "<= 0.001 rad outside limit_rad",
+          "passed": true
+        },
+        {
+          "name": "both_feet_contact_fraction",
+          "measured": 1.0,
+          "threshold": ">= 0.95 of window steps",
+          "passed": true
+        },
+        {
+          "name": "non_foot_floor_contact_steps_window",
+          "measured": 0,
+          "threshold": "== 0",
+          "passed": true
+        },
+        {
+          "name": "right_foot_slip_m",
+          "measured": 5.347604545713198e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "left_foot_slip_m",
+          "measured": 5.347604545720753e-07,
+          "threshold": "<= 0.020 m from t=2.0 s xy",
+          "passed": true
+        },
+        {
+          "name": "max_command_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_applied_excess_nm",
+          "measured": 0.0,
+          "threshold": "<= 1e-06 N m beyond torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_utilisation_window",
+          "measured": 0.08797685558217243,
+          "threshold": "<= 0.80 of torque_max_nm",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_window_rad_s",
+          "measured": 0.0002533337138366757,
+          "threshold": "<= 0.10 rad/s over window",
+          "passed": true
+        },
+        {
+          "name": "max_hinge_speed_excess_over_velocity_max_rad_s",
+          "measured": 0.0,
+          "threshold": "<= 1e-09 rad/s beyond velocity_max_rad_s",
+          "passed": true
+        }
+      ],
+      "requested_delay_ms": 0.0,
+      "actual_delay_timesteps": 0
+    }
+  ],
+  "criteria_definitions": {
+    "duration_s": 10.0,
+    "window_s": [
+      2.0,
+      10.0
+    ],
+    "pelvis_z_mean_tolerance_m": 0.02,
+    "pelvis_z_max_deviation_m": 0.05,
+    "pelvis_vertical_drift_m": 0.01,
+    "pelvis_vertical_drift_reference_window_s": [
+      2.0,
+      3.0
+    ],
+    "pelvis_vertical_drift_last_window_s": 1.0,
+    "pelvis_horizontal_drift_m": 0.05,
+    "max_tilt_deg": 5.0,
+    "joint_limit_violation_rad": 0.001,
+    "both_feet_contact_fraction": 0.95,
+    "non_foot_floor_contact_steps": 0,
+    "foot_slip_m": 0.02,
+    "torque_limit_tolerance_nm": 1e-06,
+    "max_utilisation": 0.8,
+    "max_hinge_speed_rad_s": 0.1,
+    "hinge_speed_limit_tolerance_rad_s": 1e-09,
+    "repeatability_tolerance": 1e-09,
+    "repeats": 5
+  }
+}

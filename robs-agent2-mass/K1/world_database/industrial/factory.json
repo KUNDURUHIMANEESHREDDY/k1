@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-IN-FAC-001",
+  "family": "industrial",
+  "building_type": "factory",
+  "location": "India",
+  "properties": {
+    "stairs": {
+      "rise": {
+        "value": 0.15,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum riser height per clause 4.4.2.4.3.1)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum permitted riser, other buildings incl. industrial G-1)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4 Fire and Life Safety, Clause 4.4.2.4.3.1 (General): maximum height of riser 150 mm for other buildings (incl. Industrial G-1); per Karnataka State Fire and Emergency Services Group G-1 checklist quoting 4.4.2.4.3.1 (L&T internship report, hindustanuniv.ac.in: 190 mm residential / 150 mm other buildings)",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "tread": {
+        "value": 0.30,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum tread width without nosing)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum tread width without nosing, other buildings incl. industrial G-1)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.2.4.3.1 (General): minimum width of tread without nosing 300 mm for other buildings (incl. Industrial G-1; residential 250 mm); per Karnataka State Fire and Emergency Services Group G-1 checklist quoting 4.4.2.4.3.1",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "width": {
+        "value": 1.50,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum clear stair width, Industrial G-1)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum clear stair width, Industrial G-1)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.2.4.3.2 (internal staircases): minimum width 1.50 m for Industrial G-1; per Karnataka State Fire and Emergency Services Group G-1 checklist quoting 4.4.2.4.3.2",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "doors": {
+      "width": {
+        "value": 1.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum exit doorway width)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum exit door width, non-assembly occupancy)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.2.4.1 doorways(b): no exit doorway shall be less than 1000 mm in width except assembly buildings, where door width shall be not less than 2000 mm; per Karnataka State Fire and Emergency Services Group G-1 checklist quoting 4.4.2.4.1",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "height": {
+        "value": 2.0,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum exit door height)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum exit door height)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.2.4.1 doorways(b): doorways shall be not less than 2000 mm in height; per Karnataka State Fire and Emergency Services Group G-1 checklist quoting 4.4.2.4.1",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "opening_force": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "corridors": {
+      "width": {
+        "value": 1.5,
+        "unit": "m",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (minimum corridor/exit access width, non-residential)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; minimum corridor/exit access width, non-residential)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.3 — minimum corridor/exit access width 1.5 m (residential 1.0 m); per frE infralens summary of <PII type="CASE_ID" id="187"/> Part 4 (secondary source; clause not directly verified)",
+        "evidence_tier": "published",
+        "confidence": "low",
+        "applicable": true
+      },
+      "turning_clearance": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "ramps": {
+      "gradient": {
+        "value": "1:12",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum ramp gradient, Table 10 row i: 150-300 mm level difference)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum ramp gradient for small level differences)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, Table 10 (B-6.2.2): level difference 150-300 mm -> gradient 1:12, width 1 200 mm",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "surface": {
+        "value": "non-glare, smooth, level, even, slip-resistant",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (surface finish)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; ramp surface requirement)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-6.2.4 (ramp and landing surfaces): non-glare, smooth, level, even and slip-resistant even when wet",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "lighting": {
+      "illuminance": {
+        "value": 300,
+        "unit": "lux",
+        "uncertainty": {
+          "type": "range",
+          "unit": "lux",
+          "method": "NBC Part 8 Table 4 range 200-300-500 lux (three successive steps); middle value (300 lux) = recommended service illuminance per 4.1.3.2; higher step used when low reflectance/contrast, errors costly, critical visual work, or accuracy/productivity matters (4.1.4.2.1/2.2)",
+          "value": null,
+          "range": {
+            "min": 200,
+            "max": 500
+          }
+        },
+        "measurement_method": "published code requirement (exact printed range; middle value recorded as recommended service illuminance)",
+        "source": "NBC (SP 7:2016) Vol. 2, Part 8 Building Services, Section 1 Lighting and Natural Ventilation, Table 4 Recommended Values of Illuminance (Clauses 4.1.3, 4.1.3.2, 4.3.2 & 4.3.2.1), item 7.3.1 (machine and tool shops): range 200-300-500 lux; middle value 300 lux = recommended service illuminance",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "shadows": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS); Government of India - Ministry of Housing and Urban Affairs (MoHUA); Karnataka State Fire and Emergency Services; Telangana Fire Safety Council",
+    "publication_date": "SP 7:2016 (2016); SP 7:2026 established and SP 7:2016 withdrawn 2026-04-30; Karnataka State Fire and Emergency Services Group G-1 checklist (verified 2026); frE infralens summary of NBC Part 4 (verified 2026)",
+    "document_version": "NBC (SP 7:2016) Vol. 1 Part 3 (accessibility annex) and Part 4 (Fire & Life Safety); NBC (SP 7:2016) Vol. 2 Part 8 Building Services Section 1 (Lighting and Natural Ventilation, Table 4); SP 7:2026 NBCS (current edition, excluded from values)",
+    "original_url": "https://standards.bis.gov.in/ ; https://egazette.gov.in/WriteReadData/2026/272177.pdf ; https://ksfes.karnataka.gov.in/storage/pdf-files/Classifications%20of%20building/Group%20G%20Sub%20division%20G1%20%20Industrial%20building%20%20low%20hazard%20G-1.pdf ; https://tgfsc.org/industrial-building ; https://dfes.goa.gov.in/wp-content/uploads/2026/05/sp7_2026_nbcs-212-1480.pdf ; https://www.scopus.com/ ; https://infralens.in/code/IS 3646Part-4-2016 ; https://www.hublit.com/light-lab ; https://www.hublit.com/light-lab/#levels",
+    "source_type": "Indian national building code (BIS) / Indian government fire-safety and emergency-services documentation - Indian building standard",
+    "extracted_parameters": "Group G (Industrial, Low hazard) occupancy classification and subdivisions G-1/G-2/G-3 (NBC; Telangana Fire Safety Council / Karnataka State Fire and Emergency Services checklists); stair clear width 1.50 m (Industrial G-1, NBC Part 4 Clause 4.4.2.4.3.2); stair tread minimum 300 mm without nosing (other buildings incl. Industrial G-1, Clause 4.4.2.4.3.1); stair riser maximum 150 mm (other buildings incl. Industrial G-1, Clause 4.4.2.4.3.1); max 12 risers per flight (Clause 4.4.2.4.3.1; NBCS 2026 Part F 4.4.2.4.3 raises to 15); stair headroom 2.2 m under landing and under staircase (4.4.2.4.3); handrail 1.00-1.20 m height, both sides at width >= 1500 mm / one side below (4.4.2.4.3.2); exit door width >= 1000 mm (non-assembly, assembly 2000 mm, Clause 4.4.2.4.1 doorways(b)); exit door height >= 2000 mm (same clause); corridor/exit access minimum 1.5 m non-residential (Part 4 Clause 4.4.3, secondary source); accessible ramp max gradient 1:12 for 150-300 mm level differences, width 1200 mm (Table 10); ramp surface non-glare/smooth/level/even/slip-resistant (B-6.2.4); lighting 300 lux (middle of 200-300-500 range, machine and tool shops item 7.3.1) — documented variants: machine shops fine 500-1000 lux (7.3.3); assembly rough/medium/fine NF EN 12464-1:2021: 200/300/500 (modified 300/500/750); exit corridor 150 lux (NF EN 12464-1:2021 Table 9 circulation areas)",
+    "applicability": "Indian Group G (Industrial) buildings, low-hazard Sub-division G-1 (assembly plants, industrial laboratories, dry cleaning plants, power plants, generating units, pumping stations, fumigation chambers, laundries, gas plants, refineries, dairies and saw-mills); NOT applicable to G-2 moderate hazard or G-3 high hazard (A-3 hazardous Group J), NOT applicable to Group H storage (see warehouse.json), NOT applicable to private dwellings or private residential buildings",
+    "confidence_limitations": "Regulatory minimums, not measured building conditions; no actual factory dimensions, lighting conditions or occupancy patterns measured on site; Group G-1 recorded — G-2/G-3 and hazardous (Group J) variants not recorded; corridor width 1.50 m from a secondary source (frE infralens summary of Cl. 4.4.3, not directly verified); stair/door/lighting sources verified via Karnataka State Fire and Emergency Services documentation and NBC Part 8 range semantics, but no full NBC text read; SP 7:2016 withdrawn 30 April 2026 in favor of SP 7:2026 (National Building Construction Standards 2026) - values recorded reflect the 2016 edition as cited, local bye-laws and adopted edition authoritative",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian industrial factory typology (Indian building standards), not international. Staging: this file records regulatory/minimum-requirement values from Indian national codes; it is not a measured building specification. Multi-variant limitation: NBC Part 8 lighting range 200-300-500 lux (middle 300 lux recommended service illuminance) with machine-shop fine work 500-1000 lux (item 7.3.3), NF EN 12464-1 2021 metalworking values (rough/medium/fine 200/300/500, modified 300/500/750) and assembly rough/medium/fine 200/300/500 (modified 300/500/750) documented — schema records the 300 lux middle value for machine and tool shops. NBC Part 4 documents 1.50 m stair width for Industrial G-1 only; G-2/G-3 (moderate/high hazard) variants are not recorded. Exit corridor 1.50 m recorded per frE infralens summary — secondary source, confidence low. SP 7 edition-status follow-up: BIS record (standards.bis.gov.in) and Gazette of India notification CG-DL-E-30042026-272177 (2026-04-30) confirm SP 7:2016 was withdrawn 2026-04-30 and SP 7:2026 (National Building Construction Standards 2026) established the same day — values recorded reflect the 2016 edition as cited; check local adoption before any construction use. No ATLAS-01 hardware specifications; no invented dimensions; no measured building data."
+}
