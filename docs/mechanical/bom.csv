@@ -1,0 +1,35 @@
+bom_id,component,region,link,quantity,mass_kg_each,mass_kg_total,specification,source,classification
+BOM-001,pelvis,Pelvis,pelvis,1,5.50,5.50,"Box 0.20x0.26x0.14 m; root link, floating base via root joint; carries waist_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-002,torso_link,Torso,torso_link,1,7.50,7.50,"Box 0.24x0.30x0.36 m; carries waist_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-003,neck_link,Neck,neck_link,1,0.50,0.50,"Cylinder r=0.045 m, l=0.04 m; carries neck_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-004,head,Neck,head,1,2.00,2.00,"Sphere r=0.12 m; sensor/compute housing; carries neck_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-005,right_shoulder_link,Arms,right_shoulder_link,1,0.80,0.80,"Sphere r=0.055 m; carries right_shoulder_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-006,right_shoulder_roll_link,Arms,right_shoulder_roll_link,1,0.80,0.80,"Cylinder r=0.052 m, l=0.07 m; carries right_shoulder_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-007,right_upper_arm_link,Arms,right_upper_arm_link,1,1.30,1.30,"Cylinder r=0.05 m, l=0.24 m; carries right_shoulder_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-008,right_forearm_link,Arms,right_forearm_link,1,1.20,1.20,"Cylinder r=0.043 m, l=0.22 m; carries right_elbow_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-009,right_hand_link,Hands,right_hand_link,1,0.90,0.90,"Box 0.10x0.08x0.10 m; carries right_wrist_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-010,left_shoulder_link,Arms,left_shoulder_link,1,0.80,0.80,"Sphere r=0.055 m; carries left_shoulder_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-011,left_shoulder_roll_link,Arms,left_shoulder_roll_link,1,0.80,0.80,"Cylinder r=0.052 m, l=0.07 m; carries left_shoulder_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-012,left_upper_arm_link,Arms,left_upper_arm_link,1,1.30,1.30,"Cylinder r=0.05 m, l=0.24 m; carries left_shoulder_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-013,left_forearm_link,Arms,left_forearm_link,1,1.20,1.20,"Cylinder r=0.043 m, l=0.22 m; carries left_elbow_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-014,left_hand_link,Hands,left_hand_link,1,0.90,0.90,"Box 0.10x0.08x0.10 m; carries left_wrist_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-015,right_hip_yaw_link,Legs,right_hip_yaw_link,1,0.90,0.90,"Cylinder r=0.06 m, l=0.06 m; carries right_hip_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-016,right_hip_roll_link,Legs,right_hip_roll_link,1,0.90,0.90,"Cylinder r=0.062 m, l=0.06 m; carries right_hip_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-017,right_thigh_link,Legs,right_thigh_link,1,4.00,4.00,"Cylinder r=0.075 m, l=0.36 m; carries right_hip_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-018,right_shin_link,Legs,right_shin_link,1,3.20,3.20,"Cylinder r=0.058 m, l=0.34 m; carries right_knee_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-019,right_ankle_link,Legs,right_ankle_link,1,0.70,0.70,"Sphere r=0.04 m; carries right_ankle_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-020,right_foot_link,Feet,right_foot_link,1,1.20,1.20,"Box 0.24x0.09x0.06 m; carries right_ankle_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-021,left_hip_yaw_link,Legs,left_hip_yaw_link,1,0.90,0.90,"Cylinder r=0.06 m, l=0.06 m; carries left_hip_yaw actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-022,left_hip_roll_link,Legs,left_hip_roll_link,1,0.90,0.90,"Cylinder r=0.062 m, l=0.06 m; carries left_hip_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-023,left_thigh_link,Legs,left_thigh_link,1,4.00,4.00,"Cylinder r=0.075 m, l=0.36 m; carries left_hip_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-024,left_shin_link,Legs,left_shin_link,1,3.20,3.20,"Cylinder r=0.058 m, l=0.34 m; carries left_knee_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-025,left_ankle_link,Legs,left_ankle_link,1,0.70,0.70,"Sphere r=0.04 m; carries left_ankle_pitch actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+BOM-026,left_foot_link,Feet,left_foot_link,1,1.20,1.20,"Box 0.24x0.09x0.06 m; carries left_ankle_roll actuator module mass",atlas01_config.json links[],PROVISIONAL_ESTIMATE
+,REGIONAL SUBTOTAL: Pelvis,Pelvis,,, ,5.50,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,REGIONAL SUBTOTAL: Torso,Torso,,, ,7.50,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,REGIONAL SUBTOTAL: Neck,Neck,,, ,2.50,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,REGIONAL SUBTOTAL: Arms,Arms,,, ,8.20,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,REGIONAL SUBTOTAL: Hands,Hands,,, ,1.80,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,REGIONAL SUBTOTAL: Legs,Legs,,, ,19.40,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,REGIONAL SUBTOTAL: Feet,Feet,,, ,2.40,,"Interpretive aggregation of link masses; config stores per-link mass only",docs/mechanical/mass_budget.md,DERIVED_ESTIMATE
+,TOTAL MODEL MASS,,, ,47.30,,"Reconciles to mass_budget.csv baseline",docs/mechanical/mass_budget.md,PROVISIONAL_ESTIMATE

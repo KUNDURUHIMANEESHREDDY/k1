@@ -1,0 +1,242 @@
+# ATLAS-01 mechanical interface layer (FreeCAD 26.3 macro).
+#
+# Additive mechanical layer on top of the verified atlas01_cad_spec.json zero-pose layout.
+# For every actuated joint in the joint interface register (docs/mechanical/joint_interface_spec.md,
+# derived from requirements/atlas01_config.json) this macro places joint-interface features:
+#   - a bearing (short hollow ring) coaxial with the joint axis at the joint location
+#   - a shaft (thin cylinder) along the joint axis through the joint location
+#   - a mount flange (box) perpendicular to the joint axis at the joint location
+#
+# Geometry is primitive-only (boxes, cylinders, spheres) per DD-06. Units: SI metres (DD-02).
+#
+# Additive-only rule: this macro does NOT modify atlas01_cad_spec.json, the URDF, the MJCF, or
+# requirements/atlas01_config.json. It reads the spec for link world placements and writes new
+# mechanical-interface solids only. The base CAD layout (atlas01_assembly.FCStd/.step) is left
+# untouched. FCStd/STEP outputs here are targets to be opened and checked in FreeCAD 26.3 elsewhere;
+# they cannot be verified as manufactured drawings in this headless environment.
+#
+# Run:  freecadcmd mechanical/cad/atlas01_mechanical.FCMacro
+# Input: atlas01_cad_spec.json beside this file, or $ATLAS01_CAD_SPEC
+# Output: atlas01_mechanical.FCStd and atlas01_mechanical.step beside the input spec
+#
+# STATUS: authored, not yet run/verified in this environment (FreeCAD 26.3 now installed;
+# run freecadcmd mechanical/cad/atlas01_mechanical.FCMacro to build, then re-open the FCStd/STEP
+# and check solid count, placements and bounding box against the joint register).
+
+import json
+import math
+import os
+import sys
+
+import FreeCAD as App
+import Part
+
+# ---------------------------------------------------------------- joint register
+#
+# Derived from docs/mechanical/joint_interface_spec.md (Task 1), which was verified against
+# requirements/atlas01_config.json and robot-description/urdf/atlas01.urdf (16/16 validator
+# checks PASS, check_mirror PASS, check_dof 25/25). Origin and axis are expressed in the PARENT
+# link frame (DD-02 convention). This is the same data the register documents; it is duplicated
+# here only so the macro is self-contained. It is not a canonical file and does not edit one.
+
+JOINTS = [
+    # name, parent, child, origin_m(parent frame), axis(parent frame), group
+    ("waist_yaw", "pelvis", "torso_link", [0.0, 0.0, 0.05], [0.0, 0.0, 1.0], "waist"),
+    ("neck_yaw", "torso_link", "neck_link", [0.0, 0.0, 0.49], [0.0, 0.0, 1.0], "neck"),
+    ("neck_pitch", "neck_link", "head", [0.0, 0.0, 0.0], [0.0, 1.0, 0.0], "neck"),
+    ("right_shoulder_pitch", "torso_link", "right_shoulder_link", [0.0, -0.2, 0.435], [0.0, -1.0, 0.0], "arm_right"),
+    ("right_shoulder_roll", "right_shoulder_link", "right_shoulder_roll_link", [0.0, 0.0, 0.0], [-1.0, 0.0, 0.0], "arm_right"),
+    ("right_shoulder_yaw", "right_shoulder_roll_link", "right_upper_arm_link", [0.0, 0.0, 0.0], [0.0, 0.0, -1.0], "arm_right"),
+    ("right_elbow_pitch", "right_upper_arm_link", "right_forearm_link", [0.0, 0.0, -0.3], [0.0, -1.0, 0.0], "arm_right"),
+    ("right_wrist_roll", "right_forearm_link", "right_hand_link", [0.0, 0.0, -0.27], [0.0, 0.0, -1.0], "arm_right"),
+    ("left_shoulder_pitch", "torso_link", "left_shoulder_link", [0.0, 0.2, 0.435], [0.0, -1.0, 0.0], "arm_left"),
+    ("left_shoulder_roll", "left_shoulder_link", "left_shoulder_roll_link", [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], "arm_left"),
+    ("left_shoulder_yaw", "left_shoulder_roll_link", "left_upper_arm_link", [0.0, 0.0, 0.0], [0.0, 0.0, 1.0], "arm_left"),
+    ("left_elbow_pitch", "left_upper_arm_link", "left_forearm_link", [0.0, 0.0, -0.3], [0.0, -1.0, 0.0], "arm_left"),
+    ("left_wrist_roll", "left_forearm_link", "left_hand_link", [0.0, 0.0, -0.27], [0.0, 0.0, 1.0], "arm_left"),
+    ("right_hip_yaw", "pelvis", "right_hip_yaw_link", [0.0, -0.1, 0.0], [0.0, 0.0, -1.0], "leg_right"),
+    ("right_hip_roll", "right_hip_yaw_link", "right_hip_roll_link", [0.0, 0.0, 0.0], [-1.0, 0.0, 0.0], "leg_right"),
+    ("right_hip_pitch", "right_hip_roll_link", "right_thigh_link", [0.0, 0.0, 0.0], [0.0, -1.0, 0.0], "leg_right"),
+    ("right_knee_pitch", "right_thigh_link", "right_shin_link", [0.0, 0.0, -0.44], [0.0, 1.0, 0.0], "leg_right"),
+    ("right_ankle_pitch", "right_shin_link", "right_ankle_link", [0.0, 0.0, -0.4], [0.0, -1.0, 0.0], "leg_right"),
+    ("right_ankle_roll", "right_ankle_link", "right_foot_link", [0.0, 0.0, 0.0], [-1.0, 0.0, 0.0], "leg_right"),
+    ("left_hip_yaw", "pelvis", "left_hip_yaw_link", [0.0, 0.1, 0.0], [0.0, 0.0, 1.0], "leg_left"),
+    ("left_hip_roll", "left_hip_yaw_link", "left_hip_roll_link", [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], "leg_left"),
+    ("left_hip_pitch", "left_hip_roll_link", "left_thigh_link", [0.0, 0.0, 0.0], [0.0, -1.0, 0.0], "leg_left"),
+    ("left_knee_pitch", "left_thigh_link", "left_shin_link", [0.0, 0.0, -0.44], [0.0, 1.0, 0.0], "leg_left"),
+    ("left_ankle_pitch", "left_shin_link", "left_ankle_link", [0.0, 0.0, -0.4], [0.0, -1.0, 0.0], "leg_left"),
+    ("left_ankle_roll", "left_ankle_link", "left_foot_link", [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], "leg_left"),
+]
+
+EXPECTED_JOINTS = 25
+
+# ---------------------------------------------------------------- feature sizing
+# Additive interface-feature dimensions (metres). These are sizing assumptions for the
+# mechanical layer only; they are not supplier data and not part of the canonical config.
+BEARING_THICKNESS = 0.012      # bearing axial width
+BEARING_OUTER_RADIUS = 0.045   # bearing outer radius
+BEARING_INNER_RADIUS = 0.020   # bearing bore (shaft passage)
+SHAFT_RADIUS = 0.018           # shaft passing through bearing
+SHAFT_EXTRA = 0.06             # shaft length each side of the joint centre
+FLANGE_THICKNESS = 0.008       # mount flange axial thickness
+FLANGE_RADIUS = 0.055          # mount flange outer radius (cylinder approximation of a flange)
+
+
+def find_spec():
+    override = os.environ.get("ATLAS01_CAD_SPEC")
+    if override:
+        return override
+    candidates = []
+    try:
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas01_cad_spec.json"))
+    except NameError:
+        pass
+    candidates.append(os.path.join(os.getcwd(), "mechanical", "cad", "atlas01_cad_spec.json"))
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    raise SystemExit("atlas01_cad_spec.json not found; set ATLAS01_CAD_SPEC to its path")
+
+
+def placement_from_matrix(m):
+    """Build an App.Placement from a flat row-major 4x4 matrix (16 floats).
+
+    Matches the proven pattern in atlas01_assembly.FCMacro:
+    App.Placement(App.Matrix(*entry["matrix_4x4"])). The matrix's translation
+    is the 13th/14th/15th value (column 4: m[3], m[7], m[11]).
+    """
+    placement = App.Placement(App.Matrix(*m))
+    return placement
+
+
+def unit(v):
+    n = math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z)
+    if n == 0.0:
+        return App.Vector(0.0, 0.0, 0.0)
+    return App.Vector(v.x / n, v.y / n, v.z / n)
+
+
+def bearing_shape():
+    """Solid ring: outer cylinder minus inner bore, axial width BEARING_THICKNESS, centred at origin."""
+    outer = Part.makeCylinder(BEARING_OUTER_RADIUS, BEARING_THICKNESS,
+                              App.Vector(0.0, 0.0, -BEARING_THICKNESS / 2.0))
+    inner = Part.makeCylinder(BEARING_INNER_RADIUS, BEARING_THICKNESS + 1e-6,
+                              App.Vector(0.0, 0.0, -BEARING_THICKNESS / 2.0 - 1e-3))
+    return outer.cut(inner)
+
+
+def shaft_shape(length):
+    """Thin cylinder along local Z of given total length, centred at origin."""
+    return Part.makeCylinder(SHAFT_RADIUS, length, App.Vector(0.0, 0.0, -length / 2.0))
+
+
+def flange_shape():
+    """Mount flange: short wide cylinder along local Z, centred at origin."""
+    return Part.makeCylinder(FLANGE_RADIUS, FLANGE_THICKNESS,
+                             App.Vector(0.0, 0.0, -FLANGE_THICKNESS / 2.0))
+
+
+def align_to_axis(shape, axis):
+    """Rotate a locally-Z-aligned shape so its local Z points along world *axis*."""
+    z = App.Vector(0.0, 0.0, 1.0)
+    ax = unit(axis)
+    # FreeCAD 26.3 supports Rotation(from_vector, to_vector).
+    rot = App.Rotation(z, ax)
+    return shape.transformShape(rot.toMatrix())
+
+
+def main():
+    spec_path = find_spec()
+    with open(spec_path, "r", encoding="utf-8") as handle:
+        spec = json.load(handle)
+
+    out_dir = os.path.dirname(os.path.abspath(spec_path))
+
+    # --- link -> world placement from the verified CAD spec (one solid per link) ---
+    link_placement = {}
+    for solid in spec["solids"]:
+        link_placement[solid["link"]] = placement_from_matrix(solid["matrix_4x4"])
+
+    if len(JOINTS) != EXPECTED_JOINTS:
+        raise SystemExit("joint register has %d joints, expected %d" % (len(JOINTS), EXPECTED_JOINTS))
+
+    doc = App.newDocument("ATLAS01_Mechanical")
+    groups = {}
+    feature_count = 0
+
+    def get_group(name):
+        group = groups.get(name)
+        if group is None:
+            group = doc.addObject("App::DocumentObjectGroup", name)
+            group.Label = name
+            groups[name] = group
+        return group
+
+    for (jname, parent, child, origin, axis, group_name) in JOINTS:
+        if parent not in link_placement:
+            raise SystemExit("joint %r: parent link %r not found in CAD spec" % (jname, parent))
+
+        # Joint location and axis expressed in world (zero pose).
+        parent_placement = link_placement[parent]
+        origin_vec = App.Vector(origin[0], origin[1], origin[2])
+        world_pos = parent_placement.multVec(origin_vec)
+        world_axis = unit(parent_placement.Rotation.multVec(App.Vector(axis[0], axis[1], axis[2])))
+
+        jgroup = get_group("joint_" + jname)
+
+        # Bearing: short ring coaxial with the joint axis at the joint centre.
+        bearing = doc.addObject("Part::Feature", jname + "_bearing")
+        bearing.Label = jname + "_bearing"
+        bearing.Shape = align_to_axis(bearing_shape(), world_axis)
+        bearing.Placement = App.Placement(world_pos, App.Rotation())
+        jgroup.addObject(bearing)
+        feature_count += 1
+
+        # Shaft: thin cylinder along the joint axis passing through the joint centre.
+        shaft_length = SHAFT_EXTRA * 2.0 + 0.04
+        shaft = doc.addObject("Part::Feature", jname + "_shaft")
+        shaft.Label = jname + "_shaft"
+        shaft.Shape = align_to_axis(shaft_shape(shaft_length), world_axis)
+        shaft.Placement = App.Placement(world_pos, App.Rotation())
+        jgroup.addObject(shaft)
+        feature_count += 1
+
+        # Mount flange: short wide cylinder perpendicular to the joint axis at the joint centre.
+        flange = doc.addObject("Part::Feature", jname + "_mount")
+        flange.Label = jname + "_mount"
+        flange.Shape = align_to_axis(flange_shape(), world_axis)
+        flange.Placement = App.Placement(world_pos, App.Rotation())
+        jgroup.addObject(flange)
+        feature_count += 1
+
+        # One link group per parent link so the mechanical layer mirrors the base layout grouping.
+        link_group = get_group("link_mech_" + parent)
+
+    doc.recompute()
+    fcstd_path = os.path.join(out_dir, "atlas01_mechanical.FCStd")
+    doc.saveAs(fcstd_path)
+    print("saved %s with %d mechanical interface features (%d joints x 3 features)" %
+          (fcstd_path, feature_count, len(JOINTS)))
+
+    step_path = os.path.join(out_dir, "atlas01_mechanical.step")
+    try:
+        all_features = [o for o in doc.Objects if o.TypeId == "Part::Feature"]
+        Part.export(all_features, step_path)
+        print("exported %s" % step_path)
+    except Exception as exc:  # export is optional; the FCStd is the deliverable
+        print("STEP export skipped: %s" % exc, file=sys.stderr)
+
+    # Bounding-box sanity line (Shape.BoundBox is already global in FreeCAD 26.3).
+    boxmin = [float("inf")] * 3
+    boxmax = [float("-inf")] * 3
+    for o in doc.Objects:
+        if o.TypeId == "Part::Feature":
+            bb = o.Shape.BoundBox
+            boxmin[0] = min(boxmin[0], bb.XMin); boxmax[0] = max(boxmax[0], bb.XMax)
+            boxmin[1] = min(boxmin[1], bb.YMin); boxmax[1] = max(boxmax[1], bb.YMax)
+            boxmin[2] = min(boxmin[2], bb.ZMin); boxmax[2] = max(boxmax[2], bb.ZMax)
+    print("mechanical bbox: x [%.6f, %.6f] y [%.6f, %.6f] z [%.6f, %.6f] m" %
+          (boxmin[0], boxmax[0], boxmin[1], boxmax[1], boxmin[2], boxmax[2]))
+
+
+main()
