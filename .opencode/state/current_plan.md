@@ -70,12 +70,13 @@ Files: CREATE `K1/world_database/industrial/index.md`, `K1/world_database/indust
 Reviews: Security Auditor PASS all four; Code Reviewer APPROVED/PASS (structure, boundary statement, no robot numbers, value traceability, tier honesty, internal consistency, UTF-8 no BOM/LF).
 Result: four docs verified; values trace to actual entry blocks; boundary statement present; no robot numbers; no existing files touched.
 
-### Task 4 — Entry-level validation tests — IN DELEGATION
-Files: CREATE `K1/world_database/industrial/test_industrial_entries.py`, `K1/world_database/controlled_testing/test_controlled_testing_entries.py`
+### Task 4 — Entry-level validation tests — COMPLETE
+Files: CREATE `K1/world_database/industrial/test_industrial_entries.py`, `K1/world_database/controlled_testing/test_controlled_testing_entries.py` ✅ both created and committed
 Producer/consumer: these test files are the consumer of the JSON entries produced in Tasks 1–2 (Hard Rule 5). They validate every entry against `environments.schema.json` and run evidence-integrity checks (provenance keys, null-block rules, source/tier rules, measured-not-regulatory, applicable flag + measurement_method on populated blocks), mirroring `test_residential_entries.py`. They do not test inline fixtures — they walk real entries.
 
-### Task 5 — Schema validation run + evidence review (acceptance gate)
+### Task 5 — Schema validation run + evidence review (acceptance gate) — COMPLETE
 Files: N/A — verification run only.
+Result: `python -m pytest K1/world_database/test_environments.py K1/world_database/industrial/test_industrial_entries.py K1/world_database/controlled_testing/test_controlled_testing_entries.py -q` — **36 passed in 0.49s**. Schema validator + existing suite 12/12; both new family entry test files pass.
 
 ## Next step
 Delegate Task 4 (entry-level validation tests) to Software Engineer. Do not start Task 5 until Task 4 is complete, secured, and independently reviewed.
