@@ -117,7 +117,7 @@
           "range": null
         },
         "measurement_method": "published code requirement (exact printed value; minimum corridor/exit access width, non-residential)",
-        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.3 — minimum corridor/exit access width 1.5 m (residential 1.0 m); per frE infralens summary of <PII type="CASE_ID" id="187"/> Part 4 (secondary source; clause not directly verified)",
+        "source": "NBC (SP 7:2016) Vol. 1, Part 4, Clause 4.4.3 — minimum corridor/exit access width 1.5 m (residential 1.0 m); per frE infralens summary of <PII type=\"CASE_ID\" id=\"187\"/> Part 4 (secondary source; clause not directly verified)",
         "evidence_tier": "published",
         "confidence": "low",
         "applicable": true

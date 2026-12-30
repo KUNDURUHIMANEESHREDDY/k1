@@ -1,0 +1,27 @@
+Link name,Assigned mass (kg),Region,Source/reference,Mass classification,Assumptions or uncertainty
+pelvis,5.50,Pelvis,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Root link; carries actuator module mass for waist_yaw
+torso_link,7.50,Torso,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for waist_yaw
+neck_link,0.50,Neck,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for neck_yaw
+head,2.00,Neck,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for neck_pitch
+right_shoulder_link,0.80,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_shoulder_pitch
+right_shoulder_roll_link,0.80,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_shoulder_roll
+right_upper_arm_link,1.30,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_shoulder_yaw
+right_forearm_link,1.20,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_elbow_pitch
+right_hand_link,0.90,Hands,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_wrist_roll
+left_shoulder_link,0.80,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_shoulder_pitch
+left_shoulder_roll_link,0.80,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_shoulder_roll
+left_upper_arm_link,1.30,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_shoulder_yaw
+left_forearm_link,1.20,Arms,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_elbow_pitch
+left_hand_link,0.90,Hands,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_wrist_roll
+right_hip_yaw_link,0.90,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_hip_yaw
+right_hip_roll_link,0.90,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_hip_roll
+right_thigh_link,4.00,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_hip_pitch
+right_shin_link,3.20,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_knee_pitch
+right_ankle_link,0.70,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_ankle_pitch
+right_foot_link,1.20,Feet,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for right_ankle_roll
+left_hip_yaw_link,0.90,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_hip_yaw
+left_hip_roll_link,0.90,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_hip_roll
+left_thigh_link,4.00,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_hip_pitch
+left_shin_link,3.20,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_knee_pitch
+left_ankle_link,0.70,Legs,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_ankle_pitch
+left_foot_link,1.20,Feet,atlas01_config.json links[],PROVISIONAL_ESTIMATE,Carries actuator module mass for left_ankle_roll

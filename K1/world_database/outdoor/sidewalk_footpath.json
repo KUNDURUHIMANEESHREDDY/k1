@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-OTD-SDW-001",
+  "family": "outdoor",
+  "building_type": "sidewalk_footpath",
+  "location": "India",
+  "properties": {
+    "floor": {
+      "material": {
+        "value": "cement concrete / paver block",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - qualitative surfacing material specification",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published guideline requirement (accessible pedestrian surface material, not a measured coefficient)",
+        "source": "MoHUA Harmonised Guidelines and Standards for Universal Accessibility in India 2021 (March 2022), pedestrian facilities: stable, firm, level, slip-resistant surfacing for footpaths; IRC:103-2012 Guidelines for Pedestrian Facilities, footpath surfacing requirements",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "friction": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "roughness": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "ramps": {
+      "gradient": {
+        "value": "1:12",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (maximum gradient for outdoor ramps, 150-300 mm level difference)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; maximum ramp gradient for small level differences)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, Table 10 (B-6.2.2): level difference 150-300 mm -> gradient 1:12, width 1 200 mm; applies to outdoor ramps including footpath kerb ramps",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      },
+      "surface": {
+        "value": "non-glare, smooth, level, even, slip-resistant",
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": "no measurement uncertainty - exact printed code requirement (surface finish)",
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "published code requirement (exact printed value; ramp surface requirement)",
+        "source": "NBC (SP 7:2016) Vol. 1 Part 3, B-6.2.4 (ramp and landing surfaces): non-glare, smooth, level, even and slip-resistant even when wet",
+        "evidence_tier": "published",
+        "confidence": "medium",
+        "applicable": true
+      }
+    },
+    "lighting": {
+      "illuminance": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "shadows": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "obstacles": {
+      "dimensions": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "location": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "mobility": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "human_activity": {
+      "density": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "movement_patterns": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "temperature": {
+      "minimum": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "normal": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "maximum": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    },
+    "humidity": {
+      "relative_humidity": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "Bureau of Indian Standards (BIS); Government of India - Ministry of Housing and Urban Affairs (MoHUA); Indian Roads Congress (IRC)",
+    "publication_date": "SP 7:2016 (2016); MoHUA Harmonised Guidelines 2021 (finalized March 2022); IRC:103-2012 (2012)",
+    "document_version": "NBC (SP 7:2016) Vol. 1 Part 3 (ramps, Table 10 B-6.2.2 and B-6.2.4); MoHUA Harmonised Guidelines and Standards for Universal Accessibility in India (2021); IRC:103-2012 Guidelines for Pedestrian Facilities",
+    "original_url": "https://www.bis.gov.in/ ; https://archive.org/details/nationalbuilding01 ; https://www.mohua.gov.in/ ; https://irc.nic.in/",
+    "source_type": "Indian building standard / national code (BIS); Indian government accessibility guidelines (MoHUA); Indian Roads Congress (IRC) pedestrian facilities guideline - Indian outdoor/pedestrian standard",
+    "extracted_parameters": "Footpath surface: stable, firm, level, slip-resistant (MoHUA Harmonised Guidelines 2021 pedestrian facilities); ramp max gradient 1:12 for 150-300 mm level difference, width 1 200 mm (NBC SP 7:2016 Part 3 Table 10 B-6.2.2); ramp surface non-glare/smooth/level/even/slip-resistant (NBC SP 7:2016 Part 3 B-6.2.4); IRC:103-2012 covers pedestrian facility planning including footpath width, surfacing, and obstructions. No numeric friction coefficient, roughness value, illuminance value, obstacle dimension, or human-activity value is published in the sources verified here. Schema records one floor material value; variants are documented in notes. No ATLAS-01 hardware specifications; no invented dimensions; no measured outdoor data.",
+    "applicability": "Indian outdoor pedestrian sidewalk/footpath typology (urban and suburban footpaths, accessible pedestrian routes); NOT applicable to indoor residential/industrial/controlled-testing environments; NOT applicable to vehicular carriageways or high-speed roads",
+    "confidence_limitations": "Regulatory minimums and guideline requirements, not measured outdoor conditions; no actual footpath dimensions, surface friction, lighting levels, or obstacle profiles measured on site; IRC:103-2012 full text not directly accessible - parameter categories known from public summaries; SP 7:2016 superseded in favor of SP 7:2026 (check local adoption); lighting illuminance value not verified from sources accessed - recorded as null block rather than invented",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian outdoor pedestrian sidewalk/footpath (Indian building standard and IRC guideline), not international. Staging: this file records regulatory/minimum-requirement values from Indian national codes and government guidelines; it is not a measured outdoor specification. Multi-variant limitation: MoHUA Harmonised Guidelines 2021 documents multiple footpath surfacing materials and widths; the schema records one floor material value (cement concrete / paver block); variants documented in source_provenance.extracted_parameters and notes. Ramp gradient 1:12 is representative of small level differences; full gradient table (1:12, 1:15, 1:20) is not separately represented in the schema. No ATLAS-01 robot numbers; no invented dimensions; no measured building data."
+}
