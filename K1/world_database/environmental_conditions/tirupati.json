@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-EC-TPT-001",
+  "family": "environmental_conditions",
+  "building_type": "tirupati",
+  "location": "Tirupati, Andhra Pradesh",
+  "properties": {
+    "temperature": {
+      "minimum": {
+        "value": 23.9,
+        "unit": "deg C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Tirupati station 43275 (13 deg 40 min N, 79 deg 35 min E, 102.8 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      },
+      "normal": {
+        "value": null,
+        "unit": null,
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": null,
+        "source": null,
+        "evidence_tier": null,
+        "confidence": "unverified",
+        "applicable": "pending"
+      },
+      "maximum": {
+        "value": 34.8,
+        "unit": "deg C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Tirupati station 43275 (13 deg 40 min N, 79 deg 35 min E, 102.8 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      }
+    },
+    "humidity": {
+      "relative_humidity": {
+        "value": 52,
+        "unit": "%",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average at 1730 IST, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Tirupati station 43275 (13 deg 40 min N, 79 deg 35 min E, 102.8 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "India Meteorological Department (IMD), Ministry of Earth Sciences, Government of India",
+    "publication_date": "IMD Climatological Tables 1991-2020 (WMO 30-year normals, reference period 1991-2020)",
+    "document_version": "IMD Climatological Tables 1991-2020",
+    "original_url": "https://imdpune.gov.in/library/public/Climatological%20Tables%201991-2020.pdf ; https://www.nodc.noaa.gov/archive/.../TIRUPATI_43275.csv ; https://imdpune.gov.in/library/publication.html",
+    "source_type": "National meteorological service (IMD): published 30-year climatological normals",
+    "extracted_parameters": "Tirupati station 43275 (13 deg 40 min N, 79 deg 35 min E, 102.8 m), period 1991-2020: mean daily minimum temperature 23.9 deg C; mean daily maximum temperature 34.8 deg C; annual mean temperature NOT directly published (left as null block); relative humidity at 1730 IST annual mean 52 percent",
+    "applicability": "Tirupati, Andhra Pradesh - city-specific ambient climate reference (long-term climate normals, 1991-2020); NOT current weather; NOT indoor building conditions; RH observation time is 1730 IST",
+    "confidence_limitations": "Reference period 1991-2020; long-term climatological normals, not real-time or measured building conditions; annual mean temperature not directly published for station 43275 - left as null block, no estimate substituted; humidity is RH at 1730 IST annual mean, not annual mean RH",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian city ambient climate reference (IMD climatological normals), not a building specification. Reference period 1991-2020 (WMO 30-year normals). Values are long-term climate averages, never measured building conditions and never current weather. No robot numbers; no ATLAS-01 hardware specifications. Temperature minimum/maximum and humidity relative_humidity are populated; temperature.normal is a null block (no direct IMD-published annual mean temperature for station 43275). All other schema categories omitted (no climate source for them)."
+}

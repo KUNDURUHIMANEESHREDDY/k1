@@ -1,91 +1,72 @@
-# AGENT 1 — Industrial & Testing — K1 Environment Families (Priority 1)
+# Current Plan — A1 Legacy Humanoid Integration & Evidence Audit → Standing Acceptance
 
-Task type: FEATURE — K1 world-database environment datasets
-Priority: 1
-Authorization: Plan approved in direction; Task 1 (warehouse.json) explicitly authorized. Delegating now.
-Repo: C:\Users\himan\Downloads\robs (KUNDURUHIMANEESHREDDY/k1, private)
-Branch: main (c95c571); create dedicated working branch per supervisor decision; do not push
-Status: Task 1 in delegation
+## Status
+REVISED 2026-12-30 per user approval ("Approve all, run through acceptance" + "Commit on main").
+Local commit only. NO push. NO canonical edits.
 
-## Decisions (supervisor-approved; all open questions resolved)
-1. **Industrial scope**: `warehouse.json` (Group H storage) approved as second industrial entry. `factory.json` retained unchanged. Workshop/assembly plant deferred as future coverage candidates.
-2. **Controlled testing scope**: exactly two entries approved — `environmental_test_chamber.json` + `vibration_test_lab.json`. Use IS 196:2024 and Test Fc as research starting points; verify applicable requirements rather than assuming every cited condition applies universally.
-3. **Branch**: create a dedicated working branch; do not push. Preserve all existing commits and accepted work. No pushes/merges/PRs without explicit authorization. Keep agent changes isolated.
-4. **Live research**: confirmed — mandatory. Every standard/document must have verifiable document identity, source URL or authoritative reference, applicable clause/test method, evidence classification, and explicit limitations. Never present simulation parameters as measured physical performance.
+## Superseded assumptions (user correction, 2026-12-30)
+1. Superseded: "Awaiting coordinator approval before Task 3; Phase A not authorized; fresh standing deferred" (prior version of this file + `docs/K1/a3_combined_decision.md` §6-7).
+   Corrected: Phase A already implemented and independently verified (`docs/K1/phase_a_independent_verification.md`: 31 targeted / 228 full tests PASS per that report). User now authorizes the full acceptance run-through.
+2. Superseded: treating `docs/K1/g7_standing_experiment_report.md` as the standing acceptance.
+   Corrected: G-7 is PRELIMINARY only — 5.0 s / 3 runs / 14 criteria via temporary runner. Pre-registered acceptance remains 10.0 s / 5000 steps / 5 runs / 18 criteria (`control/standing.py` STANDING_CRITERIA lines 30-50), executed as-is by `scripts/run_mission002_standing.py` (duration/repeats read from STANDING_CRITERIA, lines 404-412; unique run dir, never overwrites historical evidence, lines 381-396).
+3. Original technical plan still valid: audit-first, no legacy port, torque `StandingController` reuse, contact gate before standing claims, no canonical config/URDF/MJCF/CAD edits, defer locomotion/grasp. Only status/gates changed.
+4. Perturbation/push test: NOT in this run-through. Requires its own pre-registration (impulse, recovery window, thresholds) approved before running. Deferred follow-up, explicitly not silently dropped.
 
-## Investigation Report (verified from repo files)
+## Categorization
+Task 1: CHORE (docs/state reconciliation). Task 2: experiment execution + evidence (no code changes). Task 3: independent verification. Task 4: local commit.
 
-### Conventions in scope
-- Schema `K1/world_database/environments.schema.json` is K1-T06, **fixed; not modified** (residential index.md: "`K1/world_database/environments.schema.json` (K1-T06, fixed; **not modified**)").
-- Additive-only rule (audit.md): "K1 never modifies existing validated work. All K1 extensions are additive — new content only. K1 does not edit `atlas01_config.json`, URDF, MJCF, CAD spec, tests, or any Mission evidence."
-- No robot numbers in K1; robot numbers live read-only in `requirements/atlas01_config.json`.
-- "A simulation is not physical validation." Regulatory minimums are recorded as such, never as measured building conditions.
-- Null blocks for unknowns: `confidence: "unverified"`, `applicable: "pending"`, `evidence_tier: null`, `source: null`, `measurement_method: null`.
-- Populated blocks carry evidence tier "published" with exact citation + source URL; multi-variant limitations documented in `notes` + `source_provenance.extracted_parameters`.
-- Each entry: `schema_version: "1.0.0"`, `environment_id` matching `^ENV-[A-Z]+-[A-Z0-9-]+$`, `family`, `building_type`, `location`, `properties` (populated categories only), `source_provenance` (all 9 keys), `notes`.
-- Family enum includes `industrial` and `controlled_testing`.
-- Windows PowerShell 5.1; ASCII-only commands; UTF-8 no BOM, LF line endings.
-- "Research and verify exact IDs; never guess" — verify every standard ID against live sources; never fabricate ISO/IEC/BIS identifiers.
-- "Do not generate speculative bulk test cases" — tests are data-structure/evidence-integrity checks only, walking real entries.
+## Tasks
 
-### Existing objects this change extends
-- `K1/world_database/environments.schema.json` (read-only neighbor; fixed).
-- `K1/world_database/industrial/factory.json` — ENV-IN-FAC-001, family `industrial`, building_type `factory`, Indian Group G-1 (NBC SP 7:2016). Its `applicability` cross-references `warehouse.json` for Group H storage.
-- `K1/world_database/residential/{house,apartment,multi_storey}.json` + `index.md` + `coverage.md` + `test_residential_entries.py` — completed-family template to mirror.
-- `K1/world_database/test_environments.py` — schema acceptance tests (not modified).
-- `K1/research/coverage_report.md` — IS 196:2024 atmospheric test conditions (27 °C / 65 % RH / 1013 mbar; range 15–35 °C, 45–75 % RH); environmental test methods vibration Test Fc / damp heat Test Cab via BIS portal.
+### Task 1 — Reconcile plan/status (Coordinator, docs/state only) — COMPLETE <PII type="DATE" id="14"/>
+Intent: Make plan and decision-doc status match filesystem truth so no task runs on stale gates.
+Files (EDIT): `.opencode/state/current_plan.md` (this file), `docs/K1/a3_combined_decision.md` (append status-correction note only; historical §1-7 untouched).
+Producer/consumer: Producer — this plan file. Consumer — Task 2/3 delegations and reviewer.
+Invariants: no code, canonical, or evidence edits in this task; G-7 labeled preliminary wherever status is stated.
 
-### Genuinely new surface
-- Task 1: `K1/world_database/industrial/warehouse.json` (Group H storage).
-- Task 2: `K1/world_database/controlled_testing/{environmental_test_chamber,vibration_test_lab}.json`.
-- Task 3: `index.md` + `coverage.md` for industrial and controlled_testing families.
-- Task 4: `test_industrial_entries.py` + `test_controlled_testing_entries.py`.
-- Task 5: validation run (no repo writes).
+### Task 2 — Standing acceptance run (Software Engineer, execution only) — COMPLETE <PII type="DATE" id="16"/> (overall_passed=true, 18/18, 5/5, run `mission-002-20261230T190805Z-49fff6e`, report `docs/K1/standing_acceptance_10s_report.md`)
+Intent: Produce the pre-registered 10 s / 5-run / 18-criteria standing evidence on the canonical K1 model with zero overrides.
+Run: `python scripts/run_mission002_standing.py` (no `--duration`/`--repeats` flags exist; do not modify the runner).
+Files to read: `control/standing.py` (STANDING_CRITERIA), `scripts/run_mission002_standing.py`, `docs/K1/a3_combined_decision.md` §3, `docs/K1/g7_standing_experiment_report.md` (preliminary context only).
+Files created by runner (expected, unique run dir under `simulation/results/`): `summary/mission_002_standing.json|.md|.png`, `raw/mission_002_standing_log.csv`, `raw/provenance_manifest.json`.
+Files to create (EDIT/CREATE by Engineer): `docs/K1/standing_acceptance_10s_report.md` (CREATE) — per-criterion table (all 18, measured vs threshold), repeatability, hashes before/after, failures verbatim. No other edits.
+Producer/consumer: Producer — runner evidence dir + acceptance report. Consumer — Task 3 independent verifier.
+Invariants: no canonical/controller/runner edits; historical `simulation/results/mission_002_standing.json` untouched (runner uses unique run-ID dir); failures reported per-criterion, never downgraded or re-thresholded after seeing results; PASS/FAIL stated exactly as runner computes `overall_passed`.
+Out of scope: perturbation tests, locomotion, grasp, commits/pushes, editing G-7 report, rerunning Phase A suite.
 
-### Stored vs derived vs projected
-- All environment values are **stored** (recorded in JSON). None derived or projected at entry level. No derived values introduced.
+### Task 3 — Independent verification (Code Reviewer) — COMPLETE <PII type="DATE" id="17"/> APPROVED (independent re-run exit 0, all 18 criteria + repeatability identical, MISMATCHES: NONE, hashes unchanged)
+Intent: Independently reproduce Task 2 result and confirm evidence integrity before any commit.
+Re-runs runner to a separate `--out-dir` (e.g. `%TEMP%/opencode/standing-verify`), compares 18 criteria + repeatability + hashes (`simulation/mujoco/atlas01.xml` sha256 must equal pre-run value recorded in report; Phase A report recorded `0e567ef7fd6abea23b2a3bcfc9dd1605e9e31222a461cab82d226fa88edad968`).
+Verdict: APPROVE only if independent run matches Task 2 on all 18 criteria and repeatability; otherwise REJECT with exact mismatches (Hard Rule 10 ruling follows).
 
-### Producers and consumers
-- Producer: Software Engineer (writes JSON entries, index.md, coverage.md, entry tests).
-- Consumer: jsonschema `Draft202012Validator` via `test_environments.py` and new family entry tests; Coordinator (evidence review / acceptance gate).
+### Task 4 — Local commit on main (DevOps Engineer)
+Intent: Snapshot all acceptance-related work locally; nothing pushed.
+Exact file list fixed at delegation time from `git status` after Task 3 (exclude caches/junk: `.claude-flow/`, `.mypy_cache/`, `.pytest_cache/`, `.ruff_cache/`, `IsaacLab/` unless user directs otherwise). Commit message: `feat(k1): Phase A contact validation + 10s standing acceptance evidence`. NO push, NO merge, NO history rewrite.
 
-## Plan (execution order per supervisor)
+## Security audit
+N/A rationale: Tasks 2-3 change no business logic/infrastructure/code — execution + docs only. Re-evaluate if Task 2 author deviates and edits code; then `@Security Auditor` reviews exact diff before Task 3 closes.
 
-### Task 1 — Industrial family: warehouse.json (Group H storage) — COMPLETE
-Intent: Record an Indian Group H storage warehouse environment entry that completes the industrial family alongside the existing factory entry, with source provenance and no invented dimensions.
-Files: CREATE `K1/world_database/industrial/warehouse.json` ✅ created
-Producer/consumer: Producer — Software Engineer (warehouse.json). Consumer — schema validator + industrial entry test (Task 4, pending).
-Reviews: Software Engineer PASSED (schema + evidence integrity); Security Auditor APPROVED/PASS; Code Reviewer APPROVED.
-Result: `ENV-IN-WHS-001`, `family: "industrial"`, `building_type: "warehouse"`, `location: "India"`; 23 blocks (9 published / 14 null); no robot numbers; no invented values; all 9 source_provenance keys present.
+## Phase B revision (<PII type="DATE" id="18"/>, user decisions)
 
-### Task 2 — Controlled testing family: environment entries — COMPLETE
-Intent: Create the controlled_testing environment family with two entries: environmental test chamber (IS 196:2024 standard test atmosphere) and vibration test lab (Test Fc), with source provenance and explicit limitations — labelled as test-atmosphere/test-method reference values, never as measured outdoor or building conditions.
-Files: CREATE `K1/world_database/controlled_testing/environmental_test_chamber.json` (ENV-CT-ETC-001) ✅, `K1/world_database/controlled_testing/vibration_test_lab.json` (ENV-CT-VTL-001) ✅
-Reviews: Software Engineer PASSED (schema VALID + existing suite 12/12); Security Auditor APPROVED/PASS both files; Code Reviewer APPROVED/PASS both files.
-Result: both entries valid against schema; chamber records IS 196:2024 27 °C / 65 % RH / 1013 mbar + range 15–35 °C / 45–75 % RH / 860–1060 mbar as published reference values; vibration lab treats Test Fc as method only, all blocks null-blocked; no robot numbers; no invented values; all 9 source_provenance keys.
+Superseded assumption: detailed build deferred until after standing acceptance; simulator unspecified.
+Corrected user decisions: (1) build detailed humanoid and test in real-world scenarios in simulator — MuJoCo first, Isaac Lab second; (2) component selection proposed from `K1/research/manufacturer_datasheets/component_index.md`, table approved by user before any model uses selected parts.
+Plan validity: Tasks 1-4 above unchanged and nearly complete (Task 4 commit pending). Phase B is additive after Task 4.
+New invariants: canonical files still untouched (detailed model = in-memory MuJoCo overlay); no invented part numbers, IDs, materials, or tolerances; Isaac Lab port only after MuJoCo overlay passes its tests.
 
-### Task 3 — Family index.md + coverage.md — COMPLETE
-Intent: Create evidence-report documents (index.md + coverage.md) for industrial and controlled_testing families, mirroring residential templates.
-Files: CREATE `K1/world_database/industrial/index.md`, `K1/world_database/industrial/coverage.md`, `K1/world_database/controlled_testing/index.md`, `K1/world_database/controlled_testing/coverage.md` ✅ all four created
-Reviews: Security Auditor PASS all four; Code Reviewer APPROVED/PASS (structure, boundary statement, no robot numbers, value traceability, tier honesty, internal consistency, UTF-8 no BOM/LF).
-Result: four docs verified; values trace to actual entry blocks; boundary statement present; no robot numbers; no existing files touched.
+### Phase B Task B1 — Component selection proposal (next, needs first-task go-ahead)
+Intent: table mapping each joint group (neck 5 Nm … hip/knee 150 Nm per config `torque_max_nm`) and each sensor/power/material class to a datasheet-index candidate or an explicit gap.
+Files to read: `K1/research/manufacturer_datasheets/component_index.md`, `requirements/atlas01_config.json` (joint torque/velocity/limits, mass budget 55 kg), `docs/K1/manufacturing_handoff_feasibility.md` §3.
+Files to create: `docs/K1/component_selection_proposal.md` (CREATE, docs only).
+Coordinator pre-check (<PII type="DATE" id="18"/>): index actuator pair (maxon EC 45 flat 200142, 57.1 mNm nominal × GP 42 C 21:1, η≤81%) yields ≈0.97 Nm continuous / ≈4.5 Nm stall at output — below every config joint's torque_max (min neck_pitch/yaw 5 Nm) and 435 g/joint vs neck_link total mass 0.5 kg. Index therefore contains NO selectable actuator set for this robot; B1 must say so with numbers and propose a manufacturer-datasheet research expansion (larger frameless/QDD/harmonic classes) with exact verification method, not invented IDs. Sensors (Bosch BNO055, Same Sky AMT23 15.7 g, Intel D435i) and materials (6061-T6) are selectable as classes subject to missing excerpt values noted in index. Battery (Panasonic 18650, <49.5 g, 12 Wh) remains parametric until power draw is measured in B2 simulations.
+Producer/consumer: Producer — B1 proposal doc. Consumer — user approval gate, then B2 overlay build.
 
-<<<<<<< HEAD
-### Task 4 — Entry-level validation tests — COMPLETE
-Files: CREATE `K1/world_database/industrial/test_industrial_entries.py`, `K1/world_database/controlled_testing/test_controlled_testing_entries.py` ✅ both created and committed
-Producer/consumer: these test files are the consumer of the JSON entries produced in Tasks 1–2 (Hard Rule 5). They validate every entry against `environments.schema.json` and run evidence-integrity checks (provenance keys, null-block rules, source/tier rules, measured-not-regulatory, applicable flag + measurement_method on populated blocks), mirroring `test_residential_entries.py`. They do not test inline fixtures — they walk real entries.
+### Phase B Task B2 — Detailed MuJoCo overlay + scenario tests (after B1 approval)
+Intent: in-memory detailed model (selected-component actuator curves/limits, encoder/IMU noise models, self-collision resolved or explicitly filtered with penetrations reported, foot contact) tested against residential composite + `requirements/scenarios/*.json` variations + perturbation (pre-registered in B2 plan). Exact files named at B2 delegation; canonical MJCF/config read-only.
 
-### Task 5 — Schema validation run + evidence review (acceptance gate) — COMPLETE
-Files: N/A — verification run only.
-Result: `python -m pytest K1/world_database/test_environments.py K1/world_database/industrial/test_industrial_entries.py K1/world_database/controlled_testing/test_controlled_testing_entries.py -q` — **36 passed in 0.49s**. Schema validator + existing suite 12/12; both new family entry test files pass.
-=======
-### Task 4 — Entry-level validation tests — IN DELEGATION
-Files: CREATE `K1/world_database/industrial/test_industrial_entries.py`, `K1/world_database/controlled_testing/test_controlled_testing_entries.py`
-Producer/consumer: these test files are the consumer of the JSON entries produced in Tasks 1–2 (Hard Rule 5). They validate every entry against `environments.schema.json` and run evidence-integrity checks (provenance keys, null-block rules, source/tier rules, measured-not-regulatory, applicable flag + measurement_method on populated blocks), mirroring `test_residential_entries.py`. They do not test inline fixtures — they walk real entries.
+### Phase B Task B3 — Isaac Lab port (separate approval)
+Intent: USD/env port of the verified MuJoCo overlay into nested `IsaacLab/` clone for RL training. Not started; requires its own plan (GPU/Kit availability evidence first).
 
-### Task 5 — Schema validation run + evidence review (acceptance gate)
-Files: N/A — verification run only.
->>>>>>> k1-t08
+## Open questions
+None blocking Tasks 1-4. Deferred (non-blocking): perturbation-test pre-registration; locomotion/grasp design; push authorization.
 
-## Next step
-Delegate Task 4 (entry-level validation tests) to Software Engineer. Do not start Task 5 until Task 4 is complete, secured, and independently reviewed.
+## Investigation summary (carried over, verified prior session)
+Legacy `robs/` (27.8 kg, 11 position servos + 4 root motors, torso z=0.95) vs K1 canonical (`requirements/atlas01_config.json` source of truth, 25 torque motors gear=1, no root actuators, no grasp_site, 47.30 kg / 1.70 m, PROVISIONAL). Actuator-unit mismatch (rad vs N·m) makes legacy controllers non-transferable. Detail: `docs/K1/legacy_humanoid_integration_audit.md`.

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "environment_id": "ENV-EC-BLR-001",
+  "family": "environmental_conditions",
+  "building_type": "bengaluru",
+  "location": "Bengaluru, Karnataka",
+  "properties": {
+    "temperature": {
+      "minimum": {
+        "value": 19.4,
+        "unit": "deg C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Bengaluru station 43295 (12 deg 58 min N, 77 deg 35 min E, 923 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      },
+      "normal": {
+        "value": 24.6,
+        "unit": "deg C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Bengaluru station 43295 (12 deg 58 min N, 77 deg 35 min E, 923 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      },
+      "maximum": {
+        "value": 29.8,
+        "unit": "deg C",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Bengaluru station 43295 (12 deg 58 min N, 77 deg 35 min E, 923 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      }
+    },
+    "humidity": {
+      "relative_humidity": {
+        "value": 66,
+        "unit": "%",
+        "uncertainty": {
+          "type": "unknown",
+          "unit": null,
+          "method": null,
+          "value": null,
+          "range": null
+        },
+        "measurement_method": "Published 30-year climatological normal (1991-2020), IMD Climatological Tables; value is a long-term average, not a measured building condition.",
+        "source": "IMD Climatological Tables 1991-2020, Bengaluru station 43295 (12 deg 58 min N, 77 deg 35 min E, 923 m), period 1991-2020",
+        "evidence_tier": "published",
+        "confidence": "high",
+        "applicable": true
+      }
+    }
+  },
+  "source_provenance": {
+    "publisher": "India Meteorological Department (IMD), Ministry of Earth Sciences, Government of India",
+    "publication_date": "IMD Climatological Tables 1991-2020 (WMO 30-year normals, reference period 1991-2020)",
+    "document_version": "IMD Climatological Tables 1991-2020",
+    "original_url": "https://imdpune.gov.in/library/public/Climatological%20Tables%201991-2020.pdf ; https://www.nodc.noaa.gov/archive/.../BENGALURU_43295.csv ; https://imdpune.gov.in/library/publication.html",
+    "source_type": "National meteorological service (IMD): published 30-year climatological normals",
+    "extracted_parameters": "Bengaluru station 43295 (12 deg 58 min N, 77 deg 35 min E, 923 m), period 1991-2020: mean daily minimum temperature 19.4 deg C; mean daily maximum temperature 29.8 deg C; annual mean temperature 24.6 deg C; relative humidity annual mean 66 percent",
+    "applicability": "Bengaluru, Karnataka - city-specific ambient climate reference (long-term climate normals, 1991-2020); NOT current weather; NOT indoor building conditions",
+    "confidence_limitations": "Reference period 1991-2020; long-term climatological normals, not real-time or measured building conditions; humidity is annual mean relative humidity",
+    "evidence_tier": "published"
+  },
+  "notes": "Classification: Indian city ambient climate reference (IMD climatological normals), not a building specification. Reference period 1991-2020 (WMO 30-year normals). Values are long-term climate averages, never measured building conditions and never current weather. No robot numbers; no ATLAS-01 hardware specifications. Temperature minimum/normal/maximum and humidity relative_humidity are the only populated categories; all other schema categories omitted (no climate source for them)."
+}
