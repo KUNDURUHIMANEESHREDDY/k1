@@ -66,8 +66,9 @@ Conventions applied (verbatim from repo):
 ## 1.3 Action flow (policy -> data.ctrl)
 
 1. The policy emits an action vector: 25 torque commands, one per hinge joint, in config joint order (section 2.2).
-2. The wrapper applies the proposed safety clip to per-joint torque_max_nm (section 6) and optional actuator-variation scaling via
-   apply_actuator_variation_to_command, which writes to data.ctrl before mj_step (actuator_models.py).
+2. The wrapper applies the proposed safety clip to per-joint torque_max_nm (section 6). Actuator-variation scaling via
+   apply_actuator_variation_to_command is a documented future hook, not wired into step(); it is not applied before data.ctrl
+   in the current implementation (see simulation/training/mujoco_env.py module header lines 38-39).
 3. data.ctrl is consumed by the 25  actuators in the MJCF (ctrlrange/forcerange = +/- joint torque_max_nm).
 4. mj_step advances physics; the loop returns to observation flow.
 
@@ -261,9 +262,9 @@ One motor per hinge joint with ctrlrange / forcerange = +/- config.joints[*].tor
 waist 60, shoulder pitch 40, shoulder roll 30, shoulder yaw 20, elbow 30, hip yaw 60, hip roll 120, hip pitch 150, knee pitch 150, ankle
 pitch 100, ankle roll 50 (same left/right). Full table is in config.joints (25 entries) and the MJCF actuator block.
 
-Proposed safety clip on every action:
+Proposed safety rejection on every action:
 
-command[i] = clip(command[i], -torque_max_nm[i], +torque_max_nm[i])
+If |command[i]| > torque_max_nm[i], the action is rejected with ValueError before any simulation advancement. Actions are rejected, not silently clipped. Rejected actions leave the simulation state unchanged and return no observation. The caller must resubmit within per-joint torque limits.
 
 ## 6.2 Velocity limits (per joint, rad/s)
 
@@ -279,8 +280,8 @@ rad outside limit_rad (scenario max_joint_limit_violation_rad).
 
 ## 6.4 Safety clipping summary (PROPOSED)
 
-1. Clip action to per-joint torque limits (section 6.1).
-2. Optional actuator-variation scaling (apply_actuator_variation_to_command) applied after the clip, before data.ctrl.
+1. Reject action with ValueError if any |command[i]| > torque_max_nm[i] (section 6.1). Actions are rejected, not clipped.
+2. Actuator-variation scaling (apply_actuator_variation_to_command) is a documented future hook, not wired into step(); it is not applied before data.ctrl in the current implementation (see simulation/training/mujoco_env.py module header lines 38-39).
 3. MuJoCo clamps applied force to the (possibly varied) actuator force range.
 4. Controller-level at-limit speed guard zeros torque driving a joint past velocity_max_rad_s.
 5. MJCF joint range clamps position to limit_rad.

@@ -1,72 +1,193 @@
-# Current Plan — A1 Legacy Humanoid Integration & Evidence Audit → Standing Acceptance
+# Current Plan — Black Mannequin Full Figure (FreeCAD + Blender via MCP)
 
 ## Status
-REVISED 2026-12-30 per user approval ("Approve all, run through acceptance" + "Commit on main").
-Local commit only. NO push. NO canonical edits.
+DRAFT for user approval (<PII type="DATE" id="100"/>). No implementation delegated yet.
+Categorization: FEATURE (Task 2-3), CHORE (Task 1 setup).
 
-## Superseded assumptions (user correction, 2026-12-30)
-1. Superseded: "Awaiting coordinator approval before Task 3; Phase A not authorized; fresh standing deferred" (prior version of this file + `docs/K1/a3_combined_decision.md` §6-7).
-   Corrected: Phase A already implemented and independently verified (`docs/K1/phase_a_independent_verification.md`: 31 targeted / 228 full tests PASS per that report). User now authorizes the full acceptance run-through.
-2. Superseded: treating `docs/K1/g7_standing_experiment_report.md` as the standing acceptance.
-   Corrected: G-7 is PRELIMINARY only — 5.0 s / 3 runs / 14 criteria via temporary runner. Pre-registered acceptance remains 10.0 s / 5000 steps / 5 runs / 18 criteria (`control/standing.py` STANDING_CRITERIA lines 30-50), executed as-is by `scripts/run_mission002_standing.py` (duration/repeats read from STANDING_CRITERIA, lines 404-412; unique run dir, never overwrites historical evidence, lines 381-396).
-3. Original technical plan still valid: audit-first, no legacy port, torque `StandingController` reuse, contact gate before standing claims, no canonical config/URDF/MJCF/CAD edits, defer locomotion/grasp. Only status/gates changed.
-4. Perturbation/push test: NOT in this run-through. Requires its own pre-registration (impulse, recovery window, thresholds) approved before running. Deferred follow-up, explicitly not silently dropped.
+## Skill-install chore (12/30/2026, user-directed)
+User chose "Install the skill locally first": install `web3d-integration-patterns` from
+`freshtechbro/claudedesignskills` (`.claude/skills/web3d-integration-patterns/`) into
+`~/.config/opencode/skills/web3d-integration-patterns/`. Investigation note: local skills dir exists
+(29 skills, layout `skills/<name>/SKILL.md`); target name free. Skill fetched and read: web-integration
+meta-skill (Three.js+GSAP+R3F patterns) — it does NOT generate models from images and does NOT do
+Blender modelling. Install only; bundled scripts are NOT executed during install. After install,
+deliverable choice (web viewer vs Blender GLB import vs paid image-to-3D generation) returns to user.
+STATUS: skill installed and loaded via skill tool.
 
-## Categorization
-Task 1: CHORE (docs/state reconciliation). Task 2: experiment execution + evidence (no code changes). Task 3: independent verification. Task 4: local commit.
+## Revision R2 - web viewer deliverable (supersedes Tasks 2-3)
+Superseded assumption: Blender/FreeCAD modelling tasks (import GLB in Blender, FreeCAD master).
+Corrected decision (user): install web3d-integration-patterns skill first, then try it.
+Revised plan still valid? No - Tasks 2-3 replaced by:
+- Task 2 (Software Engineer): copy K1_graphite_humanoid_v1.glb from Downloads to presentation/black-mannequin/K1_graphite_humanoid_v1.glb; CREATE single-file presentation/black-mannequin/viewer/index.html - Three.js CDN importmap, GLTFLoader, OrbitControls, dark backdrop, key+rim lights, matte MeshStandardMaterial (vertexColors, roughness ~0.9; GLB has 0 materials, vertex colours graphite/dark/visor). Pattern 1 layered separation (3D layer / HTML UI overlay) per installed skill; NO React/GSAP/Motion (one library per property; static viewer needs none). Proof: serve folder via python -m http.server, load page, confirm canvas renders non-black + 40 meshes counted in console/DOM status line.
+- Task 3: Code Reviewer on index.html + GLB copy (hash match vs Downloads original); Security Auditor N/A (no code execution surface beyond CDN scripts - note CDN pin in review).
+Files allowed: presentation/black-mannequin/K1_graphite_humanoid_v1.glb, presentation/black-mannequin/viewer/index.html, this plan file.
+Invariants: no K1 canonical edits; GLB copied byte-identical (sha256 recorded); no paid generation calls.
+STATUS: COMPLETE. Task 2 built (GLB sha256 match 39BCA2C2..., served 200s, 40 meshes, upright 1.74 m, screenshot readable; COLOR_0 trim + computeVertexNormals fixes verified necessary). Task 3 Code Review APPROVED with independent served-page evidence. Coordinator ruling: dirty tree outside viewer = pre-existing concurrent work, not this task; favicon 404 = cosmetic deferred follow-up. Release hygiene: additive presentation asset only - no changelog entry, no version bump, no doc updates beyond MCP_SETUP.md.
+
+## Revision R3 - model FROM images (supersedes R2 viewer as deliverable)
+User correction: "the model, the humanoid, its not from the image" - R2 viewer displayed the attached GLB, which is NOT the wanted body. Viewer files remain on disk (not deleted) but are no longer the deliverable.
+Corrected decision: paid image-to-3D in Blender via MCP generate_3d(image=absolute PNG path), one object per PNG (3 total), for: Downloads/0.png, Downloads/Gemini_Generated_Image_68b41b150c81b145.png, Downloads/Gemini_Generated_Image_70737dfdd588a786.png.
+Blockers (user manual steps): Blender closed after server restart (9876 refused); all generators OFF in addon status (tripo/hunyuan3d/hyper3d/meshy off, premium none).
+Invariants: user enters own provider API key in Blender addon prefs only - never in chat, never in repo/config by agent; generation calls cost user credits - one call per PNG, resume-by-job on timeout (no duplicate paid calls); no K1 canonical edits.
+STATUS R3: SUPERSEDED by user "free only" - no paid generators, no API keys.
+
+## Revision R4 - free procedural Blender build (active)
+Superseded assumption: any paid image-to-3D generation (Meshy/Tripo/Hunyuan/Hyper3D/Premium all need key/credits).
+Corrected decision: build ONE humanoid procedurally in Blender via MCP execute_blender_code (bpy), from visible reference description (0.png full figure + head JPEG, same character). The 2 landscape PNGs remain unread; build proceeds from the two readable references unless user describes them.
+Spec (assumptions flagged for user correction at approval): matte-black featureless humanoid, neutral standing pose ~1.74 m, oval head, thin horizontal eye-line visor slit, round ear-side dials (both sides - symmetric extension of the one visible dial), seam rings at neck/shoulders/elbows/wrists/hips/knees/ankles, full hands, integrated boot-like feet, dark backdrop, key left/top + rim light.
+Task 2 (Software Engineer via blender MCP): CREATE presentation/black-mannequin/blender/build_humanoid.py (scripted record), presentation/black-mannequin/blender/black_mannequin.blend, presentation/black-mannequin/renders/hero_full.png, presentation/black-mannequin/renders/hero_bust.png. Method: scaled subdivision primitives per body part (no sculpting/GPU generation), smooth shading, Principled matte black roughness ~0.9 with subtle procedural noise bump, glossy dark dial + visor inset, seam torus rings. Proof: blender look screenshots (full + bust crop angles) non-black, standing bbox height 1.70-1.80 m.
+Task 3: Code Reviewer visual/spec check vs references; Security Auditor N/A (bpy scene code only, no network/OS access in safe mode).
+Prerequisite (user): reopen Blender 5.3, enable MCP addon if needed, 3D viewport sidebar MCP for Blender -> Connect to MCP server (9876 answers) - Blender closed at last check.
+Files allowed: presentation/black-mannequin/blender/, presentation/black-mannequin/renders/, this plan file. Invariants: free only (no generator calls, no keys), no K1 canonical edits, GLB/viewer R2 files untouched.
+STATUS: skill installed (<PII type="DATE" id="100"/>, commit `1da73fe`, SKILL.md only upstream) and loaded via skill tool.
+
+## Revision R2 — web viewer deliverable (supersedes Tasks 2-3)
+Superseded assumption: Blender/FreeCAD modelling tasks (import GLB in Blender, FreeCAD master).
+Corrected decision (user): install web3d-integration-patterns skill first, then try it.
+Revised plan still valid? No — Tasks 2-3 replaced by:
+- Task 2 (Software Engineer): copy `C:\Users\himan\Downloads\K1_graphite_humanoid_v1.glb` →
+  `presentation/black-mannequin/K1_graphite_humanoid_v1.glb`; CREATE single-file
+  `presentation/black-mannequin/viewer/index.html` — Three.js CDN importmap, GLTFLoader, OrbitControls,
+  dark backdrop, key+rim lights, matte MeshStandardMaterial (vertexColors, roughness ~0.9; GLB has
+  0 materials, vertex colours graphite [43,46,50] / dark [24,27,31] / visor [7,9,12]).
+  Pattern 1 layered separation (3D layer / HTML UI overlay) per installed skill; NO React/GSAP/Motion
+  (one library per property; static viewer needs none). Proof: serve folder via `python -m http.server`,
+  load page, confirm canvas renders non-black + 40 meshes counted in console/DOM status line.
+- Task 3: Code Reviewer on index.html + GLB copy (hash match vs Downloads original); Security Auditor N/A
+  (no code execution surface beyond CDN scripts — note CDN pin in review).
+Files allowed: `presentation/black-mannequin/K1_graphite_humanoid_v1.glb`, `presentation/black-mannequin/viewer/index.html`, this plan file.
+Invariants: no K1 canonical edits; GLB copied byte-identical (sha256 recorded); no paid generation calls.
+
+## Superseded assumptions (user corrections, <PII type="DATE" id="100"/>)
+1. Superseded: "Single self-contained HTML + Three.js CDN" (Coordinator proposal) and "bust-only scope".
+   Corrected: **FreeCAD + Blender, controlled via MCPs; full figure.**
+2. Superseded: resuming the K1 standing-acceptance plan.
+   Corrected: old plan archived verbatim to `.opencode/state/archive/current_plan_k1_standing_2026-12-30.md`
+   (sha256 `4279AFA3…A858`, identical to pre-archive `current_plan.md`); this file is the new active plan.
+   Original K1 plan remains valid as an archived record; it is no longer the active plan.
+3. New invariants from the corrections:
+   - Modelling is driven through MCP tools (blender + freecad MCP servers in OpenCode), not hand-written HTML.
+   - Full figure: the reference frames head/neck/shoulders only; everything below the shoulders is
+     invented in the same visual language (matte black cover, joint seams) and flagged as invented in the report.
+   - No K1 canonical files touched: no edits to `requirements/`, `simulation/mujoco/`, `control/`, URDF/MJCF/CAD.
+
+## Investigation Report
+
+### Conventions in scope
+- Repo `AGENTS.md` (root): single-context domain docs, GitHub issues via `gh`. No web/Three.js
+  conventions exist in this repo (no `package.json` at root, `presentation/` holds only `.gitkeep`).
+- Prior-plan invariant carried over: "no canonical config/URDF/MJCF/CAD edits" — this task creates
+  files only under `presentation/black-mannequin/`, so the invariant holds by construction.
+- Skill `3d-high-poly-models`: "Record the current triangle count and draw calls rather than labeling
+  an asset high-poly from appearance alone" and "Match real dimensions and proportions first".
+- Skill `3d-cloth-material` (nearest material neighbour): the reference surface reads as fine pebbled
+  grain, not woven cloth — so no weave/fold shader; use Blender Principled BSDF + procedural noise
+  bump/roughness. "Never set `sheen` to exactly 0 at runtime (0.0001)" applies if sheen is used.
+
+### Existing objects this change extends
+- `presentation/` (empty except `.gitkeep`) — new subfolder `presentation/black-mannequin/` is the home.
+- FreeCAD 26.3.0 already installed: `%LOCALAPPDATA%\Programs\FreeCAD 26.3\bin\freecadcmd.exe`
+  (`freecadcmd --version` → `FreeCAD 26.3.0 Revision: 20261203`). Not on PATH; use full path.
+- `uv`/`uvx` present (`…\Python311\Scripts\uvx.exe`) — required by both MCP servers.
+- OpenCode MCP config `C:\Users\himan\.config\opencode\opencode.json` — currently 8 servers
+  (browse, accesslint, rea, gitnexus, exa, context7, mcp-compass, time); no blender/freecad yet.
+
+### Genuinely new surface (does not exist yet)
+- Blender itself: **not installed** (not on PATH, not in Program Files/winget list, no Start Menu entry).
+- Blender MCP: `ahujasid/mcp-for-blender` (PyPI `mcp-for-blender`; `uvx mcp-for-blender`;
+  addon via `uvx mcp-for-blender install-addon`; socket `localhost:9876`, no auth → keep localhost).
+- FreeCAD MCP: `neka-nat/freecad-mcp` (PyPI `freecad-mcp` 0.1.35; `uvx freecad-mcp`; addon
+  `addon/FreeCADMCP` copied into FreeCAD `Mod/`; RPC `127.0.0.1:9875`).
+- All model files under `presentation/black-mannequin/` (see tasks).
+
+### Stored vs derived vs projected
+- Stored: `.FCStd` (FreeCAD master), `.blend` (Blender scene), exported STEP/GLB, rendered PNGs.
+- Derived: render pixels and triangle counts, computed from the stored scenes at verification time.
+- No database/schema state; nothing projected onto existing objects.
+
+### Producers and consumers
+- Task 1 produces working MCP config + installed Blender → consumed by Tasks 2-3 MCP calls.
+- Task 2 (FreeCAD) produces dimensioned master + STEP/GLB exports → consumed by Task 3 Blender import
+  and by Task 2's own bounding-box check.
+- Task 3 (Blender) produces `.blend` + hero renders → consumed by Task 4 security/code review.
+
+### Open questions
+- None blocking approval. Two known risks gated inside Task 1:
+  1. FreeCAD MCP compatibility with FreeCAD 26.3 is unverified (upstream verified against FreeCAD 1.1.3).
+     Task 1 must ping the RPC server; fallback is driving the same Python API via `freecadcmd.exe`
+     scripts, and STOP-and-report if both fail. Blender MCP requires Blender ≥ 3.0 (winget current is 5.3.x).
+  2. OpenCode reads MCP config at startup — after Task 1 edits `opencode.json`, the user must restart
+     OpenCode (and open Blender/FreeCAD with their MCP addons started) before MCP-live proof is possible.
 
 ## Tasks
 
-### Task 1 — Reconcile plan/status (Coordinator, docs/state only) — COMPLETE <PII type="DATE" id="14"/>
-Intent: Make plan and decision-doc status match filesystem truth so no task runs on stale gates.
-Files (EDIT): `.opencode/state/current_plan.md` (this file), `docs/K1/a3_combined_decision.md` (append status-correction note only; historical §1-7 untouched).
-Producer/consumer: Producer — this plan file. Consumer — Task 2/3 delegations and reviewer.
-Invariants: no code, canonical, or evidence edits in this task; G-7 labeled preliminary wherever status is stated.
+### Task 1 — Install Blender + configure both MCPs (DevOps Engineer) — CHORE
+Intent: Blender and both MCP servers are installed, configured localhost-only, and answering pings.
+Files to read: `C:\Users\himan\.config\opencode\opencode.json` (existing `mcp.servers` shape).
+Files to edit/create:
+- EDIT `C:\Users\himan\.config\opencode\opencode.json` (backup `.bak` first): add `blender`
+  (`uvx mcp-for-blender`, env `BLENDER_HOST=127.0.0.1`, `BLENDER_PORT=9876`,
+  `BLENDER_MCP_SAFE_MODE=1`, `DISABLE_TELEMETRY=true`) and `freecad` (`uvx freecad-mcp`) servers,
+  following the existing server-entry shape in that file.
+- CREATE `presentation/black-mannequin/MCP_SETUP.md` — versions, commands run, addon paths, ping proof.
+Run (exact): `winget install --id BlenderFoundation.Blender --exact --source winget`;
+`uvx mcp-for-blender install-addon`; enable Blender addon "Interface: MCP for Blender";
+clone `neka-nat/freecad-mcp`, copy `addon/FreeCADMCP` into FreeCAD user `Mod/` dir, enable
+"MCP Addon" workbench, Start RPC Server (127.0.0.1:9875).
+Proof required: `blender --version`, `freecadcmd.exe --version`, Blender addon server listening on
+9876, FreeCAD RPC status answering. If MCP-live proof needs an OpenCode restart, Task 1 reports
+"installed, awaiting restart" and the Coordinator asks the user to restart before Task 2.
+Producer/consumer: Producer — MCP config + addons. Consumer — Task 2/3 MCP tool calls.
+Out of scope: any modelling, any repo code changes, non-localhost binding, disabling safe mode.
 
-### Task 2 — Standing acceptance run (Software Engineer, execution only) — COMPLETE <PII type="DATE" id="16"/> (overall_passed=true, 18/18, 5/5, run `mission-002-20261230T190805Z-49fff6e`, report `docs/K1/standing_acceptance_10s_report.md`)
-Intent: Produce the pre-registered 10 s / 5-run / 18-criteria standing evidence on the canonical K1 model with zero overrides.
-Run: `python scripts/run_mission002_standing.py` (no `--duration`/`--repeats` flags exist; do not modify the runner).
-Files to read: `control/standing.py` (STANDING_CRITERIA), `scripts/run_mission002_standing.py`, `docs/K1/a3_combined_decision.md` §3, `docs/K1/g7_standing_experiment_report.md` (preliminary context only).
-Files created by runner (expected, unique run dir under `simulation/results/`): `summary/mission_002_standing.json|.md|.png`, `raw/mission_002_standing_log.csv`, `raw/provenance_manifest.json`.
-Files to create (EDIT/CREATE by Engineer): `docs/K1/standing_acceptance_10s_report.md` (CREATE) — per-criterion table (all 18, measured vs threshold), repeatability, hashes before/after, failures verbatim. No other edits.
-Producer/consumer: Producer — runner evidence dir + acceptance report. Consumer — Task 3 independent verifier.
-Invariants: no canonical/controller/runner edits; historical `simulation/results/mission_002_standing.json` untouched (runner uses unique run-ID dir); failures reported per-criterion, never downgraded or re-thresholded after seeing results; PASS/FAIL stated exactly as runner computes `overall_passed`.
-Out of scope: perturbation tests, locomotion, grasp, commits/pushes, editing G-7 report, rerunning Phase A suite.
+### Task 2 — FreeCAD dimensioned master + hard parts (Software Engineer, via freecad MCP) — FEATURE
+Intent: A dimensioned full-figure master exists in FreeCAD defining proportions and the two hero
+details (eye-line slit, ear-side dials), exported for Blender.
+Reference read (own words): featureless oval head, one thin horizontal slit at eye level, small glossy
+circular dial on the side of the head at ear height, neck and shoulder seams; below-frame body invented
+in the same matte-black language at ~1.75 m total height, neutral standing pose.
+Files to create (all under `presentation/black-mannequin/`):
+- `freecad/build_master.py` — scripted record of the MCP-built geometry (reproducible without MCP).
+- `freecad/black_mannequin_master.FCStd`
+- `exports/black_mannequin_master.step`, `exports/black_mannequin_master.glb`
+Contents: proportion skeleton (head, neck, torso, arms, legs as dimensioned solids or placement
+records), ear dial disc pair (both sides — symmetric extension of the one visible dial), visor slit
+as a thin inset at eye level, seam rings at neck/shoulders/wrists/ankles.
+Self-check in-task: reopen exported STEP/GLB, assert bounding-box height 1.70–1.80 m and dial/slit
+present; print triangle count.
+Producer/consumer: Producer — FCStd/STEP/GLB. Consumer — Task 3 import + this task's self-check.
+Out of scope: organic surface sculpting and materials (Blender's job), K1 canonical files.
 
-### Task 3 — Independent verification (Code Reviewer) — COMPLETE <PII type="DATE" id="17"/> APPROVED (independent re-run exit 0, all 18 criteria + repeatability identical, MISMATCHES: NONE, hashes unchanged)
-Intent: Independently reproduce Task 2 result and confirm evidence integrity before any commit.
-Re-runs runner to a separate `--out-dir` (e.g. `%TEMP%/opencode/standing-verify`), compares 18 criteria + repeatability + hashes (`simulation/mujoco/atlas01.xml` sha256 must equal pre-run value recorded in report; Phase A report recorded `0e567ef7fd6abea23b2a3bcfc9dd1605e9e31222a461cab82d226fa88edad968`).
-Verdict: APPROVE only if independent run matches Task 2 on all 18 criteria and repeatability; otherwise REJECT with exact mismatches (Hard Rule 10 ruling follows).
+### Task 3 — Blender full figure, material, scene, hero renders (Software Engineer, via blender MCP) — FEATURE
+Intent: The full figure renders as a matte-black featureless mannequin matching the reference's
+head/visor/dial details, lit on a near-black backdrop.
+Files to create (all under `presentation/black-mannequin/`):
+- `blender/build_mannequin.py` — scripted record of the MCP-built scene (reproducible without MCP).
+- `blender/black_mannequin.blend`
+- `renders/hero_full.png` (full figure), `renders/hero_bust.png` (reference-angle head/chest crop)
+Contents: organic body mesh (smoothed subdivision primitives merged into one figure, proportions from
+Task 2 exports), imported dial + slit details positioned from Task 2, Principled BSDF near-black
+(base ~#0d0d0f, roughness 0.85–0.95) with procedural fine-grain noise driving bump + roughness
+variation, glossy dark dial (low roughness, dark teal-black tint), seam rings; dark backdrop,
+key light camera-left/top + rim light, camera matching the reference 3/4 head angle for the bust crop.
+Proof: both PNGs render non-blank (pixel variance > 0), `.blend` reopens, triangle count reported.
+Producer/consumer: Producer — `.blend` + PNGs. Consumer — Task 4 reviewers.
+Out of scope: rigging/animation, clothing, K1 canonical files, external asset downloads (Poly Haven/
+Sketchfab disabled for this task).
 
-### Task 4 — Local commit on main (DevOps Engineer)
-Intent: Snapshot all acceptance-related work locally; nothing pushed.
-Exact file list fixed at delegation time from `git status` after Task 3 (exclude caches/junk: `.claude-flow/`, `.mypy_cache/`, `.pytest_cache/`, `.ruff_cache/`, `IsaacLab/` unless user directs otherwise). Commit message: `feat(k1): Phase A contact validation + 10s standing acceptance evidence`. NO push, NO merge, NO history rewrite.
+### Task 4a — Security audit (Security Auditor)
+Scope: `opencode.json` diff from Task 1 (localhost-only binding, safe mode on, telemetry off, no
+secrets added), MCP addon provenance (ahujasid/mcp-for-blender, neka-nat/freecad-mcp pins),
+`build_master.py`/`build_mannequin.py` (no network egress, no writes outside
+`presentation/black-mannequin/` except the Task 1 config/addon paths).
+### Task 4b — Code/visual review (Code Reviewer)
+Scope: renders vs reference (oval featureless head, eye-line slit, side dial, matte grain, seam
+placement, full-figure coherence below frame), exports exist, bounding-box/triangle proof in reports,
+`git status` shows changes only under `presentation/black-mannequin/` + `.opencode/state/`.
 
-## Security audit
-N/A rationale: Tasks 2-3 change no business logic/infrastructure/code — execution + docs only. Re-evaluate if Task 2 author deviates and edits code; then `@Security Auditor` reviews exact diff before Task 3 closes.
+## Release hygiene (Phase 4, after Task 4)
+Additive presentation asset only: no `changelog.md` entry and no version bump expected; state that
+explicitly in the final report. Docs = `MCP_SETUP.md` + final report; no other doc updates.
 
-## Phase B revision (<PII type="DATE" id="18"/>, user decisions)
-
-Superseded assumption: detailed build deferred until after standing acceptance; simulator unspecified.
-Corrected user decisions: (1) build detailed humanoid and test in real-world scenarios in simulator — MuJoCo first, Isaac Lab second; (2) component selection proposed from `K1/research/manufacturer_datasheets/component_index.md`, table approved by user before any model uses selected parts.
-Plan validity: Tasks 1-4 above unchanged and nearly complete (Task 4 commit pending). Phase B is additive after Task 4.
-New invariants: canonical files still untouched (detailed model = in-memory MuJoCo overlay); no invented part numbers, IDs, materials, or tolerances; Isaac Lab port only after MuJoCo overlay passes its tests.
-
-### Phase B Task B1 — Component selection proposal (next, needs first-task go-ahead)
-Intent: table mapping each joint group (neck 5 Nm … hip/knee 150 Nm per config `torque_max_nm`) and each sensor/power/material class to a datasheet-index candidate or an explicit gap.
-Files to read: `K1/research/manufacturer_datasheets/component_index.md`, `requirements/atlas01_config.json` (joint torque/velocity/limits, mass budget 55 kg), `docs/K1/manufacturing_handoff_feasibility.md` §3.
-Files to create: `docs/K1/component_selection_proposal.md` (CREATE, docs only).
-Coordinator pre-check (<PII type="DATE" id="18"/>): index actuator pair (maxon EC 45 flat 200142, 57.1 mNm nominal × GP 42 C 21:1, η≤81%) yields ≈0.97 Nm continuous / ≈4.5 Nm stall at output — below every config joint's torque_max (min neck_pitch/yaw 5 Nm) and 435 g/joint vs neck_link total mass 0.5 kg. Index therefore contains NO selectable actuator set for this robot; B1 must say so with numbers and propose a manufacturer-datasheet research expansion (larger frameless/QDD/harmonic classes) with exact verification method, not invented IDs. Sensors (Bosch BNO055, Same Sky AMT23 15.7 g, Intel D435i) and materials (6061-T6) are selectable as classes subject to missing excerpt values noted in index. Battery (Panasonic 18650, <49.5 g, 12 Wh) remains parametric until power draw is measured in B2 simulations.
-Producer/consumer: Producer — B1 proposal doc. Consumer — user approval gate, then B2 overlay build.
-
-### Phase B Task B2 — Detailed MuJoCo overlay + scenario tests (after B1 approval)
-Intent: in-memory detailed model (selected-component actuator curves/limits, encoder/IMU noise models, self-collision resolved or explicitly filtered with penetrations reported, foot contact) tested against residential composite + `requirements/scenarios/*.json` variations + perturbation (pre-registered in B2 plan). Exact files named at B2 delegation; canonical MJCF/config read-only.
-
-### Phase B Task B3 — Isaac Lab port (separate approval)
-Intent: USD/env port of the verified MuJoCo overlay into nested `IsaacLab/` clone for RL training. Not started; requires its own plan (GPU/Kit availability evidence first).
-
-## Open questions
-None blocking Tasks 1-4. Deferred (non-blocking): perturbation-test pre-registration; locomotion/grasp design; push authorization.
-
-## Investigation summary (carried over, verified prior session)
-Legacy `robs/` (27.8 kg, 11 position servos + 4 root motors, torso z=0.95) vs K1 canonical (`requirements/atlas01_config.json` source of truth, 25 torque motors gear=1, no root actuators, no grasp_site, 47.30 kg / 1.70 m, PROVISIONAL). Actuator-unit mismatch (rad vs N·m) makes legacy controllers non-transferable. Detail: `docs/K1/legacy_humanoid_integration_audit.md`.
+## Open questions (blocking approval)
+None. Risks are gated inside Task 1 (FreeCAD 26.3 MCP compatibility; OpenCode restart for MCP-live proof).

@@ -1,0 +1,13 @@
+{
+  "id": "session-1798637683628",
+  "startedAt": "2026-12-30T13:34:43.628Z",
+  "platform": "win32",
+  "cwd": "C:\\Users\\himan\\Downloads\\robs",
+  "context": {},
+  "metrics": {
+    "edits": 0,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  }
+}
