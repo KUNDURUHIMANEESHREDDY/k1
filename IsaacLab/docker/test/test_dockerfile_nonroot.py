@@ -1,0 +1,132 @@
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+import re
+from pathlib import Path
+
+import pytest
+import tomllib
+import yaml
+
+from docker.utils import volume_mounts
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DOCKER_DIR = REPO_ROOT / "docker"
+
+
+# Source Dockerfiles only; generated wheel staging trees may contain duplicate copies.
+DOCKERFILES = sorted(
+    [*REPO_ROOT.glob("docker/Dockerfile.*"), REPO_ROOT / "source/isaaclab/test/install_ci/Dockerfile.installci"]
+)
+
+# Pinned by digest so a uv release cannot silently change how the lock resolves. Matches the uv
+# that regenerated ``uv.lock``; a mismatch reintroduces the marker churn that refresh removed.
+UV_PIN = "ghcr.io/astral-sh/uv:0.12.9@sha256:8b940d3a9d65bed080436972241af2e21c84b5e8c9193f7014ed71479ee795ff"
+
+
+@pytest.mark.parametrize("dockerfile", DOCKERFILES, ids=lambda path: path.name)
+def test_dockerfile_creates_and_uses_non_root_user(dockerfile: Path):
+    """Every image creates uid/gid 1000 and finishes as the unprivileged user."""
+    text = dockerfile.read_text(encoding="utf-8")
+    users = re.findall(r"^\s*USER\s+(\S+)\s*$", text, re.MULTILINE)
+
+    assert users and users[-1] == "isaaclab"
+    assert re.search(r"\bgroupadd\b.*--gid\s+1000\b.*\bisaaclab\b", text, re.DOTALL)
+    assert re.search(r"\buseradd\b.*--uid\s+1000\b.*--gid\s+1000\b.*\bisaaclab\b", text, re.DOTALL)
+
+
+def test_images_share_one_pinned_uv():
+    """Every image that installs with uv agrees on the pinned version."""
+    pinned = {
+        path.relative_to(REPO_ROOT).as_posix(): re.findall(
+            r"FROM (ghcr\.io/astral-sh/uv:\S+) AS uv", path.read_text(encoding="utf-8")
+        )
+        for path in DOCKERFILES
+    }
+    pinned = {name: refs for name, refs in pinned.items() if refs}
+
+    assert pinned, "no Dockerfile pins uv"
+    offenders = {name: refs for name, refs in pinned.items() if refs != [UV_PIN]}
+    assert not offenders, f"every image must pin {UV_PIN}; got {offenders}"
+
+
+def test_curobo_compiler_matches_torch_without_replacing_runtime_libraries():
+    """CUDA extensions use Torch's CUDA version while uv owns its runtime libraries."""
+    text = (DOCKER_DIR / "Dockerfile.curobo").read_text(encoding="utf-8")
+    with (REPO_ROOT / "uv.lock").open("rb") as file:
+        torch_versions = {package["version"] for package in tomllib.load(file)["package"] if package["name"] == "torch"}
+
+    toolkit = re.search(
+        r"^FROM nvidia/cuda:(\d+)\.(\d+)\.\d+-devel-\S+@sha256:[0-9a-f]{64} AS cuda$", text, re.MULTILINE
+    )
+    assert toolkit is not None
+    major, minor = toolkit.groups()
+    assert {version.partition("+cu")[2] for version in torch_versions} == {f"{major}{minor}"}
+    assert f"COPY --from=cuda /usr/local/cuda-{major}.{minor}/ /usr/local/cuda-{major}.{minor}/" in text
+    assert f"ENV CUDA_HOME=/usr/local/cuda-{major}.{minor}" in text
+    assert "ENV PATH=${CUDA_HOME}/bin:${PATH}" in text
+    # System CUDA libraries must not shadow the locked wheels.
+    assert not re.search(r"^ENV LD_LIBRARY_PATH=.*\$\{CUDA_HOME\}", text, re.MULTILINE)
+    assert not re.search(r"^\s+(?:libcudnn|libcusparselt|libnccl|libnvjitlink)\S*\s", text, re.MULTILINE)
+
+
+def test_ci_uses_the_published_base_image_and_locked_ov_runtime():
+    """The CI parent and OV dependencies must match the published image defaults."""
+    dockerfile_text = (DOCKER_DIR / "Dockerfile.base").read_text(encoding="utf-8")
+    # Publishing uses the Dockerfile default, while CI passes the parent explicitly.
+    action = REPO_ROOT / ".github/actions/ecr-build-push-pull/action.yml"
+    inputs = yaml.safe_load(action.read_text(encoding="utf-8"))["inputs"]
+    ci_parent = f"{inputs['isaacsim-base-image']['default']}:{inputs['isaacsim-version']['default']}"
+    assert f"ARG BASE_IMAGE_ARG={ci_parent}" in dockerfile_text.splitlines()
+
+    # The locked image owns the OV runtime. Only an explicit wheelhouse may override it.
+    for name in ("build.yaml", "arm-ci.yml"):
+        workflow = yaml.safe_load((REPO_ROOT / ".github/workflows" / name).read_text(encoding="utf-8"))
+        for job in workflow["jobs"].values():
+            for step in job.get("steps", []):
+                pins = step.get("with", {}).get("extra-pip-packages", "")
+                assert not re.search(r"\b(?:ovrtx|ovphysx)\b", pins)
+
+
+NONROOT_VOLUME_DOCKERFILES = {
+    "Dockerfile.curobo": "x-default-isaac-lab-volumes",
+    "Dockerfile.base": "x-default-isaac-lab-volumes",
+}
+
+
+def test_compose_volume_targets_parse(monkeypatch):
+    """Resolve the named volumes used by the non-root runtime.
+
+    Includes the directories that triggered the original regression so a compose
+    edit that drops them is caught here.
+    """
+    monkeypatch.setenv("DOCKER_ISAACLAB_PATH", "/workspace/isaaclab")
+    monkeypatch.setenv("DOCKER_USER_HOME", "/home/isaaclab")
+
+    resolved = volume_mounts.resolved_targets(DOCKER_DIR / "docker-compose.yaml")
+
+    assert resolved == [
+        "/home/isaaclab/.cache/uv",
+        "/home/isaaclab/.cache/warp",
+        "/workspace/isaaclab/docs/_build",
+        "/workspace/isaaclab/logs",
+        "/workspace/isaaclab/data_storage",
+    ]
+
+
+@pytest.mark.parametrize(("dockerfile_name", "volumes_key"), NONROOT_VOLUME_DOCKERFILES.items())
+def test_dockerfile_prepares_volume_mounts_from_compose(dockerfile_name: str, volumes_key: str):
+    """Each non-root Dockerfile derives its mount points from the parser, with a guard.
+
+    Guards the wiring: the build must call ``volume_mounts.py`` under
+    ``set -o pipefail`` (so a parse failure aborts the build) rather than
+    re-hardcoding the list or silently skipping preparation.
+    """
+    text = (DOCKER_DIR / dockerfile_name).read_text(encoding="utf-8")
+
+    assert "set -o pipefail" in text
+    assert "docker/utils/volume_mounts.py" in text
+    assert "chown -R isaaclab:isaaclab ${dirs}" in text
+    assert f"--volumes_key {volumes_key}" in text

@@ -1,0 +1,204 @@
+Known Issues
+============
+
+Each entry below names the backends it affects. An issue listed under one backend does not
+apply to the others unless it says so.
+
+.. contents::
+   :local:
+   :depth: 2
+
+
+PhysX backends
+--------------
+
+GPU articulation solver partition aliasing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** ``physics=ovphysx`` on CUDA when
+``OvPhysxCfg.gpu_max_num_partitions > 1``.
+
+The PhysX GPU articulation solver can corrupt articulation state when a scene contains
+more than 32 articulation instances and at least one articulation has more than 64 links.
+The corruption can appear as runaway joint velocities or NaNs in otherwise separate
+environments. See `Isaac Lab issue #8121`_ for the reported repro.
+
+As a workaround, set ``OvPhysxCfg(gpu_max_num_partitions=1)`` until the underlying PhysX
+issue is fixed.
+
+Sensor readings are stale immediately after a reset
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** ``physics=ovphysx`` and any RTX-based renderer.
+
+Many physics engines do a simulation step as a two-level call: ``forward()`` and ``simulate()``,
+where the kinematic and dynamic states are updated respectively. PhysX has only a single
+``step()`` call where the two operations are combined. Because of computations through GPU
+kernels, it is not straightforward to split them. As a result, writing a root or joint state
+does not by itself run a full forward pass.
+
+For **articulation link poses** this is handled: reading
+:attr:`~isaaclab.assets.ArticulationData.body_link_pose_w` (or the deprecated
+:attr:`~isaaclab.assets.ArticulationData.body_state_w`) triggers a PhysX kinematic update, so
+link poses reflect a preceding root-state or joint-state write without an intervening
+``step()``.
+
+For **RTX rendering-based sensors** — cameras in particular — the data is still not refreshed
+by a state write. The rendering engine update is bundled with the simulator's ``step()`` call,
+so the sensor data is only refreshed when the simulation is stepped forward, and a read taken
+between a reset and the next step returns the previous frame.
+
+There is currently no direct workaround for the sensor case. From our experience, the reset
+values affect agent learning in proportion to how frequently the environment terminates; as an
+agent learns successfully, the termination rate drops and the effect becomes less significant.
+
+Newton backends
+---------------
+
+.. _known-issues-closed-loop-newton:
+
+Closed-loop articulations are not validated on Kamino (e.g. Agility Digit)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** ``physics=newton_kamino``.
+
+Robots whose USD encodes a closed kinematic loop — such as the achilles rod and toe push-rods
+on the Agility Digit — are not validated on ``newton_kamino``.
+
+
+Renderers
+---------
+
+Blank initial frames from the camera
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** The OVRTX renderer (``renderer=ovrtx``).
+
+When using the :class:`~isaaclab.sensors.Camera` sensor in standalone scripts, the first few frames
+may be blank. This is a known issue with the simulator where it needs a few steps to load the material
+textures properly and fill up the render targets. It is most likely on a cold asset cache and in
+scenes with many or large textures; simple scenes with locally cached assets often render content on
+the very first frame.
+
+If you do see blank frames, add the following after initializing the camera sensor and setting
+its pose:
+
+.. code-block:: python
+
+    from isaaclab.sim import SimulationContext
+
+    sim = SimulationContext.instance()
+
+    # note: the number of steps might vary depending on how complicated the scene is.
+    for _ in range(12):
+        sim.step_visualization()
+
+.. _known-issues-ovrtx-gaussian-cold-cache:
+
+Gaussian scenes can return near-black images with a cold OVRTX cache
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** ``renderer=ovrtx`` with OVRTX 0.6 / OVStage 0.3 on both scene readers.
+This issue is fixed in OVRTX 0.7.
+
+The Valiant Gaussian-splat scene can return near-black images when OVRTX's ``DerivedDataCache``
+is empty, even though the render product requests ``AllLoadingFinished`` and ``OnlyOnFirstRequest``.
+Rerunning with the populated cache can produce a valid image. Clearing only the downloaded asset
+or driver shader cache did not reproduce this failure when the derived-data cache remained warm.
+
+On Linux, this cache is under
+``${XDG_CACHE_HOME:-$HOME/.cache}/ovrtx/<ovrtx-version>/DerivedDataCache``; for example, OVRTX 0.6
+uses the ``0.6.0`` directory. Isaac Lab currently pins OVRTX 0.6, so the Valiant rendering tests
+remain marked as expected failures. There is no supported Isaac Lab configuration workaround
+for the affected version.
+
+.. _known-issues-scene-partition-count-cap:
+
+Scene partitioning is capped at 15625 partitions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** ``renderer=ovrtx``.
+
+The underlying ``rtx.scenedb.plugin`` allocates a fixed-size pool of scene partitions and
+caps it at 15625. OVRTX always assigns one scene partition per environment, so
+runs with more than 15625 environments exceed the pool. Once the cap is
+hit, ``rtx.scenedb.plugin`` logs a warning and discards the remaining partitions:
+
+.. code-block:: text
+
+    [Warning] [rtx.scenedb.plugin] SceneDbContext : Maximum number of scene partitions
+    (15625) reached. Additional scene partitions will be discarded.
+
+Environments beyond the cap are left without their own partition and end up sharing one
+with another environment, so their tiled camera views can render another environment's
+geometry instead of their own.
+
+.. _known-issues-rtx-buffer-limit:
+
+Large tiled render products can return invalid outputs (images or point clouds)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** The OVRTX renderer (``renderer=ovrtx``), independent of
+the physics backend.
+
+Increasing the camera count, resolution, or path-tracing samples per pixel (SPP) can cause camera
+views to become black or corrupted without raising an error. Simulation and training can continue
+with invalid observations.
+
+Camera views are combined into a tiled image (an atlas). On affected renderer versions, the
+rendering workload for a large atlas can exceed the supported Vulkan shader-access range for a
+buffer, approximately 4 GiB in the reported configuration. This can happen even with free GPU
+memory. The threshold depends on the padded atlas dimensions and rendering settings, so there is
+no universal camera-count limit. See `Isaac Lab issue #8412`_ for affected configurations,
+reproduction steps, and fix status.
+
+Above the renderer buffer limit, the OVRTX renderer (``renderer=ovrtx``) fails the frame with an
+error. By default, it then renders the camera sensor in smaller groups of environments, and a
+warning names the group size. Smaller groups avoid the buffer limit but not out-of-GPU-memory
+errors, because each step still renders all groups.
+
+Instead of smaller groups, you can reduce the image size, the number of
+environments, or path-tracing SPP. Then inspect images from all cameras before training. Fewer
+environments can leave the tiled image the same size because of tile padding. Path-tracing SPP is
+distinct from the direct-lighting ``samples_per_pixel`` setting.
+
+If RTX image quality is not required, the Newton Warp and Newton OptiX renderers
+(``renderer=newton_warp`` or ``renderer=newton_optix``) do not render through Vulkan and are not
+subject to this limit.
+
+The same limit also applies to a tiled lidar render product. Lidars in one render product share a
+Vulkan storage buffer across all tiles. A higher-resolution scan uses more of that buffer, so it
+leaves room for fewer lidars per product. By default, the renderer splits the lidars into groups
+that fit in the shader-access range of about 4 GiB at initialization. The buffer overflows only
+when ``ISAAC_LAB_OVRTX_MAX_LIDARS_PER_RENDER_PRODUCT`` is ``all`` or a large integer and one
+product still exceeds that range, then OVRTX logs an error that names the render product:
+
+.. code-block:: text
+
+    [Error] [omni.rtx] buffer must be a raw resource (rp:'/RenderLidar/RenderProduct', aov:'PointCloud')
+
+Either the points stay non-finite and simulation continues with those invalid points while training
+is unable to converge, or mapping the point cloud raises a RuntimeError exception with this message:
+
+.. code-block:: text
+
+    RuntimeError: Failed to map output: ovrtx_map_render_var_output: Failed to get render data for AOV 'PointCloud'
+
+.. _Isaac Lab issue #8121: https://github.com/isaac-sim/IsaacLab/issues/8121
+.. _Isaac Lab issue #8412: https://github.com/isaac-sim/IsaacLab/issues/8412
+
+
+Asset import
+------------
+
+URDF importer: unresolved references for fixed joints
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Affects:** the URDF importer, independent of the physics backend.
+
+Links connected through ``fixed_joint`` elements are not merged when their URDF link entries
+specify mass and inertia, even if ``merge-joint`` is set to True. This is expected behaviour —
+those links are treated as full bodies rather than zero-mass reference frames.
+However, the USD importer currently raises ``ReportError`` warnings showing unresolved references for such links
+when they lack visuals or colliders. This is a known bug in the importer; it creates references to visuals
+that do not exist. The warnings can be safely ignored until the importer is updated.

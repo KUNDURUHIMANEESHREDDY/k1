@@ -1,0 +1,285 @@
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: 'Run Package Tests'
+description: >
+  Pulls the Docker image from ECR, runs pytest inside the container, uploads
+  results as an artifact, and fails fork PRs on test failures.
+  NOTE: The calling job must check out the code before using this action.
+
+inputs:
+  image-tag:
+    description: 'Docker image tag'
+    required: true
+  isaacsim-base-image:
+    description: >
+      Base image repository. Dockerfile.base and Dockerfile.curobo use the repository
+      and tag together as BASE_IMAGE_ARG.
+    default: 'nvcr.io/nvidia/base/ubuntu'
+    required: false
+  isaacsim-version:
+    description: 'Base image tag, optionally pinned by digest'
+    default: '24.04'
+    required: false
+  dockerfile-path:
+    description: 'Path to Dockerfile'
+    default: 'docker/Dockerfile.base'
+    required: false
+  ci-marker:
+    description: 'Optional pytest -m marker expression applied to every test file (e.g. arm_ci)'
+    default: ''
+    required: false
+  platform:
+    description: 'Target platform if the image has to be built'
+    default: 'linux/amd64'
+    required: false
+  filter-pattern:
+    description: >-
+      Comma-separated substrings (e.g., isaaclab_rl,isaaclab_mimic); test files whose
+      path contains any entry are included.
+    default: ''
+    required: false
+  exclude-pattern:
+    description: >-
+      Comma-separated substrings; test files whose path contains any entry are
+      skipped. Combines with filter-pattern (include + exclude).
+    default: ''
+    required: false
+  test-k-expr:
+    description: >-
+      Global pytest -k expression applied inside every per-file pytest run
+      spawned by tools/conftest.py.
+    default: ''
+    required: false
+  test-jobs:
+    description: >-
+      Number of test-file slots tools/conftest.py runs at once. Each file still runs in
+      its own pytest process; files listed in tools/test_settings.py PYTEST_WORKERS split
+      across several slots with pytest-xdist. Use 1 for serial execution.
+    default: '6'
+    required: false
+  shard-index:
+    description: 'Zero-based shard index'
+    default: ''
+    required: false
+  shard-count:
+    description: 'Total number of shards'
+    default: ''
+    required: false
+  include-files:
+    description: 'Comma-separated list of specific test files to include'
+    default: ''
+    required: false
+  test-node-ids-file:
+    description: 'TOML file containing exact pytest node IDs to run'
+    default: ''
+    required: false
+  test-node-ids-key:
+    description: 'Top-level key in test-node-ids-file containing the node IDs for this job'
+    default: ''
+    required: false
+  pytest-options:
+    description: 'Additional pytest options'
+    default: ''
+    required: false
+  extra-pip-packages:
+    description: 'Space-separated pip packages to install inside the Docker container before pytest starts'
+    default: ''
+    required: false
+  overlay-packages:
+    description: 'Test wheels to overlay without replacing dependencies locked in the image'
+    default: ''
+    required: false
+  wheelhouse-image:
+    description: 'Optional digest-pinned Docker image containing /wheelhouse and /manifest.json'
+    default: ''
+    required: false
+  wheelhouse-packages:
+    description: 'Space-separated packages to install from the wheelhouse with pip --no-index'
+    default: ''
+  omni-github-test-type:
+    description: 'Test type stored on each uploaded omni-github test row'
+    default: 'pytest'
+    required: false
+  warp-cache:
+    description: >-
+      Warp kernel cache mode. Empty disables the cache. 'restore' reads the
+      newest compatible snapshot and never writes; every test job uses this, so
+      a pull request can never publish kernels built from unmerged code. 'save'
+      restores the same way and writes the result back as a new snapshot, making
+      post-merge a cumulative writeback; only trusted post-merge cache producers
+      use it.
+    default: ''
+    required: false
+  ovrtx-shader-cache:
+    description: >-
+      OVRTX shader cache mode. Empty disables the cache. 'restore' reads the
+      newest compatible snapshot and never writes. 'save' restores and writes
+      back a new snapshot; only trusted post-merge cache producers use it.
+    default: ''
+    required: false
+  standalone-script-scope:
+    description: 'Enable standalone script smoke tests for this scripts/ subdirectory'
+    default: ''
+    required: false
+  standalone-script-visualizer:
+    description: 'Visualizer slice used when standalone-script-scope is set; default launches without --viz'
+    default: 'default'
+    required: false
+  result-file:
+    description: 'Optional JUnit result filename; defaults to the workflow job identifier'
+    default: ''
+    required: false
+  container-name:
+    description: 'Docker container name prefix (run-id is appended automatically)'
+    required: true
+outputs:
+  warp-cache-host-dir:
+    description: 'Host directory mounted as the Warp kernel cache; empty when the cache is disabled'
+    value: ${{ steps.caches.outputs.warp }}
+  ovrtx-shader-cache-host-dir:
+    description: 'Host directory mounted as the OVRTX shader cache; empty when the cache is disabled'
+    value: ${{ steps.caches.outputs.ovrtx }}
+runs:
+  using: composite
+  steps:
+    - name: Prepare Docker disk space
+      shell: bash
+      env:
+        BASE_IMAGE: ${{ inputs.isaacsim-base-image }}:${{ inputs.isaacsim-version }}
+      run: bash .github/actions/run-package-tests/cleanup_docker_storage.sh "$BASE_IMAGE"
+
+    - name: Record pull start time
+      id: pull-start
+      shell: bash
+      run: echo "time=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+    - name: Pull image from ECR
+      uses: ./.github/actions/ecr-build-push-pull
+      with:
+        image-tag: ${{ inputs.image-tag }}
+        isaacsim-base-image: ${{ inputs.isaacsim-base-image }}
+        isaacsim-version: ${{ inputs.isaacsim-version }}
+        dockerfile-path: ${{ inputs.dockerfile-path }}
+        platform: ${{ inputs.platform }}
+        pull-on-deps-hit: 'true'
+
+    - name: Report pull duration
+      if: always()
+      shell: bash
+      run: |
+        start_time="${{ steps.pull-start.outputs.time }}"
+        if [ -z "$start_time" ]; then
+          echo "🟠 Could not calculate pull duration (start time not recorded)" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        elapsed=$(( $(date +%s) - start_time ))
+        printf "🔵 Image pull took %dm %ds\n" $((elapsed/60)) $((elapsed%60))
+        echo "🔵 Docker Image Pulled in ${elapsed}s" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Restore GPU caches
+      id: caches
+      if: inputs.warp-cache != '' || inputs.ovrtx-shader-cache != ''
+      uses: ./.github/actions/gpu-cache
+      with:
+        warp: ${{ inputs.warp-cache }}
+        ovrtx: ${{ inputs.ovrtx-shader-cache }}
+
+    - name: Setup wheelhouse registry authentication
+      if: inputs.wheelhouse-image != ''
+      uses: ./.github/actions/_lib/setup-docker-config
+
+    - name: Extract ovphysx wheelhouse
+      id: extract-wheelhouse
+      if: inputs.wheelhouse-image != ''
+      shell: bash
+      env:
+        WHEELHOUSE_IMAGE: ${{ inputs.wheelhouse-image }}
+      run: |
+        set -euo pipefail
+
+        if [[ "$WHEELHOUSE_IMAGE" != *@sha256:* ]]; then
+          echo "::error::wheelhouse-image must be pinned by digest"
+          exit 1
+        fi
+
+        wheelhouse_root="$(mktemp -d "${RUNNER_TEMP:-/tmp}/ovphysx-wheelhouse.XXXXXX")"
+        container_id=""
+        image_pulled=false
+        preserve_root=false
+        cleanup() {
+          if [ -n "$container_id" ]; then
+            docker rm -f "$container_id" >/dev/null 2>&1 || true
+          fi
+          if [ "$image_pulled" = "true" ]; then
+            docker image rm "$WHEELHOUSE_IMAGE" >/dev/null 2>&1 || true
+          fi
+          if [ "$preserve_root" != "true" ]; then
+            rm -rf "$wheelhouse_root"
+          fi
+        }
+        trap cleanup EXIT
+
+        docker pull "$WHEELHOUSE_IMAGE"
+        image_pulled=true
+        container_id="$(docker create "$WHEELHOUSE_IMAGE")"
+        docker cp "${container_id}:/wheelhouse" "$wheelhouse_root/wheelhouse"
+        docker cp "${container_id}:/manifest.json" "$wheelhouse_root/manifest.json"
+        docker rm "$container_id"
+        container_id=""
+        docker image rm "$WHEELHOUSE_IMAGE" >/dev/null 2>&1 || true
+        image_pulled=false
+
+        echo "wheelhouse_host_dir=$wheelhouse_root" >> "$GITHUB_OUTPUT"
+        preserve_root=true
+
+    - name: Cleanup wheelhouse registry authentication
+      if: always() && inputs.wheelhouse-image != ''
+      shell: bash
+      run: |
+        if [ -n "${DOCKER_CONFIG:-}" ] && [ "$DOCKER_CONFIG" = "${SETUP_DOCKER_CONFIG_OWNED:-}" ]; then
+          rm -rf -- "$DOCKER_CONFIG"
+        fi
+
+    - name: Run Tests
+      uses: ./.github/actions/run-tests
+      with:
+        test-path: "tools"
+        result-file: "${{ inputs.result-file != '' && inputs.result-file || format('{0}-report.xml', github.job) }}"
+        container-name: "${{ inputs.container-name }}-${{ github.run_id }}-${{ github.run_attempt }}"
+        image-tag: ${{ inputs.image-tag }}
+        pytest-options: ${{ inputs.pytest-options }}
+        filter-pattern: ${{ inputs.filter-pattern }}
+        exclude-pattern: ${{ inputs.exclude-pattern }}
+        test-k-expr: ${{ inputs.test-k-expr }}
+        test-jobs: ${{ inputs.test-jobs }}
+        shard-index: ${{ inputs.shard-index }}
+        shard-count: ${{ inputs.shard-count }}
+        include-files: ${{ inputs.include-files }}
+        test-node-ids-file: ${{ inputs.test-node-ids-file }}
+        test-node-ids-key: ${{ inputs.test-node-ids-key }}
+        ci-marker: ${{ inputs.ci-marker }}
+        extra-pip-packages: ${{ inputs.extra-pip-packages }}
+        overlay-packages: ${{ inputs.overlay-packages }}
+        wheelhouse-host-dir: ${{ steps.extract-wheelhouse.outputs.wheelhouse_host_dir }}
+        wheelhouse-packages: ${{ inputs.wheelhouse-packages }}
+        omni-github-test-type: ${{ inputs.omni-github-test-type }}
+        warp-cache-host-dir: ${{ steps.caches.outputs.warp }}
+        ovrtx-shader-cache-host-dir: ${{ steps.caches.outputs.ovrtx }}
+        standalone-script-scope: ${{ inputs.standalone-script-scope }}
+        standalone-script-visualizer: ${{ inputs.standalone-script-visualizer }}
+
+    - name: Report and publish GPU caches
+      if: "!cancelled() && steps.caches.outcome == 'success'"
+      uses: ./.github/actions/gpu-cache
+      with:
+        phase: finish
+        warp: ${{ inputs.warp-cache }}
+        ovrtx: ${{ inputs.ovrtx-shader-cache }}
+
+    - name: Cleanup wheelhouse artifacts
+      if: always() && steps.extract-wheelhouse.outputs.wheelhouse_host_dir != ''
+      shell: bash
+      run: rm -rf "${{ steps.extract-wheelhouse.outputs.wheelhouse_host_dir }}"

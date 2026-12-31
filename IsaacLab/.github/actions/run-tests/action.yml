@@ -1,0 +1,251 @@
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: 'Run Tests in Docker Container'
+description: 'Runs pytest tests in a Docker container with GPU support and result collection'
+
+inputs:
+  test-path:
+    description: 'Path to test directory or pytest arguments'
+    required: true
+  result-file:
+    description: 'Name of the result XML file'
+    required: true
+  container-name:
+    description: 'Name for the Docker container'
+    required: true
+  image-tag:
+    description: 'Docker image tag to use'
+    required: true
+  pytest-options:
+    description: 'Additional pytest options (e.g., -k filter)'
+    default: ''
+    required: false
+  filter-pattern:
+    description: >-
+      Comma-separated substrings (e.g., isaaclab_rl,isaaclab_mimic); test files whose
+      path contains any entry are included.
+    default: ''
+    required: false
+  exclude-pattern:
+    description: >-
+      Comma-separated substrings; test files whose path contains any entry are
+      excluded. Combines with filter-pattern (include + exclude).
+    default: ''
+    required: false
+  test-k-expr:
+    description: >-
+      Global pytest -k expression applied inside every per-file pytest run
+      spawned by tools/conftest.py.
+      Unlike pytest-options, this reaches the individual test processes, so it
+      can deselect parametrized cases (e.g. "not ovphysx").
+    default: ''
+    required: false
+  test-jobs:
+    description: >-
+      Number of test-file slots tools/conftest.py runs at once. Each file still runs in
+      its own pytest process; files listed in tools/test_settings.py PYTEST_WORKERS split
+      across several slots with pytest-xdist. Empty or 1 runs files one by one.
+    default: ''
+    required: false
+  include-files:
+    description: 'Comma-separated list of specific test file paths to include (e.g., source/pkg/test/test_a.py,source/pkg/test/test_b.py)'
+    default: ''
+    required: false
+  test-node-ids-file:
+    description: 'TOML file containing exact pytest node IDs to run'
+    default: ''
+    required: false
+  test-node-ids-key:
+    description: 'Top-level key in test-node-ids-file containing the node IDs for this job'
+    default: ''
+    required: false
+  shard-index:
+    description: 'Zero-based index of this shard (used with shard-count to split tests across parallel jobs)'
+    default: ''
+    required: false
+  shard-count:
+    description: 'Total number of shards (used with shard-index to split tests across parallel jobs)'
+    default: ''
+    required: false
+  extra-pip-packages:
+    description: 'Space-separated pip packages to install inside the Docker container before pytest starts'
+    default: ''
+    required: false
+  overlay-packages:
+    description: 'Test wheels to overlay without replacing dependencies locked in the image'
+    default: ''
+    required: false
+  wheelhouse-host-dir:
+    description: 'Host directory containing wheelhouse/ and manifest.json for offline pip installs'
+    default: ''
+    required: false
+  wheelhouse-packages:
+    description: 'Space-separated packages to install from /tmp/ovphysx-wheelhouse with pip --no-index'
+    default: ''
+  warp-cache-host-dir:
+    description: 'Host Warp kernel cache directory bind-mounted into the container as WARP_CACHE_PATH'
+    default: ''
+    required: false
+  ovrtx-shader-cache-host-dir:
+    description: 'Host directory for OVRTX driver shaders and the adjacent native cache'
+    default: ''
+    required: false
+  ci-marker:
+    description: 'CI_MARKER value forwarded to the container (read by tools/conftest.py to select test files by pytest marker)'
+    default: ''
+    required: false
+  standalone-script-scope:
+    description: 'Enable standalone script smoke tests for this scripts/ subdirectory'
+    default: ''
+    required: false
+  standalone-script-visualizer:
+    description: 'Visualizer slice used when standalone-script-scope is set; default launches without --viz'
+    default: 'default'
+    required: false
+  omni-github-test-type:
+    description: 'Test type stored on each uploaded omni-github test row'
+    default: 'pytest'
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Run Tests in Docker Container
+      shell: bash
+      env:
+        CONTAINER_NAME: ${{ inputs.container-name }}
+        TEST_EXCLUDE_PATTERN: ${{ inputs.exclude-pattern }}
+        TEST_EXTRA_PIP_PACKAGES: ${{ inputs.extra-pip-packages }}
+        TEST_OVERLAY_PACKAGES: ${{ inputs.overlay-packages }}
+        TEST_FILTER_PATTERN: ${{ inputs.filter-pattern }}
+        IMAGE_TAG: ${{ inputs.image-tag }}
+        TEST_INCLUDE_FILES: ${{ inputs.include-files }}
+        OVRTX_SHADER_CACHE_HOST_DIR: ${{ inputs.ovrtx-shader-cache-host-dir }}
+        PYTEST_OPTIONS: ${{ inputs.pytest-options }}
+        TEST_RESULT_FILE: ${{ inputs.result-file }}
+        TEST_SHARD_COUNT: ${{ inputs.shard-count }}
+        TEST_SHARD_INDEX: ${{ inputs.shard-index }}
+        ISAACLAB_STANDALONE_SCRIPT_SCOPE: ${{ inputs.standalone-script-scope }}
+        ISAACLAB_STANDALONE_VISUALIZER: ${{ inputs.standalone-script-visualizer }}
+        TEST_NODE_IDS_FILE: ${{ inputs.test-node-ids-file }}
+        TEST_NODE_IDS_KEY: ${{ inputs.test-node-ids-key }}
+        TEST_PATH: ${{ inputs.test-path }}
+        TEST_K_EXPR: ${{ inputs.test-k-expr }}
+        TEST_JOBS: ${{ inputs.test-jobs }}
+        CI_MARKER: ${{ inputs.ci-marker }}
+        WARP_CACHE_HOST_DIR: ${{ inputs.warp-cache-host-dir }}
+        WHEELHOUSE_HOST_DIR: ${{ inputs.wheelhouse-host-dir }}
+        WHEELHOUSE_PACKAGES: ${{ inputs.wheelhouse-packages }}
+      run: |
+        # Only forward the test selectors and runtime options. Never pass the runner environment wholesale.
+        args=(
+          -e GITHUB_ACTIONS -e TEST_PATH -e TEST_RESULT_FILE -e PYTEST_OPTIONS
+          -e TEST_FILTER_PATTERN -e TEST_EXCLUDE_PATTERN -e TEST_INCLUDE_FILES
+          -e TEST_NODE_IDS -e TEST_NODE_IDS_FILE -e TEST_NODE_IDS_KEY
+          -e TEST_SHARD_INDEX -e TEST_SHARD_COUNT -e TEST_K_EXPR -e TEST_JOBS -e CI_MARKER
+          -e TEST_EXTRA_PIP_PACKAGES -e TEST_OVERLAY_PACKAGES
+          -e ISAACLAB_TEST_REQUIRE_MULTI_GPU -e ISAACLAB_TEST_REQUIRE_OPTIX -e ISAACLAB_TEST_DEVICES
+        )
+        if [ -n "$ISAACLAB_STANDALONE_SCRIPT_SCOPE" ]; then
+          args+=(-e ISAACLAB_RUN_STANDALONE_SCRIPT_TESTS=1 -e ISAACLAB_STANDALONE_SCRIPT_SCOPE -e ISAACLAB_STANDALONE_VISUALIZER)
+        fi
+        if [ -n "$WARP_CACHE_HOST_DIR" ]; then
+          args+=(-v "$WARP_CACHE_HOST_DIR:/tmp/isaaclab-warp-cache" -e WARP_CACHE_PATH=/tmp/isaaclab-warp-cache)
+        fi
+        if [ -n "$OVRTX_SHADER_CACHE_HOST_DIR" ]; then
+          mkdir -p "$OVRTX_SHADER_CACHE_HOST_DIR" "$OVRTX_SHADER_CACHE_HOST_DIR-native"
+          args+=(-v "$OVRTX_SHADER_CACHE_HOST_DIR-native:/tmp/isaaclab-ovrtx-native")
+          shaders=/tmp/isaaclab-ovrtx-kitless-cache
+          if [ "${OVRTX_CACHE_SEEDED:-}" = true ]; then
+            args+=(-v "$OVRTX_SHADER_CACHE_HOST_DIR:$shaders:ro" -e "OVRTX_SHADER_CACHE_SEED=$shaders")
+          else
+            args+=(-v "$OVRTX_SHADER_CACHE_HOST_DIR:$shaders" -e "OVRTX_SHADER_CACHE_PATH=$shaders")
+          fi
+        fi
+        if [ -n "$WHEELHOUSE_HOST_DIR" ]; then
+          test -n "$WHEELHOUSE_PACKAGES"
+          test -d "$WHEELHOUSE_HOST_DIR/wheelhouse"
+          test -f "$WHEELHOUSE_HOST_DIR/manifest.json"
+          args+=(
+            -v "$WHEELHOUSE_HOST_DIR:/tmp/ovphysx:ro" -e "TEST_WHEELHOUSE_PACKAGES=$WHEELHOUSE_PACKAGES"
+            -e TEST_WHEELHOUSE_PATH=/tmp/ovphysx/wheelhouse -e TEST_WHEELHOUSE_MANIFEST=/tmp/ovphysx/manifest.json
+          )
+        fi
+
+        # The checkout owns test output. Group 1000 owns the image venv. Hide .git because the image has no LFS.
+        rm -f -- "tests/$TEST_RESULT_FILE"
+        trap 'docker rm -f "$CONTAINER_NAME" 2>/dev/null || true; exit 130' HUP INT TERM
+        docker run --rm --name "$CONTAINER_NAME" --init --stop-timeout 5 --entrypoint bash --gpus all --network=host \
+          --security-opt=no-new-privileges:true --ulimit nofile=65536:65536 --ulimit nproc=4096:4096 \
+          --memory="$(free -m | awk '/^Mem:/{print int($2 * 0.9)}')m" --cpus="$(nproc | awk '{print $1 * 0.9}')" \
+          --user "$(id -u):$(id -g)" --group-add 1000 -e "USER=$(id -un)" -e "LOGNAME=$(id -un)" \
+          -e HOME=/tmp/isaaclab-ci-home -e XDG_CACHE_HOME=/tmp/isaaclab-ci-home/.cache \
+          -e XDG_DATA_HOME=/tmp/isaaclab-ci-home/.local/share -e PYTHONUNBUFFERED=1 -e PYTHONIOENCODING=utf-8 \
+          -e PYTHONDONTWRITEBYTECODE= -e PYTHONPYCACHEPREFIX=/tmp/isaaclab-pycache \
+          -v "$GITHUB_WORKSPACE:/workspace/isaaclab" --tmpfs /workspace/isaaclab/.git -w /workspace/isaaclab \
+          "${args[@]}" "$IMAGE_TAG" .github/actions/run-tests/run_tests.sh &
+        # Bash can interrupt its builtin wait immediately when the runner cancels the job.
+        wait "$!"
+
+    - name: Check results and write job summary
+      if: always() && !cancelled()
+      shell: bash
+      env:
+        RESULT_FILE: ${{ inputs.result-file }}
+      run: python3 .github/actions/run-tests/junit_summary.py "tests/$RESULT_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload comparison images
+      if: always()
+      id : upload-comparison-images
+      uses: actions/upload-artifact@v7
+      with:
+        name: comparison-images-${{ inputs.container-name }}
+        path: tests/comparison-images/
+        if-no-files-found: ignore
+        retention-days: 7
+
+    # Renderer logs are quoted into the reports only as a bounded tail; the full log per test is here.
+    - name: Upload OVRTX renderer logs
+      if: always()
+      id: upload-ovrtx-logs
+      uses: actions/upload-artifact@v7
+      with:
+        name: ovrtx-logs-${{ inputs.container-name }}
+        path: tests/ovrtx-logs/
+        if-no-files-found: ignore
+        retention-days: 7
+        compression-level: 9
+
+    # The reports carry the dump truncated to 10 000 chars; the whole thing per test file is here.
+    - name: Upload hang stack dumps
+      if: always()
+      id: upload-hang-dumps
+      uses: actions/upload-artifact@v7
+      with:
+        name: hang-dumps-${{ inputs.container-name }}
+        path: tests/hang-dumps/
+        if-no-files-found: ignore
+        retention-days: 7
+
+    - name: Upload JUnit XML report
+      if: always()
+      id: upload-junit-report
+      uses: actions/upload-artifact@v7
+      with:
+        name: junit-${{ inputs.container-name }}
+        path: tests/${{ inputs.result-file }}
+        if-no-files-found: ignore
+        retention-days: 7
+
+    - name: Upload omni-github test results
+      if: always()
+      uses: ./.github/actions/upload-omni-github-test-results
+      with:
+        junit-file: tests/${{ inputs.result-file }}
+        junit-log-url: ${{ steps.upload-junit-report.outputs.artifact-url }}
+        comparison-images-url: ${{ steps.upload-comparison-images.outputs.artifact-url }}
+        artifact-prefix: pytest-results-${{ github.job }}-${{ inputs.container-name }}
+        test-type: ${{ inputs.omni-github-test-type }}

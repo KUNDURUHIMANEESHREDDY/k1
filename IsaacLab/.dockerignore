@@ -1,0 +1,68 @@
+# ignore .git related folders
+.git/
+.github/
+.gitignore
+# ignore docs
+docs/
+# copy in licenses folder to the container
+!docs/licenses/
+# ignore logs
+**/logs/
+**/runs/
+**/output/*
+**/outputs/*
+**/videos/*
+**/wandb/*
+*.tmp
+# ignore docker
+docker/cluster/exports/
+docker/.container.cfg
+# ignore recordings
+recordings/
+# ignore __pycache__
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.egg-info/
+# ignore isaac sim symlink
+_isaac_sim
+# Docker history
+docker/.isaac-lab-docker-history
+# ignore uv environment
+env_isaaclab
+.venv/
+.venv-*/
+.pretrained_checkpoints/
+tests/
+tools/wheel_builder/build/
+# Exclude local credentials even inside copied directories.
+**/.git
+**/.aws
+**/.azure
+**/.config/gcloud
+**/.docker
+**/.kube
+**/.ssh
+**/.git-credentials
+**/.netrc
+**/.npmrc
+**/.pypirc
+**/pip.conf
+**/credentials.json
+**/id_rsa
+**/id_ed25519
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/.env
+**/.env.*
+**/*.env
+# Keep the distributed Compose, cluster, template and CloudXR configuration.
+!docker/.env.base
+!docker/.env.cloudxr-runtime
+!docker/cluster/.env.cluster
+!tools/template/templates/external/docker/.env.base
+!source/isaaclab_teleop/isaaclab_teleop/avp-cloudxr.env
+!source/isaaclab_teleop/isaaclab_teleop/cloudxr-standalone.env
+!source/isaaclab_teleop/isaaclab_teleop/cloudxrjs-cloudxr.env

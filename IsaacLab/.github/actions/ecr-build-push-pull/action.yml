@@ -1,0 +1,197 @@
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: 'ECR Build-Push-Pull'
+description: >
+  Reuse a commit or dependency image from ECR. Build and publish both tags on a miss.
+
+inputs:
+  image-tag:
+    description: 'Tag for the Docker image (e.g. my-image:latest).'
+    required: true
+  isaacsim-base-image:
+    description: >
+      Base image repository. Dockerfile.base and Dockerfile.curobo use the repository
+      and tag together as BASE_IMAGE_ARG.
+    default: 'nvcr.io/nvidia/base/ubuntu'
+    required: false
+  isaacsim-version:
+    description: 'Base image tag, optionally pinned by digest'
+    default: '24.04'
+    required: false
+  dockerfile-path:
+    description: 'Path to Dockerfile, relative to the repository root'
+    default: 'docker/Dockerfile.base'
+    required: false
+  platform:
+    description: 'Target platform for the build and its dependency-cache identity'
+    default: 'linux/amd64'
+    required: false
+  ecr-url:
+    description: >
+      ECR repository URL (e.g. "123456789.dkr.ecr.us-west-2.amazonaws.com/my-repo").
+      Resolved in the following order:
+      1. ecr-url input, if provided.
+      2. ECR_CACHE_URL environment variable on the runner.
+      3. SSM parameter /github-runner/<instance-id>/ecr-cache-url.
+      4. If still empty, ECR cache is skipped and the image is built locally.
+    required: false
+    default: ''
+  pull-on-deps-hit:
+    description: >
+      Load the dependency image locally on a commit or deps tag hit.
+      Build-only jobs just publish the tag in ECR.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup docker config and login to nvcr.io
+      uses: ./.github/actions/_lib/setup-docker-config
+      with:
+        base-image-ref: ${{ inputs.isaacsim-base-image }}:${{ inputs.isaacsim-version }}
+
+    - name: Resolve ECR URL
+      id: resolve-ecr
+      shell: bash
+      env:
+        INPUT_ECR_URL: ${{ inputs.ecr-url }}
+      run: |
+        ECR_URL="${INPUT_ECR_URL:-${ECR_CACHE_URL:-}}"
+        if [ -z "${ECR_URL}" ]; then
+          echo "🔵 ECR_CACHE_URL env var not set, trying SSM..."
+          IMDS_TOKEN=$(curl -sf -X PUT "http://169.254.169.254/latest/api/token" \
+            -H "X-aws-ec2-metadata-token-ttl-seconds: 21600") || true
+          INSTANCE_ID=$(curl -sf -H "X-aws-ec2-metadata-token: ${IMDS_TOKEN}" \
+            "http://169.254.169.254/latest/meta-data/instance-id") || true
+          INSTANCE_REGION=$(curl -sf -H "X-aws-ec2-metadata-token: ${IMDS_TOKEN}" \
+            "http://169.254.169.254/latest/meta-data/placement/region") || true
+
+          if [ -n "${INSTANCE_ID}" ]; then
+            ECR_URL=$(aws ssm get-parameter \
+              --name "/github-runner/${INSTANCE_ID}/ecr-cache-url" \
+              --region "${INSTANCE_REGION}" \
+              --query 'Parameter.Value' --output text 2>/dev/null) || ECR_URL=""
+            if [ -n "${ECR_URL}" ]; then
+              echo "🟢 Resolved ECR URL from SSM (/github-runner/${INSTANCE_ID}/ecr-cache-url): ${ECR_URL}"
+            else
+              echo "🔵 SSM parameter not found for instance ${INSTANCE_ID}"
+            fi
+          else
+            echo "🔵 Not running on EC2 or IMDS unavailable, skipping SSM lookup"
+          fi
+        fi
+
+        if [ -n "${ECR_URL}" ]; then
+          echo "ECR_URL=${ECR_URL}" >> "$GITHUB_ENV"
+          echo "available=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "🟠 ECR URL cannot be resolved. Building locally without ECR cache."
+        fi
+
+    - name: Setup ECR authentication
+      if: steps.resolve-ecr.outputs.available == 'true'
+      shell: bash
+      run: |
+        REGISTRY=$(echo "${ECR_URL}" | cut -d'/' -f1)
+        AWS_REGION=$(echo "${REGISTRY}" | sed 's/.*\.dkr\.ecr\.\(.*\)\.amazonaws\.com/\1/')
+
+        if [ "${AWS_REGION}" = "${REGISTRY}" ]; then
+          echo "🔴 Invalid ECR URL - cannot extract AWS region: ${ECR_URL}"
+          echo "🔴 Expected format: <account-id>.dkr.ecr.<region>.amazonaws.com/<repo>"
+          exit 1
+        fi
+
+        ECR_TAG=$(echo "${{ inputs.image-tag }}" | tr ':/' '--')
+        ECR_IMAGE="${ECR_URL}:${ECR_TAG}"
+
+        echo "ECR_IMAGE=${ECR_IMAGE}" >> "$GITHUB_ENV"
+
+        echo "🔵 Logging into ECR registry..."
+        aws ecr get-login-password --region "${AWS_REGION}" | \
+          docker login --username AWS --password-stdin "${REGISTRY}"
+
+    - name: Check exact image in ECR
+      id: exact
+      if: steps.resolve-ecr.outputs.available == 'true'
+      shell: bash
+      run: |
+        if docker manifest inspect "$ECR_IMAGE" >/dev/null 2>&1; then
+          echo "hit=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Compute deps hash
+      id: deps-hash
+      if: steps.exact.outputs.hit != 'true'
+      uses: ./.github/actions/_lib/compute-deps-hash
+      with:
+        dockerfile-path: ${{ inputs.dockerfile-path }}
+        isaacsim-base-image: ${{ inputs.isaacsim-base-image }}
+        isaacsim-version: ${{ inputs.isaacsim-version }}
+        platform: ${{ inputs.platform }}
+
+    - name: Check deps cache
+      id: deps-cache
+      if: steps.resolve-ecr.outputs.available == 'true' && steps.exact.outputs.hit != 'true'
+      shell: bash
+      run: |
+        DEPS_HASH="${{ steps.deps-hash.outputs.hash }}"
+        DEPS_ECR_IMAGE="${ECR_URL}:deps-${DEPS_HASH}"
+        # Alias the manifest in ECR without transferring any layers to the build runner.
+        if docker manifest inspect "$DEPS_ECR_IMAGE" >/dev/null 2>&1; then
+          docker buildx imagetools create -t "$ECR_IMAGE" "$DEPS_ECR_IMAGE"
+          echo "hit=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "publish-image=$DEPS_ECR_IMAGE" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Build the CI image on a local dependency cache miss
+      if: steps.exact.outputs.hit != 'true' && steps.deps-cache.outputs.hit != 'true'
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image-tag }}
+        DEPS_HASH: ${{ steps.deps-hash.outputs.hash }}
+      run: |
+        set -euo pipefail
+        deps_tag="${IMAGE%:*}:deps-${DEPS_HASH}"
+        if docker image inspect "$deps_tag" >/dev/null 2>&1; then
+          docker tag "$deps_tag" "$IMAGE"
+          exit 0
+        fi
+
+        df -h / "$(docker info --format '{{.DockerRootDir}}')" || true
+        # Build in the runner's image store. ECR caches the finished dependency image.
+        # Fast compression matters for the multi-GB CUDA and PyTorch layers.
+        docker buildx build --builder default --progress=plain --provenance=false \
+          --platform "${{ inputs.platform }}" -f "${{ inputs.dockerfile-path }}" \
+          --build-arg "BASE_IMAGE_ARG=${{ inputs.isaacsim-base-image }}:${{ inputs.isaacsim-version }}" \
+          -t "$IMAGE" -t "$deps_tag" --output "type=image,compression=zstd,compression-level=1" \
+          .
+
+    - name: Publish commit and dependency tags
+      if: steps.deps-cache.outputs.publish-image != ''
+      shell: bash
+      env:
+        DEPS_ECR_IMAGE: ${{ steps.deps-cache.outputs.publish-image }}
+      run: |
+        docker tag "${{ inputs.image-tag }}" "$ECR_IMAGE"
+        docker push "$ECR_IMAGE"
+        docker tag "${{ inputs.image-tag }}" "$DEPS_ECR_IMAGE"
+        docker push "$DEPS_ECR_IMAGE"
+
+    - name: Load cached image
+      if: inputs.pull-on-deps-hit == 'true' && (steps.exact.outputs.hit == 'true' || steps.deps-cache.outputs.hit == 'true')
+      shell: bash
+      run: |
+        docker pull "$ECR_IMAGE"
+        docker tag "$ECR_IMAGE" "${{ inputs.image-tag }}"
+
+    - name: Cleanup docker config
+      if: always()
+      shell: bash
+      run: |
+        if [ -n "${DOCKER_CONFIG:-}" ] && [ "$DOCKER_CONFIG" = "${SETUP_DOCKER_CONFIG_OWNED:-}" ]; then
+          rm -rf -- "$DOCKER_CONFIG"
+        fi

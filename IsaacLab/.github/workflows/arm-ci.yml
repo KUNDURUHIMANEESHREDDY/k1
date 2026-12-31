@@ -1,0 +1,150 @@
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+# ARM64 builds and tests share one Spark runner and its local Docker image store.
+
+name: ARM CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'release/**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+      - 'release/**'
+  workflow_dispatch:
+
+# Concurrency control to prevent parallel runs on the same PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  NGC_API_KEY: ${{ secrets.NGC_API_KEY }}
+
+jobs:
+  # Shared change-detection gate. The trigger is unfiltered (see header) so the
+  # arm-ci check is always creatable; this decides whether the expensive jobs
+  # actually run. Lists arm-ci's real inputs — including the root files
+  # Dockerfile.base copies (pyproject.toml and uv.lock) that a
+  # path filter would otherwise miss.
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      should_run: ${{ steps.detect.outputs.should_run }}
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 1
+        sparse-checkout: .github/actions/detect-changes
+        sparse-checkout-cone-mode: false
+    - id: detect
+      uses: ./.github/actions/detect-changes
+      with:
+        triggered-jobs-push: arm-ci
+        triggered-jobs-pr: arm-ci
+        patterns: |
+          ^source/ :: Library source code
+          ^docker/ :: Container build inputs
+          ^tools/ :: Build tooling
+          ^scripts/ :: Standalone scripts
+          ^\.dockerignore$ :: Docker build context filter
+          ^uv\.lock$ :: Dependency lockfile
+          ^pyproject\.toml$ :: Root Python project (OV pins + Docker copy)
+          ^\.github/workflows/arm-ci\.yml$ :: This workflow file
+          ^\.github/actions/ :: CI actions
+
+  # Build and test on the same DGX Spark runner because the ARM64 image is local.
+  arm-ci:
+    name: Build & Test
+    runs-on: [self-hosted, arm64]
+    needs: [changes]
+    if: needs.changes.outputs.should_run == 'true'
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 1
+        lfs: true
+
+    # Keep the ref/SHA portion in sync with build.yaml's default CI tag.
+    - name: Compute ARM64 image tag
+      id: image_tag
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REF_NAME: ${{ github.ref_name }}
+        SHA: ${{ github.sha }}
+      run: |
+        set -euo pipefail
+
+        if [ "$EVENT_NAME" = "pull_request" ]; then
+          ref_component="pr-${PR_NUMBER}"
+        else
+          ref_component="$REF_NAME"
+        fi
+
+        # Sanitize the ref name for use as a Docker tag suffix.
+        sanitized_ref=$(echo "$ref_component" | sed 's/[^a-zA-Z0-9._-]/-/g')
+        ci_image_tag="isaac-lab-ci:${sanitized_ref}-${SHA}-arm64"
+        echo "ci_image_tag=$ci_image_tag" >> "$GITHUB_OUTPUT"
+        echo "CI image tag: $ci_image_tag"
+
+    # Without ECR the package action builds or reuses the local dependency image.
+    - name: Run arm_ci marker tests
+      id: tests
+      uses: ./.github/actions/run-package-tests
+      with:
+        image-tag: ${{ steps.image_tag.outputs.ci_image_tag }}
+        platform: linux/arm64
+        ci-marker: arm_ci
+        # ovstage rendering cases are post-merge only on x86 as well.
+        test-k-expr: not ovstage
+        # GB10 shares RAM with the GPU. Limit concurrent allocations and leave
+        # host page-cache management to the runner.
+        test-jobs: "3"
+        warp-cache: ${{ github.event_name == 'push' && 'save' || 'restore' }}
+        ovrtx-shader-cache: ${{ github.event_name == 'push' && 'save' || 'restore' }}
+        result-file: arm-ci-report.xml
+        container-name: isaac-lab-arm-ci
+        omni-github-test-type: arm-ci
+
+    # The test orchestrator skips install_ci/, so the Cartpole state/camera probes
+    # run here in the same image, reusing the restored Warp and OVRTX caches.
+    - name: Run Cartpole smoke tests
+      uses: ./.github/actions/run-tests
+      with:
+        test-path: source/isaaclab/test/install_ci/misc/cartpole_training_smoke.py
+        pytest-options: "-n 2"
+        result-file: arm-ci-smoke-report.xml
+        container-name: isaac-lab-arm-ci-smoke-${{ github.run_id }}-${{ github.run_attempt }}
+        image-tag: ${{ steps.image_tag.outputs.ci_image_tag }}
+        warp-cache-host-dir: ${{ steps.tests.outputs.warp-cache-host-dir }}
+        ovrtx-shader-cache-host-dir: ${{ steps.tests.outputs.ovrtx-shader-cache-host-dir }}
+        omni-github-test-type: arm-ci
+
+    - name: Upload test reports
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: arm-ci-reports
+        path: |
+          tests/arm-ci-*.xml
+          tests/comparison-images/
+          tests/ovrtx-logs/
+          tests/hang-dumps/
+        retention-days: 7
