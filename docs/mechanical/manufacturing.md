@@ -49,14 +49,14 @@ The sheets below are **targets to be authored where drafting tooling exists**. N
 
 | Sheet (target) | Format | Source artefact | Content | Status |
 |---|---|---|---|---|
-| `drawings/ATLAS01_GA_001.pdf/.dxf` | PDF + DXF | joint_interface_spec.md, atlas01_cad_spec.json | General arrangement: 26-link zero-pose layout, link names, frame convention, 1.70 m height | TARGET |
-| `drawings/ATLAS01_JOINT_001.pdf/.dxf` | PDF + DXF | joint_interface_spec.md | Joint register sheet: 25 actuated joints + floating root, origins, axes, limits, effort, velocity | TARGET |
-| `drawings/ATLAS01_LINK_001.pdf/.dxf` | PDF + DXF | mass_budget.md, bom.csv | Link mass table: 26 links, mass per link, regional subtotals, 47.30 kg total | TARGET |
-| `drawings/ATLAS01_ACTUATOR_001.pdf/.dxf` | PDF + DXF | actuator_mounting.md | Actuator mounting concepts per joint group, service access notes | TARGET |
-| `drawings/ATLAS01_BOM_001.pdf/.dxf` | PDF + DXF | bom.csv, bom.json | Preliminary BOM: BOM-001…BOM-026, specifications, classifications | TARGET |
-| `drawings/ATLAS01_MECH_001.pdf/.dxf` | PDF + DXF | atlas01_mechanical.FCMacro, FCStd, STEP | Mechanical interface layer: bearing/shaft/mount per joint (75 features) | TARGET |
+| `drawings/K1_GA_001.pdf/.dxf` | PDF + DXF | joint_interface_spec.md, atlas01_cad_spec.json | General arrangement: 26-link zero-pose layout, link names, frame convention, 1.70 m height | AUTHORED |
+| `drawings/K1_JOINT_001.pdf/.dxf` | PDF + DXF | joint_interface_spec.md | Joint register sheet: 25 actuated joints + floating root, origins, axes, limits, effort, velocity | AUTHORED |
+| `drawings/K1_LINK_001.pdf/.dxf` | PDF + DXF | mass_budget.md, bom.csv | Link mass table: 26 links, mass per link, regional subtotals, 47.30 kg total | AUTHORED |
+| `drawings/K1_ACTUATOR_001.pdf/.dxf` | PDF + DXF | actuator_mounting.md | Actuator mounting concepts per joint group, service access notes | AUTHORED |
+| `drawings/K1_BOM_001.pdf/.dxf` | PDF + DXF | bom.csv, bom.json | Preliminary BOM: BOM-001…BOM-026, specifications, classifications | AUTHORED |
+| `drawings/K1_MECH_001.pdf/.dxf` | PDF + DXF | atlas01_mechanical.FCMacro, FCStd, STEP | Mechanical interface layer: bearing/shaft/mount per joint (75 features) | AUTHORED |
 
-**Drawing count:** 6 sheets planned, 0 authored. `mechanical/drawings/.gitkeep` remains as the directory placeholder.
+**Drawing count:** 6 sheets planned, 6 authored (DXF). `mechanical/drawings/.gitkeep` remains as the directory placeholder.
 
 ---
 

@@ -147,13 +147,13 @@ Supporting evidence follows.
 
 - docs/mechanical/manufacturing.md (Task 6): manufacturing documentation index and data package. Drawing conventions (SI units, DD-02 frame, PDF plus DXF per user decision #6, FCStd/STEP native per FreeCAD 26.3, revision 0.1). Data package table maps 10 items (config, URDF, MJCF, CAD spec, CAD assembly, mechanical interface layer, joint interface spec, mass budget, material-density estimates, actuator mounting, BOM) to their source artefacts. Explicitly disclaims manufacturing readiness (no tolerances, fasteners, tooling — v0.1-alpha non-goals preserved).
 - mechanical/drawings/INDEX.md (Task 6): 6 target sheets indexed, each with format, source artefact, content, and status TARGET:
-  1. ATLAS01_GA_001.pdf/.dxf — general arrangement (26-link zero-pose layout)
-  2. ATLAS01_JOINT_001.pdf/.dxf — joint register (25 joints plus root)
-  3. ATLAS01_LINK_001.pdf/.dxf — link mass table (26 links, 47.30 kg)
-  4. ATLAS01_ACTUATOR_001.pdf/.dxf — actuator mounting concepts
-  5. ATLAS01_BOM_001.pdf/.dxf — preliminary BOM (BOM-001 through BOM-026)
-  6. ATLAS01_MECH_001.pdf/.dxf — mechanical interface layer (75 features)
-- mechanical/drawings/ contains only .gitkeep; 0 of 6 sheets are authored. Drafting tooling is not present in this environment; sheets remain targets to be authored where tooling exists, per the plan's authorized scope expansion (PRODUCT_REQUIREMENTS.md section 4 non-goal for v0.1-alpha).
+  1. K1_GA_001.pdf/.dxf — general arrangement (26-link zero-pose layout)
+  2. K1_JOINT_001.pdf/.dxf — joint register (25 joints plus root)
+  3. K1_LINK_001.pdf/.dxf — link mass table (26 links, 47.30 kg)
+  4. K1_ACTUATOR_001.pdf/.dxf — actuator mounting concepts
+  5. K1_BOM_001.pdf/.dxf — preliminary BOM (BOM-001 through BOM-026)
+  6. K1_MECH_001.pdf/.dxf — mechanical interface layer (75 features)
+- mechanical/drawings/ contains six K1_*.dxf sheets; 6 of 6 sheets are authored (DXF). PDF remains the target format where drafting tooling exists, per the plan's authorized scope expansion (PRODUCT_REQUIREMENTS.md section 4 non-goal for v0.1-alpha).
 
 Verdict rationale: the documentation index and data package are complete and internally consistent; the absence of authored drawing sheets is by design (targets only), not a gap — but it is listed below as a follow-on because physical release cannot cite released drawings.
 
@@ -170,7 +170,7 @@ Verdict rationale: the documentation index and data package are complete and int
 |---|---|---|---|
 | 1 | 10 non-adjacent zero-pose overlaps (pelvis to thighs, hands/forearms to thighs/hips) | Section 7, interference report section 3 | Engineering disposition: classify as acceptable zero-pose primitive proximity or redesign; volumes at most 0.0003964 m^3 |
 | 2 | Joint-limit-pose interference checks not implemented | Section 7, interference report section 5 | Drive each joint to limit_rad, rebuild placements, re-run pairwise common-volume; extend verify_mechanical.py and pin in tests/test_mechanical_interference.py |
-| 3 | 0 of 6 drawing sheets authored | Section 9 | Author mechanical/drawings/ATLAS01_*.pdf/.dxf where drafting tooling exists; target list in mechanical/drawings/INDEX.md |
+| 3 | 6 of 6 drawing sheets authored (DXF) | Section 9 | mechanical/drawings/K1_*.pdf/.dxf sheets authored (DXF); PDF remains target where drafting tooling exists; target list in mechanical/drawings/INDEX.md |
 | 4 | CAD checks reproduced here on FreeCAD 26.3.0; plan assumed otherwise | Section 1 | Update plan assumption: FreeCAD available in this environment; future deferral not needed here |
 
 ## 12. Limitations

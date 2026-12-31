@@ -2,7 +2,7 @@
 
 ## Status
 DRAFT for user approval. Categorization: FEATURE.
-No implementation delegated yet. The prior black-mannequin / K1 MuJoCo bridge workstream (R1–R8) is archived as PAUSED at `.opencode/state/archive/current_plan_black-mannequin_R8_paused_2026-12-30.md` (byte-identical copy; all dirty changes and untracked files preserved). Nothing was reset, cleaned, discarded, or overwritten.
+No implementation delegated yet. The prior black-mannequin / K1 MuJoCo bridge workstream (R1–R8) is archived as PAUSED at `.opencode/state/archive/current_plan_black-mannequin_R8_paused.md` (byte-identical copy; all dirty changes and untracked files preserved). Nothing was reset, cleaned, discarded, or overwritten.
 
 ---
 
@@ -321,6 +321,34 @@ The first demonstrator must have, and each is reported separately:
 3. **Physical task success:** K1 (existing 25-DoF definition) completes repeatable walking in the reconstructed Hyderabad outdoor environment; metrics recorded (task completion, falls, collisions, path deviation, contact stability); failures + recovery reported.
 
 MVP target per doc: one real location, one reconstructed environment, existing K1 model, MuJoCo working, separate Google 3D visual rep, synchronized placement, ≥1 repeatable walking test, test report with measured results. Isaac Lab integration follows after the canonical environment and robot interface are stable.
+
+---
+
+## Acceptance status (user review)
+
+**K1 Real-World Digital Twin MVP: Implementation complete; MuJoCo validation passed; Isaac Lab deferred; live geographical visualization and broader operational validation pending.**
+
+MVP accepted with three qualifications preserved:
+
+1. **Google Maps visualization not yet demonstrated live.** `tiles_layer.py` is an interface layer with attribution and visual-only prohibition; actual Google Photorealistic 3D Tiles rendering remains unverified (no live fetch, no API keys).
+2. **Physical success needs more precise description.** Current measurements demonstrate repeatable simulated stability and contact behavior. Required next: measured forward displacement and walking speed; commanded vs actual trajectory; successful completion of a defined walking route; obstacle avoidance with measurable clearance.
+3. **Isaac Lab is deferred, not completed.** Staged until Linux/GPU environment available; cross-backend parity not yet tested.
+
+No commit/push performed — no-commit/no-push state preserved pending explicit authorization for main-branch integration.
+
+### Phase 5 — K1 Real-World Operational Validation (queued, not started)
+
+| Priority | Work |
+|----------|------|
+| P0 | Verify actual Google 3D Tiles rendering (live tiles, API key provisioned by user) |
+| P0 | Verify Hyderabad pilot site coordinates and elevation (surveyed origin, not placeholder) |
+| P1 | Demonstrate measurable walking-route completion (forward displacement, speed, route success) |
+| P1 | Test terrain and obstacle variations |
+| P2 | Establish Isaac Lab environment (separate Linux/GPU) |
+| P2 | Test MuJoCo/Isaac Lab backend parity |
+| P3 | Produce complete digital-twin demonstration |
+
+Physical success refinement for Phase 5: measured forward displacement, walking speed, commanded-vs-actual trajectory, defined walking route completion, obstacle avoidance with measurable clearance.
 
 ---
 

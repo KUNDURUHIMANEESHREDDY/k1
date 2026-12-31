@@ -1,11 +1,13 @@
 # HANDOFF: Mission 003 Task 1 baseline harness and Mission 002 preservation
 
-Auto-handoff marker: ses_d4d349d97ffdYjDwMpM5TgaTzO 2026-12-27T05:09:52.360Z
+Auto-handoff marker: historical (superseded; Mission 003 absorbed into `main`)
 
-**Written**: 2026-12-27
+**Written**: historical (superseded)
 **Status**: at-checkpoint
-**Branch**: `mission-003`
-**Last commit**: `bafacb9 Document Mission 002 standing results and reconcile project docs`
+**Branch**: `mission-003` (historical; superseded, absorbed into `main`)
+**Last commit**: Document Mission 002 standing results and reconcile project docs
+
+*Superseded/archived: Mission 003 state was absorbed into `main`; `mission-003` is not the current branch. This section is a historical handoff record.*
 
 ## Task
 
@@ -13,14 +15,14 @@ Execute Mission 003 (Dynamic Balance and Disturbance Recovery) Task 1: implement
 
 ## Current State
 
-The `mission-003` branch worktree exists at `C:/Users/himan/Downloads/robs-mission-003` based on `bafacb9`. The approved plan is present at `.opencode/state/mission_003_plan.md` (untracked). Verified live `git status --short --branch` shows only `## mission-003` and `?? .opencode/state/mission_003_plan.md`; there are no `HANDOFF.md`/`.handoff` files, no Mission 003 scripts or evidence files, no `control/balance.py`, and no `tests/test_balance.py` in the worktree. Task 1 was delegated to the Software Engineer subagent (`sessionID: ses_d4a186d81ffew6WPgSWlwUTdVJ`) with a detailed prompt covering `control/balance.py`, `scripts/run_mission003_baseline.py`, `tests/test_balance.py`, and three baseline evidence outputs. At compaction time the subagent was still running and no Task 1 result had arrived; the immediate next action is to collect and verify its result before doing any recovery-controller work.
+The `mission-003` branch work (historical; superseded, absorbed into `main`) was based on the prior main baseline; no separate worktree path is recorded here. The approved plan is present at `.opencode/state/mission_003_plan.md` (untracked). Task 1 was delegated to the Software Engineer subagent (session superseded; historical) covering `control/balance.py`, `scripts/run_mission003_baseline.py`, `tests/test_balance.py`, and three baseline evidence outputs. At compaction time the subagent was still running and no Task 1 result had arrived; the immediate next action is to collect and verify its result before doing any recovery-controller work.
 
 ## What Was Done
 
-- Mission 002 is complete, committed, and pushed to `origin/main` at `bafacb9`.
-- Created the isolated worktree at `C:/Users/himan/Downloads/robs-mission-003` on branch `mission-003` from `bafacb9`.
+- Mission 002 is complete, committed, and pushed to `origin/main` at the prior main baseline.
+- Created the isolated worktree on branch `mission-003` (historical; superseded) from the prior main baseline.
 - Approved Mission 003 design gate and wrote `.opencode/state/mission_003_plan.md` with frozen decisions, harness constants, and task breakdown.
-- Delegated Task 1 to subagent `ses_d4a186d81ffew6WPgSWlwUTdVJ` with scope limited to:
+- Delegated Task 1 to subagent (session superseded; historical) with scope limited to:
   - CREATE `control/balance.py`
   - CREATE `scripts/run_mission003_baseline.py`
   - CREATE `tests/test_balance.py`
@@ -74,8 +76,8 @@ The `mission-003` branch worktree exists at `C:/Users/himan/Downloads/robs-missi
 
 ## Next Steps
 
-1. Collect the Task 1 subagent result from `ses_d4a186d81ffew6WPgSWlwUTdVJ`; do not duplicate its work while it is running. Inspect all six expected task files and the full reported test/run output.
-2. In `C:/Users/himan/Downloads/robs-mission-003`, verify:
+1. Task 1 subagent result (session superseded; historical): inspect all six expected task files and the full reported test/run output; do not duplicate work already absorbed into `main`.
+2. In the current `main` checkout, verify:
    - `git status --short --branch`
    - `git diff -- requirements/atlas01_config.json simulation/results/mission_002_standing.json simulation/results/mission_002_standing.md`
    - `python -m pytest -q`
@@ -85,7 +87,7 @@ The `mission-003` branch worktree exists at `C:/Users/himan/Downloads/robs-missi
 3. Check `simulation/results/mission_003_baseline.json`, `.md`, and `_trials.csv` for valid structure, deterministic trial IDs/seeds, config hash, non-claims, per-level and per-direction reporting, exact failure reasons, and no host absolute paths.
 4. Apply Coordinator review discipline: inspect the diff against approved plan and conventions, then run the required security review and code review gates per `AGENTS.md`/plan. Do not weaken criteria.
 5. Only after Task 1 tests pass, baseline evidence is recorded, and review is approved, mark Task 1 complete in `.opencode/state/mission_003_plan.md` and begin Task 2 (classical fixed-foot recovery layer and Mission 003 validation runner) as planned.
-6. Do not push or merge `mission-003` without explicit user approval.
+6. (Historical) Do not push or merge `mission-003` without explicit user approval.
 
 ## Context for Continuation
 
@@ -96,7 +98,7 @@ Approved Mission 003 design gate and task breakdown in `.opencode/state/mission_
 ### Constraints
 
 - Coordinator must plan/delegate/track only; Coordinator may edit only `docs/**` and `.opencode/state/**`, not production code.
-- Keep all Mission 003 work isolated on branch `mission-003` in worktree `C:/Users/himan/Downloads/robs-mission-003`.
+- Mission 003 work was isolated on branch `mission-003` (historical; superseded, absorbed into `main`); no worktree path is recorded here.
 - Do not modify `requirements/atlas01_config.json`, `simulation/results/mission_002_standing.json`, `simulation/results/mission_002_standing.md`, Mission 002 code/tests/docs, generated MJCF/URDF/CAD files, or Mission 002 thresholds.
 - Preserve canonical config, 25-DoF layout, dimensions, masses, and limits; keep floor-only collision policy (R-08 open).
 - Fixed-foot recovery only; no stepping controller in Mission 003.
@@ -152,16 +154,16 @@ python scripts/generate_models.py --check
 
 ## Evidence & References
 
-- Commit `bafacb9` is the current `main`/`mission-003` base: `Document Mission 002 standing results and reconcile project docs`.
-- Previous commits: `55ae885 Add Mission 002 standing verification tests`, `1a969dd Add controlled standing simulation with predefined criteria and evidence`, `4700b94 Add config-driven actuator model to the generated MJCF`, `68e36c9 Record Mission 002 repository reconciliation audit`.
+- Commit is the current `main` base: `Document Mission 002 standing results and reconcile project docs`.
+- Previous commits: Add Mission 002 standing verification tests, Add controlled standing simulation with predefined criteria and evidence, Add config-driven actuator model to the generated MJCF, Record Mission 002 repository reconciliation audit.
 - Live worktree check found no `HANDOFF.md` or `.handoff` directory, and no Mission 003 implementation files yet; only `.opencode/state/mission_003_plan.md` was untracked.
-- Task 1 subagent session: `ses_d4a186d81ffew6WPgSWlwUTdVJ` (running at handoff time).
+- Task 1 subagent session: historical (superseded; not current).
 - `[UNVERIFIED]` Re-run the verification commands above after the Task 1 subagent finishes; this handoff intentionally does not claim Task 1 tests or baseline evidence passed.
 
 ## Environment Notes
 
-- Working directory after session move: `C:\Users\himan\Downloads\robs-mission-003`.
-- Branch: `mission-003`; base: `bafacb9`.
+- Working directory: repository root; historical session note (host path removed).
+- Branch: `mission-003` (historical; superseded, absorbed into `main`); base: prior main.
 - Installed environment includes MuJoCo 4.2.0, NumPy, matplotlib, scipy, and pytest.
 - Do not commit `.handoff/` or session-local plan files unless explicitly approved.
 - Keep generated JSON UTF-8 with 2-space indentation and trailing newline where consistent with existing evidence.
@@ -170,12 +172,12 @@ python scripts/generate_models.py --check
 ===== PREVIOUS HANDOFF VERSION FROM k1-t08 (Mission 002) =====
 
 # HANDOFF: ATLAS-01 Mission 002 - Actuator Dynamics & Controlled Standing
-Auto-handoff marker: ses_d4d349d97ffdYjDwMpM5TgaTzO 2026-12-27T04:45:34.714Z
+Auto-handoff marker: historical (Mission 002 record preserved)
 
-**Written**: 2026-12-26
+**Written**: historical (superseded)
 **Status**: at-checkpoint
 **Branch**: mission-002
-**Last commit**: 55ae885 Add Mission 002 standing verification tests
+**Last commit**: Add Mission 002 standing verification tests
 
 <!-- Supersedes the Mission 001 handoff (same task family, prior workstream complete). Composed fresh; only non-discoverable setup/decision facts carried forward with [PRIOR]. -->
 
@@ -185,24 +187,24 @@ Execute ATLAS-01 **Mission 002 - Actuator Dynamics & Controlled Standing** on a 
 
 ## Current State
 
-Mission 002 implementation, tests, review and evidence are complete and committed on branch `mission-002` (commits 68e36c9, 4700b94, 1a969dd, 55ae885; `origin` is untouched at 1773960 on `main`). Measured on 55ae885: `python -m pytest -q` -> **65 passed in 4.77s**; `python scripts/validate_config.py` -> **16/16 checks passed**; `python scripts/generate_models.py --check` -> 3 generated files up to date; `python scripts/run_foundational_checks.py` -> **17/17 checks passed, 0 blockers**; `python scripts/run_mission002_standing.py` -> **overall PASS, exit 0, 5/5 repeats identical**. Code Reviewer returned **APPROVED**; Security Auditor returned no exploitable findings (3 low hygiene items). The last action before handoff: Task 5 (report at `documentation/validation/mission_002_report.md` + reconciliation of 7 docs) was delegated to Software Engineer session `ses_d4a2e968dffe69HHEBHphnWSel` after the Technical Writer role turned out to be restricted to `docs/**`. At handoff `git status --short` shows **only** `?? .handoff/` and `?? .opencode/state/mission_002_plan.md`; `documentation/validation/mission_002_report.md` does **not** exist and none of the 7 docs are updated yet. That subagent's result was not received before compaction; re-check live workspace state first.
+Mission 002 implementation, tests, review and evidence are complete and committed on branch `mission-002` (commits audit, actuator model, standing controller/evidence/collision filter, standing tests; `origin` is untouched on `main`). Measured on the standing-tests commit: `python -m pytest -q` -> **65 passed in 4.77s**; `python scripts/validate_config.py` -> **16/16 checks passed**; `python scripts/generate_models.py --check` -> 3 generated files up to date; `python scripts/run_foundational_checks.py` -> **17/17 checks passed, 0 blockers**; `python scripts/run_mission002_standing.py` -> **overall PASS, exit 0, 5/5 repeats identical**. Code Reviewer returned **APPROVED**; Security Auditor returned no exploitable findings (3 low hygiene items). The last action before handoff: Task 5 (report at `documentation/validation/mission_002_report.md` + reconciliation of 7 docs) was delegated to Software Engineer session `historical (superseded)` after the Technical Writer role turned out to be restricted to `docs/**`. At handoff `git status --short` shows **only** `?? .handoff/` and `?? .opencode/state/mission_002_plan.md`; `documentation/validation/mission_002_report.md` does **not** exist and none of the 7 docs are updated yet. That subagent's result was not received before compaction; re-check live workspace state first.
 
 ## What Was Done
 
-- **68e36c9** `documentation/validation/repository_audit.md` (CREATE): Phase 1 evidence-based audit. Baseline measured 39 tests / 15 validator checks / 17 checks; documents authoritative ATLAS-01 components, conflicts (PRD "34 tests", passive-model claims, stale `.opencode/state/current_plan.md`, unrelated `robs/`), and Mission 002 impact.
-- **4700b94** Actuator model (Phase 2):
+- `documentation/validation/repository_audit.md` (CREATE): Phase 1 evidence-based audit. Baseline measured 39 tests / 15 validator checks / 17 checks; documents authoritative ATLAS-01 components, conflicts (PRD "34 tests", passive-model claims, stale `.opencode/state/current_plan.md`, unrelated `robs/`), and Mission 002 impact.
+- Actuator model (Phase 2):
   - `requirements/atlas01_config.json` (EDIT): added top-level `actuation` block: `status: PROVISIONAL_ASSUMED_ACTUATOR_PARAMETERS`, `source: ASSUMED_CONTROL_DESIGN_PLACEHOLDER_NOT_SUPPLIER_DATA`, note, `gear_ratio: 1.0`, and all 25 joints with `kp_nm_per_rad`, `kv_nms_per_rad`, `armature_kg_m2`, `damping_nms_per_rad`. Existing config values unchanged.
   - `scripts/generate_models.py` (EDIT): hinge joints emit config-driven `damping`/`armature`; `<actuator>` section with 25 `<motor name="<joint>_actuator" joint="<joint>" gear=... ctrlrange="+/-torque_max_nm" forcerange="+/-torque_max_nm"/>` in config order.
   - `scripts/validate_config.py` (EDIT): new `check_actuation` -> 16/16 checks.
   - `scripts/run_foundational_checks.py` (EDIT): unpowered zero-control probe now expects `model.nu == 25`; still 17 checks, 0 blockers.
   - `tests/test_actuation.py` (CREATE): 6 tests (config coverage/labels/positivity, MJCF `nu=25` order, 1:1 mapping, gear/ctrlrange/forcerange, dof-indexed damping/armature, validator rejects missing/unknown joint).
   - Regenerated: `robot-description/urdf/atlas01.urdf` (sha banner only), `simulation/mujoco/atlas01.xml`, `mechanical/cad/atlas01_cad_spec.json` (sha banner only), `simulation/results/foundational_checks.{json,md}`, `simulation/results/validation_summary.json`, `documentation/validation/validation_report.md`.
-- **1a969dd** Controller, runner, floor-only collision fix, evidence (Phases 3-4):
+- Controller, runner, floor-only collision fix, evidence (Phases 3-4):
   - `scripts/generate_models.py` (EDIT): robot collision geoms now `contype="2" conaffinity="1"` (floor-only collision) per user architecture decision; regenerated `simulation/mujoco/atlas01.xml`; reran foundational checks (17/17).
   - `control/__init__.py`, `control/standing.py` (CREATE): `STANDING_CRITERIA`, `EVALUATION_WINDOW_S`, `StandingController(cfg, model, kp_scale=1.0, kv_scale=1.0)`, `run_standing(cfg=None, kp_scale=1.0, kv_scale=1.0, collect_log=True)`, `evaluate_criteria(metrics, cfg)`, `run_repeated(cfg=None, repeats=5)`. PD position/velocity control from config gains, target clamped to limits and rate-limited by velocity_max, torque clipped to torque_max, velocity-limit torque guard, monitoring and explicit failure result on non-finite state/MuJoCo failure.
   - `scripts/run_mission002_standing.py` (CREATE): 5 repeats by default, writes `simulation/results/mission_002_standing.json`, `.md`, `_log.csv` (5000 rows, 21 cols), `.png` (1200x1440, 4 panels); exit 0 only when all criteria + repeatability pass.
   - Evidence (CREATE): `simulation/results/mission_002_standing.{json,md,png}` and `simulation/results/mission_002_standing_log.csv`; refreshed `simulation/results/foundational_checks.{json,md}`.
-- **55ae885** Standing tests (Phase 4): `tests/test_standing.py` (CREATE, 20 tests) and `tests/conftest.py` (EDIT, adds repo root to `sys.path`). Covers model/controller mapping, floor-only collision policy, joint-limit/velocity/saturation enforcement, full criteria run, 2-repeat determinism, zero-gain explicit failure, evidence freshness.
+- Standing tests (Phase 4): `tests/test_standing.py` (CREATE, 20 tests) and `tests/conftest.py` (EDIT, adds repo root to `sys.path`). Covers model/controller mapping, floor-only collision policy, joint-limit/velocity/saturation enforcement, full criteria run, 2-repeat determinism, zero-gain explicit failure, evidence freshness.
 
 ### Successful Approaches
 - Generated MJCF actuator limits come straight from existing per-joint `torque_max_nm` / `velocity_max_rad_s`; no duplicate numbers.
@@ -220,11 +222,11 @@ Mission 002 implementation, tests, review and evidence are complete and committe
 - **Predefined criteria were fixed before any controller run** in `.opencode/state/mission_002_plan.md`: 10 s at 0.002 s, window [2,10] s, pelvis z mean 0.900 +/- 0.020 m, max dev <= 0.050 m, vertical drift <= 0.010 m, horizontal drift <= 0.050 m, tilt <= 5.0 deg, joint limit violation <= 0.001 rad, both-feet contact >= 0.95 of window, zero non-foot floor contacts, foot slip <= 0.020 m, torque <= torque_max, steady utilisation <= 0.80, steady hinge speed <= 0.10 rad/s, 5 repeats pass and identical within 1e-9. Thresholds were not changed after results; default gains passed without tuning.
 - **25-DoF allocation, dimensions, masses and joint limits unchanged.** Alternatives A1-A5 in `requirements/PRODUCT_REQUIREMENTS.md` remain open for the architecture review; the user did not settle them.
 - **Actuator saturation model:** torque motor gear 1.0, `ctrlrange`/`forcerange` = +/- `torque_max_nm` in MJCF plus controller clipping; velocity limit guard removes torque driving further motion at/above `velocity_max_rad_s`.
-- **Branch policy:** work stays on local branch `mission-002`; user said "Do not push to main" and "Work on a separate branch". Nothing has been pushed since `main` at 1773960. No release/changelog/version bump was requested for Mission 002; review first.
+- **Branch policy:** work stays on local branch `mission-002`; user said "Do not push to main" and "Work on a separate branch". Nothing has been pushed since `main` at the prior baseline. No release/changelog/version bump was requested for Mission 002; review first.
 
 ## Open Issues
 
-- **Task 5 not applied yet (blocker for completion):** `documentation/validation/mission_002_report.md` does not exist and the seven docs still contain stale passive-model / 34-test / 39-test / "no controller" statements. Check whether session `ses_d4a2e968dffe69HHEBHphnWSel` finished; if not, perform Task 5 yourself.
+- **Task 5 not applied yet (blocker for completion):** `documentation/validation/mission_002_report.md` does not exist and the seven docs still contain stale passive-model / 34-test / 39-test / "no controller" statements. Check whether session `historical (superseded)` finished; if not, perform Task 5 yourself.
 - **Stale docs still on disk at handoff:** `README.md` (line 31 says 39 tests; lines 20, 41, 87-92 passive/no-controller/next-task wording), `requirements/PRODUCT_REQUIREMENTS.md` (line 46 non-goals no actuators; line 66 34 tests; claims), `requirements/DESIGN_DECISIONS.md` (DD-11/DD-12), `requirements/RISK_REGISTER.md` (R-02, R-03, R-08; missing assumed-parameter and simulation-only risks), `simulation/README.md` (no actuators), `documentation/specifications/build_and_run.md` (no actuators/collapse/test counts), `documentation/specifications/robot_architecture.md` (line ~160 no actuators). `documentation/validation/repository_audit.md` is a historical baseline - do not edit it.
 - **Unverified:** no hardware, no physical validation, no disturbance/balance-recovery/walking/manipulation test exists. Do not claim more than simulated nominal standing.
 - **Security Auditor low hygiene findings (not fixed, accepted as low):** host absolute paths leak into regenerated `simulation/results/foundational_checks.json` and `simulation/results/validation_summary.json` (pre-existing in `validation_summary.json` at baseline; `mission_002_standing.json` uses relative paths only); config strings are interpolated into generated XML without using `_xml_escape` in `scripts/generate_models.py`; FreeCAD path/env executable lookup and unguarded `json.loads` in `scripts/run_foundational_checks.py`.
@@ -235,7 +237,7 @@ Mission 002 implementation, tests, review and evidence are complete and committe
 ## Next Steps
 
 1. Run `git status --short` and `git diff --name-only`; check whether `documentation/validation/mission_002_report.md` and the 7 doc updates exist. If they do, review them against the evidence; if not, write them (all markdown only).
-2. Create `documentation/validation/mission_002_report.md` with sections: status/scope (v0.1-alpha, branch mission-002, implementation commits 68e36c9, 4700b94, 1a969dd, 55ae885, reviewed/approved); Phase 1 baseline + conflicts resolved; Phase 2 actuator model and assumed-value labels; floor-only collision decision; Phase 3 controller description; Phase 4 criteria + measured table with the exact values listed above (thresholds predefined, not tuned, 5/5 repeats identical); reproduction commands + evidence paths; file-by-file deliverables; limitations/non-claims; failed tests none; risk updates.
+2. Create `documentation/validation/mission_002_report.md` with sections: status/scope (v0.1-alpha, branch mission-002, implementation commits audit, actuator model, standing controller/evidence/collision filter, standing tests, reviewed/approved); Phase 1 baseline + conflicts resolved; Phase 2 actuator model and assumed-value labels; floor-only collision decision; Phase 3 controller description; Phase 4 criteria + measured table with the exact values listed above (thresholds predefined, not tuned, 5/5 repeats identical); reproduction commands + evidence paths; file-by-file deliverables; limitations/non-claims; failed tests none; risk updates.
 3. Reconcile docs (ASCII only, honest claims): `README.md`, `requirements/PRODUCT_REQUIREMENTS.md`, `requirements/DESIGN_DECISIONS.md`, `requirements/RISK_REGISTER.md`, `simulation/README.md`, `documentation/specifications/build_and_run.md`, `documentation/specifications/robot_architecture.md`. Specifically update test count 39 -> 65, validator 15 -> 16, add `python scripts/run_mission002_standing.py`, replace passive/no-actuator statements, add mission_002 evidence + report links, update Next task to Mission 003 balance/recovery with A1-A5 still open; mark DD-11 superseded for Mission 002 and append decisions for assumed actuator/controller parameters and floor-only collision; update R-02/R-03/R-08 and add risks for assumed parameters and simulation-only nominal standing; in PRD fix false "34 tests" to 39 (Mission 001 close) and add Mission 002 status/limits; keep A1-A5 and 25 DoF unchanged.
 4. Do not edit generated files (`documentation/validation/validation_report.md`, `simulation/results/*`, URDF/MJCF/CAD spec, `validation_summary.json`), `documentation/validation/repository_audit.md`, config, scripts, control, tests, `robs/`, `.opencode/state/current_plan.md`, or `.handoff/`.
 5. Re-run verification: `python -m pytest -q` (expect 65 passed), `python scripts/validate_config.py` (16/16), `python scripts/generate_models.py --check`, `python scripts/run_foundational_checks.py` (17/17, 0 blockers), `python scripts/run_mission002_standing.py` (PASS, exit 0). Confirm `git status --short` shows only allowed doc changes plus untracked plan/handoff.
@@ -244,7 +246,7 @@ Mission 002 implementation, tests, review and evidence are complete and committe
 ## Context for Continuation
 
 ### Origin
-User request in this session: Mission 002 brief (Phases 1-5, non-negotiable rules, completion conditions, roadmap Missions 003-008). Coordinator plan is `.opencode/state/mission_002_plan.md` (includes the user's floor-only collision decision revision). Repository is `C:/Users/himan/Downloads/robs` = `KUNDURUHIMANEESHREDDY/k1` (private), `main` pushed at 1773960. Prior Mission 001 work is complete and committed there; its old handoff was replaced by this one.
+User request in this session: Mission 002 brief (Phases 1-5, non-negotiable rules, completion conditions, roadmap Missions 003-008). Coordinator plan is `.opencode/state/mission_002_plan.md` (includes the user's floor-only collision decision revision). Repository is `KUNDURUHIMANEESHREDDY/k1` (private), `main` pushed at prior baseline. Prior Mission 001 work is complete and committed there; its old handoff was replaced by this one.
 
 ### Constraints
 - `requirements/atlas01_config.json` is the single source of truth for robot numbers; generated files (`robot-description/urdf/atlas01.urdf`, `simulation/mujoco/atlas01.xml`, `mechanical/cad/atlas01_cad_spec.json`) are never hand-edited (DD-01).
@@ -257,7 +259,7 @@ User request in this session: Mission 002 brief (Phases 1-5, non-negotiable rule
 
 ### Environment Notes
 - Python 3.11.9, MuJoCo 4.2.0, NumPy 2.4.6, pytest 9.2.0, matplotlib and scipy installed.
-- `[PRIOR]` FreeCAD 26.3.0 is installed at `C:\Users\himan\AppData\Local\Programs\FreeCAD 26.3\bin\freecadcmd.exe` (not on PATH; `scripts/run_foundational_checks.py` finds it via `%LOCALAPPDATA%\Programs` and supports `ATLAS01_FREECAD_CMD` override). The CAD/FreeCAD checks pass (17/17).
+- `[PRIOR]` FreeCAD 26.3.0 is installed (not on PATH; `scripts/run_foundational_checks.py` finds it via the standard user Programs directory and supports `ATLAS01_FREECAD_CMD` override). The CAD/FreeCAD checks pass (17/17).
 - GitHub CLI `gh` is authenticated as KUNDURUHIMANEESHREDDY with repo scope; the repo `KUNDURUHIMANEESHREDDY/k1` is private. Do not push without user approval.
 - `.gitattributes`/normalization pins LF for config/generated files; config sha256 is recorded in generated banners and evidence files (`simulation/results/mission_002_standing.json` has `config_sha256`).
 
@@ -270,7 +272,7 @@ python scripts/generate_models.py --check        # expect 3 files up to date
 python scripts/run_foundational_checks.py        # expect 17/17 checks, 0 blockers (uses FreeCAD)
 python scripts/run_mission002_standing.py        # expect overall PASS, exit 0, 5 repeats
 git status --short                               # expect only allowed doc edits + untracked .handoff/ and plan
-git log --oneline -6                             # expect 55ae885 at HEAD before doc commit
+git log --oneline -6                             # expect latest standing commit at HEAD before doc commit
 ```
 
 ## Key Files
@@ -292,7 +294,7 @@ git log --oneline -6                             # expect 55ae885 at HEAD before
 
 ## Evidence & References
 
-- Branch commits: `68e36c9` audit, `4700b94` actuator model, `1a969dd` standing controller/evidence/collision filter, `55ae885` tests. Base: `1773960`.
+- Branch commits: audit, actuator model, standing controller/evidence/collision filter, standing tests. Base: prior main.
 - Measured results: `simulation/results/mission_002_standing.md` (all criteria PASS, exact values above), `simulation/results/foundational_checks.md` (17/17), `documentation/validation/validation_report.md` (16/16 generated).
-- Reviews: Code Reviewer APPROVED on 55ae885; Security Auditor no exploitable findings + 3 low hygiene items (see Open Issues).
-- `[UNVERIFIED]` `documentation/validation/mission_002_report.md` and doc updates described as delegated to `ses_d4a2e968dffe69HHEBHphnWSel`; not present on disk at handoff (`git status` checked). Re-check live.
+- Reviews: Code Reviewer APPROVED on standing tests; Security Auditor no exploitable findings + 3 low hygiene items (see Open Issues).
+- `[UNVERIFIED]` `documentation/validation/mission_002_report.md` and doc updates described as delegated to `historical (superseded)`; not present on disk at handoff (`git status` checked). Re-check live.

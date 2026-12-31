@@ -19,26 +19,36 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 
 import pytest
 
-# Auto-discover the FreeCAD command-line binary. FreeCAD 26.3 is now installed at a known
-# Windows location; fall back to PATH, then to an explicit env var.
-_DEFAULT_FREECADCMD = r"C:\Users\himan\AppData\Local\Programs\FreeCAD 26.3\bin\freecadcmd.exe"
-FREECADCMD = (
-    os.environ.get("FREECADCMD")
-    or (_DEFAULT_FREECADCMD if os.path.exists(_DEFAULT_FREECADCMD) else "freecadcmd")
-)
+# Auto-discover the FreeCAD command-line binary portably: honour the FREECADCMD
+# environment variable first, then search PATH via shutil.which. No host-specific
+# path is hard-coded; if neither source yields a binary, FreeCAD is reported as
+# unavailable and the tests skip rather than failing on a missing executable.
+FREECADCMD = os.environ.get("FREECADCMD") or shutil.which("freecadcmd")
+
 VERIFY_SCRIPT = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "mechanical", "cad", "verify_mechanical.py",
 )
 
 
+def _require_freecadcmd():
+    """Skip when the FreeCAD CLI is not available on this machine."""
+    if not FREECADCMD:
+        pytest.skip(
+            "FreeCAD CLI not available: set the FREECADCMD environment variable "
+            "or add freecadcmd to PATH"
+        )
+
+
 def run_verifier():
     """Run verify_mechanical.py under FreeCAD headless; return the parsed JSON report."""
+    _require_freecadcmd()
     result = subprocess.run(
         [FREECADCMD, VERIFY_SCRIPT],
         capture_output=True, text=True,

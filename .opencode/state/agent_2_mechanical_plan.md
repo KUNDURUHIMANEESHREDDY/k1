@@ -3,7 +3,7 @@
 Task type: FEATURE — turn the digital skeleton (25-DoF atlas01) into a mechanically credible humanoid design
 Priority: 2 (Agent 1 K1-T04 must complete first; do not overwrite `.opencode/state/current_plan.md`)
 Authorization: Plan drafted; pending user approval. Do not delegate implementation until explicitly approved.
-Repo: C:\Users\himan\Downloads\robs (main branch, commit f009781)
+Repo: <REPO_ROOT> (main branch)
 Branch: main; create a dedicated working branch; do not push; no PRs/merges without explicit authorization
 Status: APPROVED for implementation (user approval received), subject to safeguards below
 Canonical rule: Do not modify `requirements/atlas01_config.json`, generated URDF/MJCF, CAD spec, tests, or accepted evidence without separate approval. All Agent 2 work is additive under `docs/mechanical/` and `mechanical/`.
@@ -36,7 +36,7 @@ Canonical rule: Do not modify `requirements/atlas01_config.json`, generated URDF
 - `mechanical/cad/README.md`: "`atlas01_assembly.FCStd`... 26 solids, 26 link groups... What this CAD is not: A layout model. Primitives at the zero pose with no fillets, no mounting patterns, no bearings, no fasteners, no tolerances and no drawing sheets... `../drawings/` is empty on purpose."
 - K1 additive-only rule (from `.opencode/state/current_plan.md`, decision 2): "K1 never modifies existing validated work. All K1 extensions are additive — new content only. K1 does not edit `atlas01_config.json`, URDF, MJCF, CAD spec, tests, or any Mission evidence." (Applied by analogy to Agent 2: all mechanical artefacts are additive.)
 - Memory (MEMORY.md:181): "joint configuration must be settled before mechanical/CAD build; future agents should not proceed to CAD until the joint hierarchy is confirmed" — satisfied: 25 DoF, 16/16 validator checks pass, joint hierarchy locked in config.
-- Memory (MEMORY.md:193): "FreeCAD NOT installed (import FreeCAD fails, freecad not on PATH)" — FreeCAD macros/scripts are authored here but **cannot be run or verified in this environment**; they are marked "requires FreeCAD 26.3 elsewhere."
+- Memory (MEMORY.md:193): "FreeCAD NOT installed (import FreeCAD fails, freecad not on PATH)" — **superseded by verified evidence**: FreeCAD 26.3.0 IS installed in this environment at `freecadcmd on PATH` (`freecadcmd --version` → `FreeCAD 26.3.0 Revision: 20261203`). Task 8 CAD checks (FCStd open + STEP import) were reproduced locally via `freecadcmd.exe`. FreeCAD-dependent scripts and macros are runnable and verifiable here.
 
 ### Existing objects this change extends
 
@@ -218,8 +218,9 @@ Failure modes to avoid:
 Out of scope: Editing `verify_mechanical.py`; changing collision policy (DD-14); physical interference testing; any component redesign.
 
 #### Task 9.2 — Joint-limit-pose interference verification
+Status: COMPLETE — QA/Code Reviewer APPROVED (core + H1 hardening). `verify_mechanical.py` extended with limit-pose mode and duplicate-parent detection; `tests/test_mechanical_limit_interference.py` and `tests/test_mechanical_kinematic_tree.py` created. Zero-pose output byte-for-byte unchanged (33/15/8/10, R-08 preserved). Limit-pose: `status=COMPLETE`, `poses_tested=50/50`, `tree_valid=true`, exit 0. Duplicate-parent detection added to `validate_kinematic_tree` with clear diagnostic naming child + both parents; actual K1 config still `tree_valid=true`. All 14 existing tests + 4 new tests pass. Not committed or pushed (not authorized).
 Intent: Extend `verify_mechanical.py` with a limit-pose mode that drives each actuated joint to its configured `limit_rad` (lower and upper), rebuilds placements through the kinematic tree, re-runs pairwise common-volume checks, records tested poses/collisions/failures, and pins results in automated tests — while preserving the existing zero-pose behavior and output unchanged.
-Files: EDIT `mechanical/cad/verify_mechanical.py` (add limit-pose mode), CREATE `tests/test_mechanical_limit_interference.py`
+Files: EDIT `mechanical/cad/verify_mechanical.py` (add limit-pose mode + duplicate-parent detection), CREATE `tests/test_mechanical_limit_interference.py`, CREATE `tests/test_mechanical_kinematic_tree.py`
 Conventions:
 - DD-02: "Metres, kilograms, radians, seconds, newtons. Right-handed, +X forward, +Y robot-left, +Z up."
 - DD-14: self-collision disabled; R-08 open; acceptance is "no unresolved critical interference," not zero overlap.
@@ -231,12 +232,13 @@ Requirements:
 - Record tested poses, collisions, and failures in the output.
 - Include a test asserting zero-pose results remain unchanged (regression pin).
 - If the configuration does not provide sufficient lower/upper limit information for a joint, report the limitation rather than inventing values.
-Producer/consumer pair: Producer — Software Engineer (extended `verify_mechanical.py` + new test). Consumer — QA Automation Engineer (tests), Task 9 acceptance baseline.
+Producer/consumer pair: Producer — Software Engineer (extended `verify_mechanical.py` + new tests). Consumer — QA Automation Engineer (tests), Task 9 acceptance baseline.
 Failure modes to avoid:
 - Incorrect kinematic tree traversal when driving joints to limits.
 - Driving joints beyond configured `limit_rad`.
 - Overwriting or concealing the verified zero-pose results.
 - Editing `atlas01_config.json` limits.
+- Silently overwriting a parent assignment (duplicate-parent bug).
 Out of scope: Editing canonical config/URDF/MJCF; changing collision policy; physical testing.
 
 #### Task 9.3 — Drawing sheet targets (DXF via FreeCAD)
@@ -291,14 +293,14 @@ Out of scope: Modifying Task 8 PASS baseline; editing `requirements/`, URDF, MJC
 | 7 | 1, 3 | mechanical/cad/verify_mechanical.py, docs/mechanical/interference_report.md, tests/test_mechanical_interference.py |
 | 8 | 2, 3, 5, 7 | verification runs only |
 | 9.1 | 7 | docs/mechanical/interference_disposition.md |
-| 9.2 | 7 | mechanical/cad/verify_mechanical.py (edit), tests/test_mechanical_limit_interference.py |
+| 9.2 | 7 | mechanical/cad/verify_mechanical.py (edit), tests/test_mechanical_limit_interference.py, tests/test_mechanical_kinematic_tree.py |
 | 9.3 | 5, 6 | mechanical/drawings/K1_*.dxf (6 files), mechanical/drawings/INDEX.md (edit), docs/mechanical/manufacturing.md (edit) |
 | 9.4 | — | .opencode/state/agent_2_mechanical_plan.md (edit, plan maintenance only) |
 
 ## Tool requirements
 
 - Authoring: any text editor (Markdown, CSV, JSON, Python).
-- CAD macro/FCStd/STEP/drawing verification: **FreeCAD 26.3** (installed in this environment at `C:\Users\himan\AppData\Local\Programs\FreeCAD 26.3\bin\freecadcmd.exe`; verified by reproducing Task 8 CAD checks locally). CAD-dependent drawing exports (Task 9.3) use FreeCAD-based export.
+- CAD macro/FCStd/STEP/drawing verification: **FreeCAD 26.3** (installed in this environment at `freecadcmd on PATH`; verified by reproducing Task 8 CAD checks locally). CAD-dependent drawing exports (Task 9.3) use FreeCAD-based export.
 - Python 3.11 for verification scripts and tests (present).
 - `scripts/generate_models.py --check` to confirm no canonical drift (Python present).
 

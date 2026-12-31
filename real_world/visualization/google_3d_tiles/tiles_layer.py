@@ -25,6 +25,12 @@ if str(_COORDS_DIR) not in sys.path:
 
 import coordinate_transform
 
+_TILES_DIR = Path(__file__).resolve().parent
+if str(_TILES_DIR) not in sys.path:
+    sys.path.insert(0, str(_TILES_DIR))
+
+import live_tiles_client
+
 __all__ = [
     "ATTRIBUTION",
     "EVIDENCE_TIER",
@@ -122,16 +128,34 @@ class Google3DTilesLayer:
         return self._tileset_loaded
 
     def load(self) -> None:
-        """Attach the caller-supplied tileset (provisional stub).
+        """Attach the caller-supplied tileset, or fetch live tiles when keyed.
 
-        With no tileset URL the layer stays unloaded and no geometry is
-        invented; live fetching awaits an API key and terms acceptance.
+        With a tileset URL the layer reports itself loaded (provisional stub).
+        With no tileset URL the layer attempts a live fetch from Google's
+        Photorealistic 3D Tiles API if a user-provisioned API key is present
+        in the environment (GOOGLE_3D_TILES_API_KEY). Without a key the layer
+        stays unloaded and raises TilesNotProvisioned exactly as before: no
+        credentials are stored and no geometry is invented.
         """
         if self.tileset_url is None:
-            self._tileset_loaded = False
-            raise TilesNotProvisioned(
-                "no tileset URL configured: Google Photorealistic 3D Tiles "
-                "live loading awaits an API key and terms acceptance; the "
-                "visual layer stays unloaded (provisional)."
-            )
-        self._tileset_loaded = True
+            if not live_tiles_client.is_provisioned():
+                self._tileset_loaded = False
+                raise TilesNotProvisioned(
+                    "no tileset URL configured: Google Photorealistic 3D Tiles "
+                    "live loading awaits an API key and terms acceptance; the "
+                    "visual layer stays unloaded (provisional)."
+                )
+            origin = self._spec["origin"]
+            try:
+                self._tileset = live_tiles_client.fetch_live_tileset(
+                    origin["lat_deg"], origin["lon_deg"], origin["height_m"]
+                )
+                self._tileset_loaded = True
+            except live_tiles_client.LiveTilesUnavailable as exc:
+                self._tileset_loaded = False
+                raise TilesNotProvisioned(
+                    "live Google Photorealistic 3D Tiles fetch failed: "
+                    f"{exc}; the visual layer stays unloaded (provisional)."
+                ) from exc
+        else:
+            self._tileset_loaded = True
