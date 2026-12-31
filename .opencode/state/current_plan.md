@@ -39,6 +39,14 @@ Task 2 (Software Engineer via blender MCP): CREATE presentation/black-mannequin/
 Task 3: Code Reviewer visual/spec check vs references; Security Auditor N/A (bpy scene code only, no network/OS access in safe mode).
 Prerequisite (user): reopen Blender 5.3, enable MCP addon if needed, 3D viewport sidebar MCP for Blender -> Connect to MCP server (9876 answers) - Blender closed at last check.
 Files allowed: presentation/black-mannequin/blender/, presentation/black-mannequin/renders/, this plan file. Invariants: free only (no generator calls, no keys), no K1 canonical edits, GLB/viewer R2 files untouched.
+STATUS R4: SUPERSEDED - user reconnected Blender and added API keys (tripo/hunyuan3d/hyper3d on, meshy off, addon 2.12 protocol 23).
+
+## Revision R5 - accurate image-to-3D generation (active)
+Superseded assumption: procedural primitive build for accuracy (primitives cannot match turnaround fidelity).
+Corrected decision: Blender MCP generate_3d from the single-figure portrait Downloads/0.png (1086x1448, one full figure). The two landscape sheets contain multiple figures/views - unsuitable as single-object inputs; not generated from unless user asks.
+Task 2 (Software Engineer via blender MCP): ONE pilot generate_3d(image="C:/Users/himan/Downloads/0.png", name="K1_graphite_humanoid_from_image", provider="auto", user_prompt="create a 3d model. accurate one") - resume by job handle on timeout, never duplicate the paid call. Then: look screenshots front/profile/back + three_quarter, report world_bounding_box, scale/ground to 1.74 m at z=0 if needed, save scene copy to presentation/black-mannequin/blender/black_mannequin_generated.blend via bpy save operator. STOP after pilot and report - no second generation, no material overrides, until Coordinator/user review the look.
+Task 3: Code Reviewer compares screenshots vs turnaround spec (proportions, slit visor, ear dials, seams, hands/feet); if inaccurate, Coordinator asks user before any paid regeneration.
+Invariants: user keys stay in Blender prefs only (never chat/repo); no K1 canonical edits; R2 viewer/GLB files untouched.
 STATUS: skill installed (<PII type="DATE" id="100"/>, commit `1da73fe`, SKILL.md only upstream) and loaded via skill tool.
 
 ## Revision R2 — web viewer deliverable (supersedes Tasks 2-3)
