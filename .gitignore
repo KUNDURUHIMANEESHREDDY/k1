@@ -9,6 +9,7 @@ venv/
 *.egg-info/
 
 # Local tooling state
+.claude-flow/
 .litopencode/
 
 # MuJoCo runtime log

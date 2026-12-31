@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k1-robotics.wdb/world_format/coordinates/coordinate_spec.json#",
+  "title": "K1 coordinate specification - local metric frame (pilot: Hyderabad)",
+  "description": "Defines the single shared lat/lon -> local metric transform for the K1 digital twin. All consumers (MuJoCo, Isaac Lab, visualization, evaluation) must use this transform, so every simulator computes positions in the same frame. Frame: right-handed, +X forward, +Y robot-left, +Z up, ground plane at z = 0 (requirements/DESIGN_DECISIONS.md DD-02). Units: metres. Angles are degrees WGS84 on input/output and radians internally. Origin: Hyderabad pilot location (placeholder, bounds configurable). Unknown values are explicit nulls. Google Photorealistic 3D Tiles is visualization-only and must never be a source of physical geometry.",
+  "spec_version": "1.0.0",
+  "frame": {
+    "name": "k1_local_metric",
+    "axes": "+X forward, +Y robot-left, +Z up",
+    "axis_definition": {
+      "+X": "local east (direction of increasing longitude at the origin); robot forward",
+      "+Y": "local north (direction of increasing latitude at the origin); robot-left when facing +X",
+      "+Z": "up, away from the WGS84 ellipsoid"
+    },
+    "handedness": "right-handed",
+    "units": "metres",
+    "ground_plane_z": 0,
+    "convention": "requirements/DESIGN_DECISIONS.md DD-02"
+  },
+  "datum": {
+    "name": "WGS84",
+    "earth_radius_m": 6378137.0,
+    "angles": {
+      "input_output_unit": "degrees",
+      "internal_unit": "radians"
+    }
+  },
+  "origin": {
+    "lat_deg": 17.3850,
+    "lon_deg": 78.4867,
+    "height_m": 515.0,
+    "label": "Hyderabad pilot location (placeholder)",
+    "status": "placeholder - not surveyed; bounds configurable; replace with a surveyed origin before physical integration",
+    "provenance": {
+      "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+      "publication_date": "\u003cPII type=\"DATE\" id=\"45\"\u003e",
+      "document_version": "1.0.0",
+      "original_url": null,
+      "source_type": "survey_placeholder",
+      "extracted_parameters": "local frame origin lat/lon/height; WGS84 earth radius; equirectangular projection parameters; validity bounds",
+      "applicability": "pilot site frame for Hyderabad; shared lat/lon -> local transform for MuJoCo, Isaac Lab, visualization, and evaluation",
+      "confidence_limitations": "origin is a placeholder, not surveyed; replace before physical integration",
+      "evidence_tier": "provisional"
+    }
+  },
+  "projection": {
+    "name": "local tangent plane (equirectangular)",
+    "validity": "pilot-scale site; distortion negligible within validity_bounds",
+    "formulas_forward": {
+      "x_m": "R * cos(radians(lat0_deg)) * (radians(lon_deg) - radians(lon0_deg))",
+      "y_m": "R * (radians(lat_deg) - radians(lat0_deg))",
+      "z_m": "height_m - height0_m"
+    },
+    "formulas_inverse": {
+      "lat_deg": "degrees(radians(lat0_deg) + y_m / R)",
+      "lon_deg": "degrees(radians(lon0_deg) + x_m / (R * cos(radians(lat0_deg))))",
+      "height_m": "height0_m + z_m"
+    },
+    "notes": "Linear equirectangular approximation about the origin. x is local east (+X forward), y is local north (+Y robot-left), z is up. Exact at the origin; sub-centimetre error across the pilot bounds."
+  },
+  "validity_bounds": {
+    "lat_deg": {
+      "min": 17.2000,
+      "max": 17.6000
+    },
+    "lon_deg": {
+      "min": 78.3000,
+      "max": 78.7000
+    },
+    "local_x_m": {
+      "min": -19833.936133317722,
+      "max": 22659.767419585987
+    },
+    "local_y_m": {
+      "min": -20594.105796755863,
+      "max": 23933.690520553802
+    },
+    "note": "local_x_m/local_y_m are computed from the lat/lon bounds with the forward transform. Reconfigure by editing the lat/lon bounds; the local metre bounds follow from the formulas above."
+  },
+  "round_trip": {
+    "tolerance_deg": 1e-9,
+    "tolerance_m": 1e-6,
+    "notes": "lat/lon -> local -> lat/lon recovers the input within tolerance_deg at every point in the bounds; local -> lat/lon -> local recovers within tolerance_m."
+  },
+  "restrictions": {
+    "google_3d_tiles": {
+      "visualization_only": true,
+      "prohibited_as_physical_geometry_source": true,
+      "note": "Google Photorealistic 3D Tiles is licensed imagery for visualization; it is never a source of physics/collision geometry."
+    }
+  },
+  "source_provenance": {
+    "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+    "publication_date": "\u003cPII type=\"DATE\" id=\"45\"\u003e",
+    "document_version": "1.0.0",
+    "original_url": null,
+    "source_type": "internal_specification",
+    "extracted_parameters": "coordinate frame definition, origin, projection formulas, validity bounds, restrictions",
+    "applicability": "K1 world manifest frame; all consumers of the shared world representation",
+    "confidence_limitations": "origin is a placeholder, not surveyed",
+    "evidence_tier": "provisional"
+  },
+  "notes": null
+}

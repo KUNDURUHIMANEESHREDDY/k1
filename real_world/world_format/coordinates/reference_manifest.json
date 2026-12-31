@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k1-robotics.wdb/world_format/coordinates/reference_manifest.json#",
+  "title": "K1 coordinate reference manifest - Hyderabad pilot",
+  "description": "Versioned reference manifest for the single shared lat/lon -> local metric transform used by every K1 subsystem (M2 reconstruction, M3 world loader, M5 viz sync). Anchors the Hyderabad pilot frame so all subsystems place K1 identically. Origin is a placeholder, not surveyed.",
+  "manifest_version": "1.0.0",
+  "coordinate_spec_ref": "real_world/world_format/coordinates/coordinate_spec.json",
+  "coordinate_spec_version": "1.0.0",
+  "datum": {
+    "name": "WGS84",
+    "earth_radius_m": 6378137.0,
+    "angles": {
+      "input_output_unit": "degrees",
+      "internal_unit": "radians"
+    }
+  },
+  "origin": {
+    "label": "Hyderabad pilot location (placeholder)",
+    "lat_deg": 17.385,
+    "lon_deg": 78.4867,
+    "height_m": 515.0,
+    "status": "placeholder - not surveyed; replace with a surveyed origin before physical integration",
+    "evidence_tier": "provisional",
+    "local_origin_m": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    }
+  },
+  "frame": {
+    "name": "k1_local_metric",
+    "axes": "+X forward/east, +Y robot-left/north, +Z up",
+    "handedness": "right-handed",
+    "units": "metres",
+    "ground_plane_z": 0
+  },
+  "validity_bounds": {
+    "lat_deg": {
+      "min": 17.2,
+      "max": 17.6
+    },
+    "lon_deg": {
+      "min": 78.3,
+      "max": 78.7
+    },
+    "local_x_m": {
+      "min": -19833.936133317722,
+      "max": 22659.767419585987
+    },
+    "local_y_m": {
+      "min": -20594.105796755863,
+      "max": 23933.690520553802
+    }
+  },
+  "projection": {
+    "name": "local tangent plane (equirectangular)",
+    "formulas_forward": {
+      "x_m": "R * cos(radians(lat0_deg)) * (radians(lon_deg) - radians(lon0_deg))",
+      "y_m": "R * (radians(lat_deg) - radians(lat0_deg))",
+      "z_m": "height_m - height0_m"
+    },
+    "formulas_inverse": {
+      "lat_deg": "degrees(radians(lat0_deg) + y_m / R)",
+      "lon_deg": "degrees(radians(lon0_deg) + x_m / (R * cos(radians(lat0_deg))))",
+      "height_m": "height0_m + z_m"
+    }
+  },
+  "restrictions": {
+    "google_3d_tiles": {
+      "visualization_only": true,
+      "prohibited_as_physical_geometry_source": true,
+      "note": "Google Photorealistic 3D Tiles is licensed imagery for visualization; never a source of physics/collision geometry."
+    }
+  },
+  "round_trip": {
+    "tolerance_deg": 1e-09,
+    "tolerance_m": 1e-06
+  },
+  "content_hashes": {
+    "coordinate_spec.json": "sha256:4a2bc2202a09e3855fedfac3025a4ae8e0f66837ba25e3e735a2377b7f7e7e97",
+    "coordinate_transform.py": "sha256:9f5e08655150581e7ec79657d22a396074ad1d618518f47b8dcbf6b259cad447"
+  },
+  "source_provenance": {
+    "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+    "publication_date": null,
+    "document_version": "1.0.0",
+    "original_url": null,
+    "source_type": "reference_manifest",
+    "extracted_parameters": "pilot bounds, origin lat/lon/height, local origin, content hashes, projection formulas, validity bounds, restrictions",
+    "applicability": "Hyderabad pilot site frame; pinned reference for the shared lat/lon -> local transform consumed by M2, M3 and M5",
+    "confidence_limitations": "origin is a placeholder, not surveyed; content hashes pin the transform implementation and spec revision",
+    "evidence_tier": "provisional"
+  },
+  "notes": null
+}

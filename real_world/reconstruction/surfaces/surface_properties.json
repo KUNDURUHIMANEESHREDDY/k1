@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "surface_types": {
+    "asphalt": {
+      "value": 0.75,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": "Authored reference coefficient of friction for dry asphalt (published engineering reference value, not site-measured)",
+      "source": "K1 M2 surface properties (authored, not site-measured)",
+      "evidence_tier": "provisional",
+      "confidence": "low",
+      "applicable": true
+    },
+    "concrete": {
+      "value": 0.70,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": "Authored reference coefficient of friction for dry concrete (published engineering reference value, not site-measured)",
+      "source": "K1 M2 surface properties (authored, not site-measured)",
+      "evidence_tier": "provisional",
+      "confidence": "low",
+      "applicable": true
+    },
+    "grass": {
+      "value": 0.45,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": "Authored reference coefficient of friction for dry grass (published engineering reference value, not site-measured)",
+      "source": "K1 M2 surface properties (authored, not site-measured)",
+      "evidence_tier": "provisional",
+      "confidence": "low",
+      "applicable": true
+    },
+    "gravel": {
+      "value": 0.60,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": "Authored reference coefficient of friction for loose gravel (published engineering reference value, not site-measured)",
+      "source": "K1 M2 surface properties (authored, not site-measured)",
+      "evidence_tier": "provisional",
+      "confidence": "low",
+      "applicable": true
+    },
+    "dirt": {
+      "value": 0.65,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": "Authored reference coefficient of friction for packed dirt (published engineering reference value, not site-measured)",
+      "source": "K1 M2 surface properties (authored, not site-measured)",
+      "evidence_tier": "provisional",
+      "confidence": "low",
+      "applicable": true
+    },
+    "tile": {
+      "value": 0.50,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": "Authored reference coefficient of friction for paving tile (published engineering reference value, not site-measured)",
+      "source": "K1 M2 surface properties (authored, not site-measured)",
+      "evidence_tier": "provisional",
+      "confidence": "low",
+      "applicable": true
+    },
+    "other": {
+      "value": null,
+      "unit": null,
+      "uncertainty": {
+        "type": "unknown",
+        "unit": null,
+        "method": null,
+        "value": null,
+        "range": null
+      },
+      "measurement_method": null,
+      "source": null,
+      "evidence_tier": null,
+      "confidence": "unverified",
+      "applicable": false
+    }
+  },
+  "source_provenance": {
+    "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+    "publication_date": null,
+    "document_version": "1.0.0",
+    "original_url": null,
+    "source_type": "authored surface property table",
+    "extracted_parameters": "coefficient of friction per surface type (asphalt, concrete, grass, gravel, dirt, tile, other), units dimensionless",
+    "applicability": "Hyderabad pilot site road and building surface friction for M2 reconstruction, M3 world loader",
+    "confidence_limitations": "values are authored reference coefficients, not site measurements; surface type per location is not surveyed; 'other' is explicit null where surface type is unknown",
+    "evidence_tier": "provisional"
+  },
+  "notes": null
+}

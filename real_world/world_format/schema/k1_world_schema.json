@@ -1,0 +1,776 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k1-robotics.wdb/world_format/schema/k1_world_schema.json#",
+  "title": "K1 world manifest - canonical world schema (v1.0.0)",
+  "description": "Versioned canonical world schema for the K1 real-world digital twin. Defines the shared world representation: coordinate frame, terrain, building/obstacle geometry, collision-vs-visual mesh separation, surface friction, provenance, and accuracy/uncertainty. Simulation-agnostic: records world facts with units, uncertainty, source provenance, and evidence tier; MuJoCo, Isaac Lab, visualization, and evaluation all integrate against it. Units: metres, kilograms, radians, seconds, newtons (requirements/DESIGN_DECISIONS.md DD-02). Frame: right-handed, +X forward, +Y robot-left, +Z up, ground plane at z = 0. Unknown values are explicit nulls; nothing is inferred or invented by the schema. Google Photorealistic 3D Tiles is visualization-only and must never be a source of physical/collision geometry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "world_id",
+    "frame",
+    "terrain",
+    "obstacles",
+    "source_provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Version of the world manifest this schema validates. This schema file is v1.0.0."
+    },
+    "world_id": {
+      "type": "string",
+      "pattern": "^WORLD-[A-Z]+-[A-Z0-9-]+$",
+      "description": "World identifier, same id pattern family as the ENV ids in K1/world_database/environments.schema.json."
+    },
+    "frame": {
+      "$ref": "#/$defs/frame_spec"
+    },
+    "terrain": {
+      "$ref": "#/$defs/terrain"
+    },
+    "obstacles": {
+      "type": "array",
+      "description": "Building/obstacle geometry in the local metric frame.",
+      "items": {
+        "$ref": "#/$defs/obstacle"
+      }
+    },
+    "source_provenance": {
+      "$ref": "#/$defs/source_provenance"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "measurement_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "uncertainty",
+        "measurement_method",
+        "source",
+        "evidence_tier",
+        "confidence",
+        "applicable"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "measurement_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_tier": {
+          "enum": [
+            "measured",
+            "published",
+            "derived",
+            "provisional",
+            null
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unverified"
+          ]
+        },
+        "applicable": {
+          "enum": [
+            true,
+            false,
+            "pending"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "const": "unverified"
+              },
+              "evidence_tier": {
+                "type": "null"
+              },
+              "source": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence_tier"
+            ],
+            "properties": {
+              "evidence_tier": {
+                "enum": [
+                  "measured",
+                  "published",
+                  "derived"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence_tier"
+            ],
+            "properties": {
+              "evidence_tier": {
+                "const": "provisional"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "confidence": {
+                "enum": [
+                  "low",
+                  "medium"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence_tier"
+            ],
+            "properties": {
+              "evidence_tier": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "unit",
+        "method",
+        "value",
+        "range"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "absolute",
+            "range",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "range": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "absolute"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "range": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "range"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "range": {
+                "type": "object"
+              },
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "range": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "publication_date",
+        "document_version",
+        "original_url",
+        "source_type",
+        "extracted_parameters",
+        "applicability",
+        "confidence_limitations",
+        "evidence_tier"
+      ],
+      "properties": {
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extracted_parameters": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applicability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence_limitations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_tier": {
+          "enum": [
+            "measured",
+            "published",
+            "derived",
+            "provisional",
+            null
+          ]
+        }
+      }
+    },
+    "frame_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_spec_ref",
+        "origin_lat_deg",
+        "origin_lon_deg",
+        "origin_height_m",
+        "axes",
+        "units",
+        "handedness",
+        "ground_plane_z",
+        "source_provenance"
+      ],
+      "properties": {
+        "coordinate_spec_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reference to the coordinate spec that defines the shared lat/lon -> local transform (real_world/world_format/coordinates/coordinate_spec.json). All consumers must use this one transform."
+        },
+        "origin_lat_deg": {
+          "type": "number",
+          "description": "Reference latitude of the local frame origin, degrees WGS84. Must match the coordinate spec origin."
+        },
+        "origin_lon_deg": {
+          "type": "number",
+          "description": "Reference longitude of the local frame origin, degrees WGS84. Must match the coordinate spec origin."
+        },
+        "origin_height_m": {
+          "type": "number",
+          "description": "Reference ellipsoid height of the local frame origin, metres. Local z = height - origin_height_m."
+        },
+        "axes": {
+          "type": "string",
+          "const": "+X forward, +Y robot-left, +Z up",
+          "description": "Axis orientation per DD-02; right-handed, ground plane at z = 0."
+        },
+        "units": {
+          "type": "string",
+          "const": "metres",
+          "description": "Linear units of the local frame (DD-02 SI units)."
+        },
+        "handedness": {
+          "type": "string",
+          "const": "right-handed"
+        },
+        "ground_plane_z": {
+          "type": "number",
+          "const": 0,
+          "description": "Ground plane height in local coordinates (DD-02)."
+        },
+        "source_provenance": {
+          "$ref": "#/$defs/source_provenance"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "terrain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elevation_model",
+        "surface_type",
+        "surface_friction",
+        "source_provenance"
+      ],
+      "properties": {
+        "elevation_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the elevation model; null when no terrain data is available (explicit null, not omitted)."
+        },
+        "elevation_min_m": {
+          "$ref": "#/$defs/measurement_block",
+          "description": "Minimum terrain elevation above the ellipsoid, metres."
+        },
+        "elevation_max_m": {
+          "$ref": "#/$defs/measurement_block",
+          "description": "Maximum terrain elevation above the ellipsoid, metres."
+        },
+        "surface_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "asphalt",
+            "concrete",
+            "grass",
+            "gravel",
+            "dirt",
+            "tile",
+            "other"
+          ]
+        },
+        "surface_friction": {
+          "$ref": "#/$defs/measurement_block",
+          "description": "Surface coefficient of friction (dimensionless, unit null) with uncertainty and provenance. Null = unknown, explicit."
+        },
+        "accuracy_m": {
+          "$ref": "#/$defs/uncertainty",
+          "description": "Terrain elevation accuracy/uncertainty, metres."
+        },
+        "source_provenance": {
+          "$ref": "#/$defs/source_provenance"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "pose_3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x_m",
+        "y_m",
+        "z_m",
+        "yaw_rad"
+      ],
+      "properties": {
+        "x_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Local X position, metres (+X forward / local east)."
+        },
+        "y_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Local Y position, metres (+Y robot-left / local north)."
+        },
+        "z_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Local Z position, metres (+Z up; ground plane at z = 0)."
+        },
+        "yaw_rad": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Yaw about +Z, radians."
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Provenance of the pose measurement."
+        },
+        "accuracy_m": {
+          "$ref": "#/$defs/uncertainty",
+          "description": "Pose accuracy/uncertainty, metres."
+        }
+      }
+    },
+    "geometry_base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "sphere",
+            "mesh"
+          ]
+        },
+        "size_m": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Box size [x, y, z] metres; null for non-box kinds."
+        },
+        "radius_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Radius, metres (cylinder/sphere)."
+        },
+        "length_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Length, metres (cylinder)."
+        },
+        "mesh_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Path to the mesh file; null for primitives."
+        },
+        "mesh_format": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Mesh file format (glb, obj, ...)."
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Provenance of the geometry data."
+        },
+        "simplification_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Note on how this geometry was simplified, if any."
+        }
+      }
+    },
+    "collision_geometry": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/geometry_base"
+        },
+        {
+          "properties": {
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "not": {
+                "pattern": "(?i)(3d\\s*tiles|photorealistic|google photorealistic)"
+              },
+              "description": "Source of the collision geometry. Google Photorealistic 3D Tiles is visualization-only and is prohibited as a source of physical/collision geometry."
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ]
+        }
+      ]
+    },
+    "visual_geometry": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/geometry_base"
+        },
+        {
+          "properties": {
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ]
+        }
+      ],
+      "description": "Visual geometry may be detailed (meshes, imagery). Google Photorealistic 3D Tiles is permitted here for visualization only, never for collision geometry."
+    },
+    "obstacle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "obstacle_id",
+        "type",
+        "pose",
+        "collision_geometry",
+        "visual_geometry",
+        "surface_friction",
+        "source_provenance"
+      ],
+      "properties": {
+        "obstacle_id": {
+          "type": "string",
+          "pattern": "^OBST-[A-Z]+-[A-Z0-9-]+$",
+          "description": "Obstacle identifier."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "building",
+            "vegetation",
+            "wall",
+            "fence",
+            "pole",
+            "vehicle",
+            "other"
+          ]
+        },
+        "pose": {
+          "$ref": "#/$defs/pose_3d"
+        },
+        "collision_geometry": {
+          "$ref": "#/$defs/collision_geometry",
+          "description": "Simplified geometry for physics/collision (MuJoCo, Isaac Lab)."
+        },
+        "visual_geometry": {
+          "$ref": "#/$defs/visual_geometry",
+          "description": "Detailed geometry for visualization only."
+        },
+        "surface_friction": {
+          "$ref": "#/$defs/measurement_block",
+          "description": "Obstacle surface coefficient of friction (dimensionless, unit null). Null = unknown, explicit."
+        },
+        "accuracy_m": {
+          "$ref": "#/$defs/uncertainty",
+          "description": "Obstacle geometry accuracy/uncertainty, metres."
+        },
+        "source_provenance": {
+          "$ref": "#/$defs/source_provenance"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

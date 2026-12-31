@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>K1 — Humanoid Robotics Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="shell-header">
+    <div class="brand">
+      <span class="brand-mark">K1</span>
+      <span class="brand-name">Humanoid Robotics Project</span>
+    </div>
+    <p class="shell-tagline">Two accepted mannequin viewers, one presentation shell.</p>
+  </header>
+
+  <main class="shell-main">
+    <section class="panel overview">
+      <h2>About K1</h2>
+      <p>
+        K1 (formerly ATLAS-01) is a humanoid robotics project: a digital engineering
+        prototype of a roughly 1.7 m, 47.30 kg humanoid with 25 actuated joints and a
+        free-floating root. The config is provisional and not physically validated;
+        the viewers below show the two accepted mannequin presentations only.
+      </p>
+      <h3>Completed capabilities</h3>
+      <ul>
+        <li>Accepted mannequin viewer — upright Y-up mannequin GLB with PBR materials, key/rim/ambient lighting, orbit controls, one-way status line.</li>
+        <li>Black-mannequin/graphite viewer — Z-up graphite humanoid GLB with per-vertex colour, matte vertex-colour material, orbit controls, one-way status line.</li>
+      </ul>
+      <h3>Planned capabilities</h3>
+      <ul>
+        <li>Standing balance and locomotion under torque-motor control (canonical model: 25 torque motors, no root translation/orientation actuators).</li>
+        <li>Grasp/manipulation with an end-effector frame (not present in the canonical model; listed as an open gap).</li>
+        <li>Hardware selection and physical validation (not claimed by this shell or the viewers).</li>
+      </ul>
+    </section>
+
+    <section class="panel viewers">
+      <h2>Viewers</h2>
+      <p>Each viewer opens independently in its own tab. No iframes; each viewer loads its own GLB from its own folder.</p>
+      <div class="viewer-grid">
+        <article class="viewer-card">
+          <h3>Accepted Mannequin Viewer</h3>
+          <p class="model-file">Model: <code>mannequin.glb</code></p>
+          <p class="viewer-desc">Upright Y-up mannequin (~1.80 m). PBR embedded materials (suit, shoe, ear, earcap, band). Normals derived from positions at load. Status line reports mesh count and height.</p>
+          <a class="viewer-link" href="mannequin/viewer/index.html">Open mannequin viewer &rarr;</a>
+        </article>
+        <article class="viewer-card">
+          <h3>Graphite (Black Mannequin) Viewer</h3>
+          <p class="model-file">Model: <code>K1_graphite_humanoid_v1.glb</code></p>
+          <p class="viewer-desc">Z-up graphite humanoid. Per-vertex colour (graphite body, darker visor/joints) on a shared matte material; figure turned -90&deg; about X to Y-up front-facing. Alpha trimmed from COLOR_0; normals derived from positions.</p>
+          <a class="viewer-link" href="black-mannequin/viewer/index.html">Open graphite viewer &rarr;</a>
+        </article>
+      </div>
+      <p class="viewer-note">
+        The two presentation models are deliberately distinct configurations — a
+        coloured PBR mannequin and a graphite vertex-colour shell — and are not
+        interchangeable engineering representations of the canonical robot.
+      </p>
+    </section>
+  </main>
+
+  <footer class="shell-footer">
+    <p>K1 presentation shell &middot; additive-only under <code>presentation/</code> and <code>docs/K1/</code>
+    &middot; no canonical engineering files touched.</p>
+  </footer>
+</body>
+</html>

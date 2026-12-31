@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mannequin</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0d10;
+      color: #e8eaed;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    /* 3D layer: full-viewport canvas that owns the model, camera and lights. */
+    #scene-container { position: fixed; inset: 0; }
+    #scene-container canvas { display: block; }
+    /* UI layer: static HTML overlay only. It never touches the scene; the 3D
+       layer reports back one-way through the status text, and
+       pointer-events:none keeps orbit/zoom gestures on the canvas. */
+    .ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px;
+    }
+    .ui h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .ui .hint {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #9aa3ad;
+    }
+    .ui #status {
+      margin: 0;
+      font-size: 13px;
+      color: #9aa3ad;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene-container"></div>
+
+  <!-- UI layer (HTML overlay) -->
+  <div class="ui">
+    <header>
+      <h1>Mannequin</h1>
+      <p class="hint">Drag to orbit &middot; Scroll to zoom</p>
+    </header>
+    <p id="status" role="status">Loading model&hellip;</p>
+  </div>
+
+  <script type="module">
+    // Layered separation, in this plain Three.js + HTML viewer's terms:
+    // - 3D layer (this script): Three.js alone owns the scene, camera,
+    //   controls, lights and model transform. One library per property
+    //   (Common Pitfalls), so no second animation library fights it.
+    // - UI layer (the overlay above): title, hint and a status line that
+    //   the 3D layer fills in once, after the load. No UI -> scene sync.
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const container = document.getElementById('scene-container');
+    const statusEl = document.getElementById('status');
+
+    // --- 3D layer: renderer / scene / camera / controls -------------------
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0d10);
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100,
+    );
+    camera.position.set(0, 1, 4);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    // --- 3D layer: lights ---------------------------------------------------
+    // Key light from camera-left/top (camera starts at +Z, so left is -X).
+    const keyLight = new THREE.DirectionalLight(0xffffff, 6);
+    keyLight.position.set(-3, 4, 3);
+    scene.add(keyLight);
+
+    // Rim light from behind, to separate the figure from the backdrop.
+    const rimLight = new THREE.DirectionalLight(0x9db8ff, 4);
+    rimLight.position.set(2.5, 2.5, -3);
+    scene.add(rimLight);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+
+    // --- 3D layer: model ----------------------------------------------------
+    new GLTFLoader().load(
+      '../mannequin.glb',
+      (gltf) => {
+        const model = gltf.scene;
+
+        // GLB is already Y-up (height along +Y, ~1.80 m tall). Apply NO
+        // rotation: rotating -90 degrees about X (as a Z-up model would need)
+        // would lay the figure down. Each mesh also carries its own embedded
+        // PBR material (suit, shoe, ear, earcap, band), so materials are kept
+        // as loaded -- never overridden with a shared material.
+        let meshCount = 0;
+        model.traverse((node) => {
+          if (!node.isMesh) return;
+          meshCount += 1;
+
+          // This GLB's primitives carry POSITION only (no COLOR_0, no NORMAL).
+          // With no normal attribute a lit material receives zero normals and
+          // renders black, so derive normals from positions at load where the
+          // normal attribute is missing. No colour-attribute handling.
+          if (!node.geometry.getAttribute('normal')) {
+            node.geometry.computeVertexNormals();
+          }
+        });
+
+        scene.add(model);
+        model.updateMatrixWorld(true);
+
+        // Frame the figure from its computed upright bounding box.
+        const box = new THREE.Box3().setFromObject(model);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const fitDistance =
+          (Math.max(size.x, size.y, size.z) /
+            (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2))) *
+          1.5;
+        camera.position
+          .copy(center)
+          .add(new THREE.Vector3(0.35, 0.15, 1).normalize().multiplyScalar(fitDistance));
+        controls.target.copy(center);
+        controls.update();
+
+        // UI layer: one-way status update from the 3D layer.
+        statusEl.textContent =
+          `Loaded ${meshCount} meshes \u00b7 ${size.y.toFixed(2)} m tall`;
+      },
+      undefined,
+      (error) => {
+        statusEl.textContent = `Failed to load model: ${error.message}`;
+      },
+    );
+
+    // --- 3D layer: render loop / resize -------------------------------------
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

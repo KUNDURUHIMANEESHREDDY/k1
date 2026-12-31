@@ -1,0 +1,155 @@
+{
+  "passed": true,
+  "fallen": false,
+  "fall_definition": {
+    "max_tilt_deg": 45.0,
+    "min_pelvis_z_m": 0.4
+  },
+  "clip_csv": "C:\\Users\\himan\\Downloads\\robs\\presentation\\black-mannequin\\exports\\joint_dump.csv",
+  "clip_sequence": [
+    "Anim_Idle",
+    "Anim_Wave"
+  ],
+  "segment_duration_s": 4.0,
+  "seconds": 8.0,
+  "timestep_s": 0.002,
+  "steps_planned": 4000,
+  "steps_completed": 4000,
+  "pelvis_z_min_m": 0.8996444451791973,
+  "pelvis_z_max_m": 0.9,
+  "pelvis_z_mean_m": 0.899758701764319,
+  "max_tilt_deg": 1.5849383106048414,
+  "both_feet_contact_fraction": 1.0,
+  "foot_contact_fraction": {
+    "right": 1.0,
+    "left": 1.0
+  },
+  "max_right_shoulder_pitch_rad": 1.207156010367116,
+  "max_right_shoulder_pitch_deg": 69.1649446078864,
+  "min_right_shoulder_pitch_rad": -0.03158282314714602,
+  "max_right_elbow_pitch_rad": 0.8592375512035163,
+  "max_right_elbow_pitch_deg": 49.23068528311745,
+  "neck_yaw_range_rad": [
+    -0.17471201828898034,
+    0.0006485276550543027
+  ],
+  "max_abs_hip_pitch_rad": 0.010512777110873943,
+  "overlay_joints": [
+    "waist_yaw",
+    "neck_yaw",
+    "neck_pitch",
+    "right_shoulder_pitch",
+    "right_shoulder_roll",
+    "right_shoulder_yaw",
+    "right_elbow_pitch",
+    "right_wrist_roll",
+    "left_shoulder_pitch",
+    "left_shoulder_roll",
+    "left_shoulder_yaw",
+    "left_elbow_pitch",
+    "left_wrist_roll"
+  ],
+  "axis_sign_table": {
+    "left_ankle_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "left_ankle_roll": {
+      "axis": 2,
+      "sign": -1
+    },
+    "left_elbow_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "left_hip_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "left_hip_roll": {
+      "axis": 2,
+      "sign": -1
+    },
+    "left_hip_yaw": {
+      "axis": 1,
+      "sign": -1
+    },
+    "left_knee_pitch": {
+      "axis": 0,
+      "sign": 1
+    },
+    "left_shoulder_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "left_shoulder_roll": {
+      "axis": 2,
+      "sign": -1
+    },
+    "left_shoulder_yaw": {
+      "axis": 1,
+      "sign": -1
+    },
+    "left_wrist_roll": {
+      "axis": 1,
+      "sign": -1
+    },
+    "neck_pitch": {
+      "axis": 0,
+      "sign": 1
+    },
+    "neck_yaw": {
+      "axis": 1,
+      "sign": 1
+    },
+    "right_ankle_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "right_ankle_roll": {
+      "axis": 2,
+      "sign": 1
+    },
+    "right_elbow_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "right_hip_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "right_hip_roll": {
+      "axis": 2,
+      "sign": 1
+    },
+    "right_hip_yaw": {
+      "axis": 1,
+      "sign": 1
+    },
+    "right_knee_pitch": {
+      "axis": 0,
+      "sign": 1
+    },
+    "right_shoulder_pitch": {
+      "axis": 0,
+      "sign": -1
+    },
+    "right_shoulder_roll": {
+      "axis": 2,
+      "sign": 1
+    },
+    "right_shoulder_yaw": {
+      "axis": 1,
+      "sign": 1
+    },
+    "right_wrist_roll": {
+      "axis": 1,
+      "sign": 1
+    },
+    "waist_yaw": {
+      "axis": 1,
+      "sign": 1
+    }
+  },
+  "wall_time_s": 0.6876461000065319
+}

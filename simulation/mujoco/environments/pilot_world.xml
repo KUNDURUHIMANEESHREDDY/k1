@@ -1,0 +1,30 @@
+<mujoco model="pilot_world">
+  <!-- K1 Hyderabad pilot world.
+  Assembles the canonical atlas01 robot (read-only, generated from
+  requirements/atlas01_config.json) with pilot terrain/collision geoms in the
+  local metric frame. Additive scene assembly only: atlas01.xml is included by
+  reference and never edited.
+
+  Frame (DD-02 / reference_manifest.json): metres, right-handed, +X forward,
+  +Y robot-left, +Z up, ground plane at z = 0. The K1 pelvis is placed at the
+  world origin at hip height (0.90 m); the feet rest on the floor (z = 0).
+
+  coordinate_transform.py (Task 3) is the single shared lat/lon -> local
+  metric transform: forward_transform(17.385, 78.4867, 515) == (0, 0, 0).
+  Google Photorealistic 3D Tiles is not used as physical/collision geometry
+  (reference_manifest.json restriction). -->
+  <include file="../atlas01.xml"/>
+  <worldbody>
+    <!-- Pilot terrain / collision geoms (Task 5/6 outputs, local metric
+         frame). x/y are taken from the Task 5 terrain mesh
+         (real_world/reconstruction/terrain/terrain_mesh.json); each box rests
+         on the floor (z = 0) outside the K1 footprint so they do not perturb
+         the origin placement. contype=1/conaffinity=1 lets them contact the
+         robot while robot self-collision stays disabled (DD-14: robot
+         collision geoms contype=2/conaffinity=1; floor contype=1). -->
+    <geom name="pilot_terrain_collision_01" type="box" size="1 1 0.5" pos="-3.0332 4.8674 0.25" rgba="0.55 0.60 0.50 1" contype="1" conaffinity="1"/>
+    <geom name="pilot_terrain_collision_02" type="box" size="1 1 0.5" pos="69.9120 4.8674 0.25" rgba="0.55 0.60 0.50 1" contype="1" conaffinity="1"/>
+    <geom name="pilot_terrain_collision_03" type="box" size="1 1 0.5" pos="-3.0332 -68.0780 0.25" rgba="0.55 0.60 0.50 1" contype="1" conaffinity="1"/>
+    <geom name="pilot_terrain_collision_04" type="box" size="1 1 0.5" pos="-75.9785 4.8674 0.25" rgba="0.55 0.60 0.50 1" contype="1" conaffinity="1"/>
+  </worldbody>
+</mujoco>

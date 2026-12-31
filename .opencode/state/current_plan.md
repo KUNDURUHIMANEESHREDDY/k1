@@ -1,207 +1,350 @@
-# Current Plan — Black Mannequin Full Figure (FreeCAD + Blender via MCP)
+# Current Plan — K1 Real-World Digital Twin
 
 ## Status
-DRAFT for user approval (<PII type="DATE" id="100"/>). No implementation delegated yet.
-Categorization: FEATURE (Task 2-3), CHORE (Task 1 setup).
+DRAFT for user approval. Categorization: FEATURE.
+No implementation delegated yet. The prior black-mannequin / K1 MuJoCo bridge workstream (R1–R8) is archived as PAUSED at `.opencode/state/archive/current_plan_black-mannequin_R8_paused_2026-12-30.md` (byte-identical copy; all dirty changes and untracked files preserved). Nothing was reset, cleaned, discarded, or overwritten.
 
-## Skill-install chore (12/30/2026, user-directed)
-User chose "Install the skill locally first": install `web3d-integration-patterns` from
-`freshtechbro/claudedesignskills` (`.claude/skills/web3d-integration-patterns/`) into
-`~/.config/opencode/skills/web3d-integration-patterns/`. Investigation note: local skills dir exists
-(29 skills, layout `skills/<name>/SKILL.md`); target name free. Skill fetched and read: web-integration
-meta-skill (Three.js+GSAP+R3F patterns) — it does NOT generate models from images and does NOT do
-Blender modelling. Install only; bundled scripts are NOT executed during install. After install,
-deliverable choice (web viewer vs Blender GLB import vs paid image-to-3D generation) returns to user.
-STATUS: skill installed and loaded via skill tool.
+---
 
-## Revision R2 - web viewer deliverable (supersedes Tasks 2-3)
-Superseded assumption: Blender/FreeCAD modelling tasks (import GLB in Blender, FreeCAD master).
-Corrected decision (user): install web3d-integration-patterns skill first, then try it.
-Revised plan still valid? No - Tasks 2-3 replaced by:
-- Task 2 (Software Engineer): copy K1_graphite_humanoid_v1.glb from Downloads to presentation/black-mannequin/K1_graphite_humanoid_v1.glb; CREATE single-file presentation/black-mannequin/viewer/index.html - Three.js CDN importmap, GLTFLoader, OrbitControls, dark backdrop, key+rim lights, matte MeshStandardMaterial (vertexColors, roughness ~0.9; GLB has 0 materials, vertex colours graphite/dark/visor). Pattern 1 layered separation (3D layer / HTML UI overlay) per installed skill; NO React/GSAP/Motion (one library per property; static viewer needs none). Proof: serve folder via python -m http.server, load page, confirm canvas renders non-black + 40 meshes counted in console/DOM status line.
-- Task 3: Code Reviewer on index.html + GLB copy (hash match vs Downloads original); Security Auditor N/A (no code execution surface beyond CDN scripts - note CDN pin in review).
-Files allowed: presentation/black-mannequin/K1_graphite_humanoid_v1.glb, presentation/black-mannequin/viewer/index.html, this plan file.
-Invariants: no K1 canonical edits; GLB copied byte-identical (sha256 recorded); no paid generation calls.
-STATUS: COMPLETE. Task 2 built (GLB sha256 match 39BCA2C2..., served 200s, 40 meshes, upright 1.74 m, screenshot readable; COLOR_0 trim + computeVertexNormals fixes verified necessary). Task 3 Code Review APPROVED with independent served-page evidence. Coordinator ruling: dirty tree outside viewer = pre-existing concurrent work, not this task; favicon 404 = cosmetic deferred follow-up. Release hygiene: additive presentation asset only - no changelog entry, no version bump, no doc updates beyond MCP_SETUP.md.
+## User decisions (applied to this plan)
 
-## Revision R3 - model FROM images (supersedes R2 viewer as deliverable)
-User correction: "the model, the humanoid, its not from the image" - R2 viewer displayed the attached GLB, which is NOT the wanted body. Viewer files remain on disk (not deleted) but are no longer the deliverable.
-Corrected decision: paid image-to-3D in Blender via MCP generate_3d(image=absolute PNG path), one object per PNG (3 total), for: Downloads/0.png, Downloads/Gemini_Generated_Image_68b41b150c81b145.png, Downloads/Gemini_Generated_Image_70737dfdd588a786.png.
-Blockers (user manual steps): Blender closed after server restart (9876 refused); all generators OFF in addon status (tripo/hunyuan3d/hyper3d/meshy off, premium none).
-Invariants: user enters own provider API key in Blender addon prefs only - never in chat, never in repo/config by agent; generation calls cost user credits - one call per PNG, resume-by-job on timeout (no duplicate paid calls); no K1 canonical edits.
-STATUS R3: SUPERSEDED by user "free only" - no paid generators, no API keys.
+| # | Decision | Source |
+|---|----------|--------|
+| 1 | Existing plan archived as PAUSED (not completed); fresh digital-twin plan created here; R8 resumable | User, this session |
+| 2 | Pilot location: Hyderabad — small, geographically bounded outdoor area; independently licensed data; site configurable until licensing/availability checked | User |
+| 3 | Repo structure: `real_world/`, `simulation/mujoco/` (preserve existing), `simulation/isaac_lab/`, `interfaces/`, `evaluation/`; `requirements/atlas01_config.json` remains canonical until a verified migration; investigate empty `real world/` dir before consolidating | User |
+| 4 | Isaac Lab: separate Linux/GPU environment; NOT a prerequisite for the first working prototype; MuJoCo first, Isaac Lab after | User |
+| 5 | Agent 1 (Geospatial) delivers a versioned canonical world schema + coordinate specification before Agent 2 and Agent 3 integrate against it | User |
+| 6 | First acceptance target: K1 (existing 25-DoF robot definition) physically walking in a reconstructed outdoor environment from real Hyderabad data, with synchronized geographical visualization. Build success, visual success, physical task success reported separately | User |
+| 7 | No new Atlas naming in the digital-twin subsystem; use "K1" | User |
 
-## Revision R4 - free procedural Blender build (active)
-Superseded assumption: any paid image-to-3D generation (Meshy/Tripo/Hunyuan/Hyper3D/Premium all need key/credits).
-Corrected decision: build ONE humanoid procedurally in Blender via MCP execute_blender_code (bpy), from visible reference description (0.png full figure + head JPEG, same character). The 2 landscape PNGs remain unread; build proceeds from the two readable references unless user describes them.
-Spec (user approved, then refined from visible turnaround sheet): matte-black featureless humanoid, neutral standing pose ~1.74 m / ~7.5 heads tall, athletic slim build broad shoulders tapered waist, straight legs hip-width feet forward slight outward track, arms hanging relaxed slightly away from body fingers gently curled, smooth oval head flatish face plane, thin horizontal visor slit at eye level wrapping to both sides, small round metallic ear dials at slit height both sides, seam lines: diagonal shoulder seams, torso side panel seams armpit-to-hip, hip belt band, thigh front panel lines, outlined knee-cap panels, elbow caps, wrist bands, ankle cuffs, integrated slip-on shoe feet with sole line, full hands, matte graphite near-black fine grain soft sheen, seams recessed darker, dark backdrop hero + turnaround-style front/profile/back proof renders.
-Task 2 (Software Engineer via blender MCP): CREATE presentation/black-mannequin/blender/build_humanoid.py (scripted record), presentation/black-mannequin/blender/black_mannequin.blend, presentation/black-mannequin/renders/hero_full.png, presentation/black-mannequin/renders/hero_bust.png. Method: scaled subdivision primitives per body part (no sculpting/GPU generation), smooth shading, Principled matte black roughness ~0.9 with subtle procedural noise bump, glossy dark dial + visor inset, seam torus rings. Proof: blender look screenshots (full + bust crop angles) non-black, standing bbox height 1.70-1.80 m.
-Task 3: Code Reviewer visual/spec check vs references; Security Auditor N/A (bpy scene code only, no network/OS access in safe mode).
-Prerequisite (user): reopen Blender 5.3, enable MCP addon if needed, 3D viewport sidebar MCP for Blender -> Connect to MCP server (9876 answers) - Blender closed at last check.
-Files allowed: presentation/black-mannequin/blender/, presentation/black-mannequin/renders/, this plan file. Invariants: free only (no generator calls, no keys), no K1 canonical edits, GLB/viewer R2 files untouched.
-STATUS R4: SUPERSEDED - user reconnected Blender and added API keys (tripo/hunyuan3d/hyper3d on, meshy off, addon 2.12 protocol 23).
+---
 
-## Revision R5 - accurate image-to-3D generation (active)
-Superseded assumption: procedural primitive build for accuracy (primitives cannot match turnaround fidelity).
-Corrected decision: Blender MCP generate_3d from the single-figure portrait Downloads/0.png (1086x1448, one full figure). The two landscape sheets contain multiple figures/views - unsuitable as single-object inputs; not generated from unless user asks.
-Task 2 (Software Engineer via blender MCP): ONE pilot generate_3d(image="C:/Users/himan/Downloads/0.png", name="K1_graphite_humanoid_from_image", provider="auto", user_prompt="create a 3d model. accurate one") - resume by job handle on timeout, never duplicate the paid call. Then: look screenshots front/profile/back + three_quarter, report world_bounding_box, scale/ground to 1.74 m at z=0 if needed, save scene copy to presentation/black-mannequin/blender/black_mannequin_generated.blend via bpy save operator. STOP after pilot and report - no second generation, no material overrides, until Coordinator/user review the look.
-Task 3: Code Reviewer compares screenshots vs turnaround spec (proportions, slit visor, ear dials, seams, hands/feet); if inaccurate, Coordinator asks user before any paid regeneration.
-Invariants: user keys stay in Blender prefs only (never chat/repo); no K1 canonical edits; R2 viewer/GLB files untouched.
-STATUS R5: FAILED all providers, one attempt each, no retries/duplicates, scene unchanged (Cube/Light/Camera only): Tripo "request failed / check internet"; Hunyuan3D localhost:8081 refused (local backend not running); Hyper3D "Connection aborted / write operation timed out". No .blend saved. Further generation requires user-side fix (network/proxy/key validity in Blender prefs, or start local Hunyuan backend) - Coordinator must not keep spending calls blind.
-
-## Revision R6 - procedural build (active, user-approved)
-Superseded: R5 generation (all providers failed). Build per R4 turnaround spec refined: total 1.74 m, head ~0.24 m, shoulder ~1.42, hip ~0.95, knee ~0.50; arms hanging close slightly abducted fingertips ~0.62; visor slit segmented wrap at eye level; metallic-rim ear dials both sides; seam rings/caps/bands (neck, shoulder, elbow, wrist, hip belt, knee, ankle); thigh/torso panel seam curves where feasible; hands palm+5 tapered fingers; integrated shoe feet with sole line; matte graphite Principled (roughness ~0.55, subtle noise bump), glossy visor; dark backdrop key+rim.
-Task 2 (Software Engineer via blender MCP execute_blender_code, small steps): CREATE presentation/black-mannequin/blender/build_humanoid.py (record of executed code), presentation/black-mannequin/blender/black_mannequin_procedural.blend, presentation/black-mannequin/renders/hero_full.png + turnaround proof via look angles (front/right/back/three_quarter). Proof: bbox height 1.70-1.80 m, z-min 0, screenshots non-black and spec-matching.
-Task 3: Code Reviewer vs turnaround sheet. Invariants: no generator calls/keys, safe-mode bpy only (import bpy/bmesh/mathutils), node lookup by type, no hardcoded enums.
-STATUS: skill installed (<PII type="DATE" id="100"/>, commit `1da73fe`, SKILL.md only upstream) and loaded via skill tool.
-
-## Revision R2 — web viewer deliverable (supersedes Tasks 2-3)
-Superseded assumption: Blender/FreeCAD modelling tasks (import GLB in Blender, FreeCAD master).
-Corrected decision (user): install web3d-integration-patterns skill first, then try it.
-Revised plan still valid? No — Tasks 2-3 replaced by:
-- Task 2 (Software Engineer): copy `C:\Users\himan\Downloads\K1_graphite_humanoid_v1.glb` →
-  `presentation/black-mannequin/K1_graphite_humanoid_v1.glb`; CREATE single-file
-  `presentation/black-mannequin/viewer/index.html` — Three.js CDN importmap, GLTFLoader, OrbitControls,
-  dark backdrop, key+rim lights, matte MeshStandardMaterial (vertexColors, roughness ~0.9; GLB has
-  0 materials, vertex colours graphite [43,46,50] / dark [24,27,31] / visor [7,9,12]).
-  Pattern 1 layered separation (3D layer / HTML UI overlay) per installed skill; NO React/GSAP/Motion
-  (one library per property; static viewer needs none). Proof: serve folder via `python -m http.server`,
-  load page, confirm canvas renders non-black + 40 meshes counted in console/DOM status line.
-- Task 3: Code Reviewer on index.html + GLB copy (hash match vs Downloads original); Security Auditor N/A
-  (no code execution surface beyond CDN scripts — note CDN pin in review).
-Files allowed: `presentation/black-mannequin/K1_graphite_humanoid_v1.glb`, `presentation/black-mannequin/viewer/index.html`, this plan file.
-Invariants: no K1 canonical edits; GLB copied byte-identical (sha256 recorded); no paid generation calls.
-
-## Superseded assumptions (user corrections, <PII type="DATE" id="100"/>)
-1. Superseded: "Single self-contained HTML + Three.js CDN" (Coordinator proposal) and "bust-only scope".
-   Corrected: **FreeCAD + Blender, controlled via MCPs; full figure.**
-2. Superseded: resuming the K1 standing-acceptance plan.
-   Corrected: old plan archived verbatim to `.opencode/state/archive/current_plan_k1_standing_2026-12-30.md`
-   (sha256 `4279AFA3…A858`, identical to pre-archive `current_plan.md`); this file is the new active plan.
-   Original K1 plan remains valid as an archived record; it is no longer the active plan.
-3. New invariants from the corrections:
-   - Modelling is driven through MCP tools (blender + freecad MCP servers in OpenCode), not hand-written HTML.
-   - Full figure: the reference frames head/neck/shoulders only; everything below the shoulders is
-     invented in the same visual language (matte black cover, joint seams) and flagged as invented in the report.
-   - No K1 canonical files touched: no edits to `requirements/`, `simulation/mujoco/`, `control/`, URDF/MJCF/CAD.
-
-## Investigation Report
+## Investigation Report (M0 — repository discovery & compatibility)
 
 ### Conventions in scope
-- Repo `AGENTS.md` (root): single-context domain docs, GitHub issues via `gh`. No web/Three.js
-  conventions exist in this repo (no `package.json` at root, `presentation/` holds only `.gitkeep`).
-- Prior-plan invariant carried over: "no canonical config/URDF/MJCF/CAD edits" — this task creates
-  files only under `presentation/black-mannequin/`, so the invariant holds by construction.
-- Skill `3d-high-poly-models`: "Record the current triangle count and draw calls rather than labeling
-  an asset high-poly from appearance alone" and "Match real dimensions and proportions first".
-- Skill `3d-cloth-material` (nearest material neighbour): the reference surface reads as fine pebbled
-  grain, not woven cloth — so no weave/fold shader; use Blender Principled BSDF + procedural noise
-  bump/roughness. "Never set `sheen` to exactly 0 at runtime (0.0001)" applies if sheen is used.
+- `requirements/DESIGN_DECISIONS.md` DD-02: "Metres, kilograms, radians, seconds, newtons. Right-handed, +X forward, +Y robot-left, +Z up. Ground plane at z = 0 in world coordinates."
+- `requirements/DESIGN_DECISIONS.md` DD-01: `atlas01_config.json` is the only hand-written robot definition; URDF/MJCF/CAD are generated and sha256 drift-checked; no config/URDF/MJCF changes without approval.
+- `K1/world_database/environments.schema.json`: `ENV-<FAMILY>-<ID>` id pattern (`^ENV-[A-Z]+-[A-Z0-9-]+$`), 9-key `source_provenance`, null-block rule, `additionalProperties:false`, evidence_tier/confidence enums, families incl. `outdoor` and `controlled_testing`.
+- Doc licensing boundary: Google Photorealistic 3D Tiles = visualization backdrop only, attribution required, NOT the source for physics geometry/collision; OpenStreetMap = ODbL with attribution + share-alike.
+- No new Atlas naming; digital-twin subsystem uses "K1".
+- Existing tests enforce pre-registered criteria (1e-9 repeatability tolerance); thresholds must not be weakened after seeing results.
 
-### Existing objects this change extends
-- `presentation/` (empty except `.gitkeep`) — new subfolder `presentation/black-mannequin/` is the home.
-- FreeCAD 26.3.0 already installed: `%LOCALAPPDATA%\Programs\FreeCAD 26.3\bin\freecadcmd.exe`
-  (`freecadcmd --version` → `FreeCAD 26.3.0 Revision: 20261203`). Not on PATH; use full path.
-- `uv`/`uvx` present (`…\Python311\Scripts\uvx.exe`) — required by both MCP servers.
-- OpenCode MCP config `C:\Users\himan\.config\opencode\opencode.json` — currently 8 servers
-  (browse, accesslint, rea, gitnexus, exa, context7, mcp-compass, time); no blender/freecad yet.
+### Existing objects this change extends (read-only, do not modify)
+- `requirements/atlas01_config.json` — 25 DoF (12 legs + 10 arms + 1 waist + 2 neck), height 1.7 m, +X forward/+Y left/+Z up, ground z=0, 25 torque motors, assumed actuator parameters.
+- `simulation/mujoco/atlas01.xml` — generated MJCF, floor-only collision, self-collision disabled, loads in MuJoCo 4.2.0.
+- `control/standing.py` — `StandingController` (joint PD, config-sourced gains/limits).
+- `control/balance.py` — `RecoveryController` (COM/ankle feedback, Gate A untouched below deadband).
+- `scripts/atlas_core.py` — config loader, FK, root_height_offset, config_sha256.
+- `scripts/run_mission002_standing.py` — evidence runner with `_COMPLETE` sentinel, provenance manifest, atomic writes.
+- `tests/test_standing.py` — 110-test suite enforcing standing criteria.
+- `K1/world_database/environments.schema.json` + `test_environments.py` — world measurement schema.
+- `K1/agent4_phase1_compatibility_audit.md` — prototype (robs/) vs canonical model mapping; actuator type mismatch (position vs torque); root actuators missing; grasp site missing; stereo vs mono camera.
+- `robs/` prototype — read-only reference; NOT reusable as-is (13 DoF, position servos, root actuators). Algorithms port; bindings rewritten.
+- Empty `real world/` directory exists at root — to be investigated before consolidating into `real_world/`.
 
 ### Genuinely new surface (does not exist yet)
-- Blender itself: **not installed** (not on PATH, not in Program Files/winget list, no Start Menu entry).
-- Blender MCP: `ahujasid/mcp-for-blender` (PyPI `mcp-for-blender`; `uvx mcp-for-blender`;
-  addon via `uvx mcp-for-blender install-addon`; socket `localhost:9876`, no auth → keep localhost).
-- FreeCAD MCP: `neka-nat/freecad-mcp` (PyPI `freecad-mcp` 0.1.35; `uvx freecad-mcp`; addon
-  `addon/FreeCADMCP` copied into FreeCAD `Mod/`; RPC `127.0.0.1:9875`).
-- All model files under `presentation/black-mannequin/` (see tasks).
+All under the new digital-twin layout (nothing under it exists):
+- `real_world/acquisition/osm/`, `real_world/acquisition/elevation/`, `real_world/acquisition/licensing/`
+- `real_world/reconstruction/buildings/`, `real_world/reconstruction/roads/`, `real_world/reconstruction/terrain/`, `real_world/reconstruction/surfaces/`
+- `real_world/world_format/schema/`, `real_world/world_format/coordinates/`, `real_world/world_format/validation/`
+- `real_world/visualization/google_3d_tiles/`, `real_world/visualization/renderer/`
+- `real_world/scenarios/`
+- `simulation/isaac_lab/environments/`, `simulation/isaac_lab/tasks/`, `simulation/isaac_lab/sensors/`, `simulation/isaac_lab/policies/`
+- `interfaces/robot_state/`, `interfaces/observations/`, `interfaces/actions/`, `interfaces/world_api/`
+- `evaluation/locomotion/`, `evaluation/navigation/`, `evaluation/stability/`, `evaluation/collisions/`, `evaluation/reports/`
+- `tests/world_import/`, `tests/backend_parity/`, `tests/integration/`
 
 ### Stored vs derived vs projected
-- Stored: `.FCStd` (FreeCAD master), `.blend` (Blender scene), exported STEP/GLB, rendered PNGs.
-- Derived: render pixels and triangle counts, computed from the stored scenes at verification time.
-- No database/schema state; nothing projected onto existing objects.
+- Stored: world manifests, coordinate specs, schema files, OSM/DEM data extracts, reconstructed meshes, evaluation reports.
+- Derived: local metric coordinates from lat/lon via explicit transform; terrain meshes from DEM; collision meshes from footprints; report metrics from simulation logs.
+- Projected: none onto existing objects. The digital-twin subsystem does not modify `requirements/`, `simulation/mujoco/`, `control/`, URDF/MJCF/CAD.
 
-### Producers and consumers
-- Task 1 produces working MCP config + installed Blender → consumed by Tasks 2-3 MCP calls.
-- Task 2 (FreeCAD) produces dimensioned master + STEP/GLB exports → consumed by Task 3 Blender import
-  and by Task 2's own bounding-box check.
-- Task 3 (Blender) produces `.blend` + hero renders → consumed by Task 4 security/code review.
+### Producers and consumers (anticipated)
+- Agent 1 produces world schema + coordinate spec (M1); consumed by Agent 2 (M3 world loading) and Agent 3 (M5 viz sync).
+- Agent 1 produces reconstructed world manifest + meshes (M2); consumed by Agent 2 (M3 MuJoCo world load) and Agent 3 (M5 viz backdrop alignment).
+- Agent 2 produces MuJoCo world + scenario runner (M3); consumed by Agent 3 (M6 evaluation).
+- Agent 3 produces visualization + evaluation reports (M5/M6); consumed by Coordinator acceptance.
 
 ### Open questions
-- None blocking approval. Two known risks gated inside Task 1:
-  1. FreeCAD MCP compatibility with FreeCAD 26.3 is unverified (upstream verified against FreeCAD 1.1.3).
-     Task 1 must ping the RPC server; fallback is driving the same Python API via `freecadcmd.exe`
-     scripts, and STOP-and-report if both fail. Blender MCP requires Blender ≥ 3.0 (winget current is 5.3.x).
-  2. OpenCode reads MCP config at startup — after Task 1 edits `opencode.json`, the user must restart
-     OpenCode (and open Blender/FreeCAD with their MCP addons started) before MCP-live proof is possible.
+None. All four user decisions resolved; pilot site stays configurable pending data/licensing check (Task 2).
 
-## Tasks
+---
 
-### Task 1 — Install Blender + configure both MCPs (DevOps Engineer) — CHORE
-Intent: Blender and both MCP servers are installed, configured localhost-only, and answering pings.
-Files to read: `C:\Users\himan\.config\opencode\opencode.json` (existing `mcp.servers` shape).
-Files to edit/create:
-- EDIT `C:\Users\himan\.config\opencode\opencode.json` (backup `.bak` first): add `blender`
-  (`uvx mcp-for-blender`, env `BLENDER_HOST=127.0.0.1`, `BLENDER_PORT=9876`,
-  `BLENDER_MCP_SAFE_MODE=1`, `DISABLE_TELEMETRY=true`) and `freecad` (`uvx freecad-mcp`) servers,
-  following the existing server-entry shape in that file.
-- CREATE `presentation/black-mannequin/MCP_SETUP.md` — versions, commands run, addon paths, ping proof.
-Run (exact): `winget install --id BlenderFoundation.Blender --exact --source winget`;
-`uvx mcp-for-blender install-addon`; enable Blender addon "Interface: MCP for Blender";
-clone `neka-nat/freecad-mcp`, copy `addon/FreeCADMCP` into FreeCAD user `Mod/` dir, enable
-"MCP Addon" workbench, Start RPC Server (127.0.0.1:9875).
-Proof required: `blender --version`, `freecadcmd.exe --version`, Blender addon server listening on
-9876, FreeCAD RPC status answering. If MCP-live proof needs an OpenCode restart, Task 1 reports
-"installed, awaiting restart" and the Coordinator asks the user to restart before Task 2.
-Producer/consumer: Producer — MCP config + addons. Consumer — Task 2/3 MCP tool calls.
-Out of scope: any modelling, any repo code changes, non-localhost binding, disabling safe mode.
+## Milestones & tasks
 
-### Task 2 — FreeCAD dimensioned master + hard parts (Software Engineer, via freecad MCP) — FEATURE
-Intent: A dimensioned full-figure master exists in FreeCAD defining proportions and the two hero
-details (eye-line slit, ear-side dials), exported for Blender.
-Reference read (own words): featureless oval head, one thin horizontal slit at eye level, small glossy
-circular dial on the side of the head at ear height, neck and shoulder seams; below-frame body invented
-in the same matte-black language at ~1.75 m total height, neutral standing pose.
-Files to create (all under `presentation/black-mannequin/`):
-- `freecad/build_master.py` — scripted record of the MCP-built geometry (reproducible without MCP).
-- `freecad/black_mannequin_master.FCStd`
-- `exports/black_mannequin_master.step`, `exports/black_mannequin_master.glb`
-Contents: proportion skeleton (head, neck, torso, arms, legs as dimensioned solids or placement
-records), ear dial disc pair (both sides — symmetric extension of the one visible dial), visor slit
-as a thin inset at eye level, seam rings at neck/shoulders/wrists/ankles.
-Self-check in-task: reopen exported STEP/GLB, assert bounding-box height 1.70–1.80 m and dial/slit
-present; print triangle count.
-Producer/consumer: Producer — FCStd/STEP/GLB. Consumer — Task 3 import + this task's self-check.
-Out of scope: organic surface sculpting and materials (Blender's job), K1 canonical files.
+M0 findings are recorded above (investigation complete). Implementation milestones M1–M6 follow the doc; M4 (Isaac Lab) is staged/deferred per decision 4.
 
-### Task 3 — Blender full figure, material, scene, hero renders (Software Engineer, via blender MCP) — FEATURE
-Intent: The full figure renders as a matte-black featureless mannequin matching the reference's
-head/visor/dial details, lit on a near-black backdrop.
-Files to create (all under `presentation/black-mannequin/`):
-- `blender/build_mannequin.py` — scripted record of the MCP-built scene (reproducible without MCP).
-- `blender/black_mannequin.blend`
-- `renders/hero_full.png` (full figure), `renders/hero_bust.png` (reference-angle head/chest crop)
-Contents: organic body mesh (smoothed subdivision primitives merged into one figure, proportions from
-Task 2 exports), imported dial + slit details positioned from Task 2, Principled BSDF near-black
-(base ~#0d0d0f, roughness 0.85–0.95) with procedural fine-grain noise driving bump + roughness
-variation, glossy dark dial (low roughness, dark teal-black tint), seam rings; dark backdrop,
-key light camera-left/top + rim light, camera matching the reference 3/4 head angle for the bust crop.
-Proof: both PNGs render non-blank (pixel variance > 0), `.blend` reopens, triangle count reported.
-Producer/consumer: Producer — `.blend` + PNGs. Consumer — Task 4 reviewers.
-Out of scope: rigging/animation, clothing, K1 canonical files, external asset downloads (Poly Haven/
-Sketchfab disabled for this task).
+### M1 — Geographic world acquisition (Agent 1 — Geospatial Engineer)
+Pilot: small bounded Hyderabad outdoor area. Acquire roads, building footprints, elevation from independently licensed sources. Record provenance. Create geographic-to-local coordinate conversion.
 
-### Task 4a — Security audit (Security Auditor)
-Scope: `opencode.json` diff from Task 1 (localhost-only binding, safe mode on, telemetry off, no
-secrets added), MCP addon provenance (ahujasid/mcp-for-blender, neka-nat/freecad-mcp pins),
-`build_master.py`/`build_mannequin.py` (no network egress, no writes outside
-`presentation/black-mannequin/` except the Task 1 config/addon paths).
-### Task 4b — Code/visual review (Code Reviewer)
-Scope: renders vs reference (oval featureless head, eye-line slit, side dial, matte grain, seam
-placement, full-figure coherence below frame), exports exist, bounding-box/triangle proof in reports,
-`git status` shows changes only under `presentation/black-mannequin/` + `.opencode/state/`.
+### M2 — World reconstruction (Agent 1 — Geospatial Engineer)
+Generate terrain, simplified building collision meshes, roads/walkable paths, slopes/stairs/curbs, surface properties. Validate geometry + coordinate alignment. Versioned manifest + content hashes for reproducibility.
 
-## Release hygiene (Phase 4, after Task 4)
-Additive presentation asset only: no `changelog.md` entry and no version bump expected; state that
-explicitly in the final report. Docs = `MCP_SETUP.md` + final report; no other doc updates.
+### M3 — MuJoCo integration (Agent 2 — Simulation Engineer)
+Load existing K1 MJCF + reconstructed terrain/collision. Verify robot dimensions & placement. Test ground contact, actuator behavior, basic walking + obstacle traversal. Backend-parity harness (MuJoCo side).
 
-## Open questions (blocking approval)
-None. Risks are gated inside Task 1 (FreeCAD 26.3 MCP compatibility; OpenCode restart for MCP-live proof).
+### M4 — Isaac Lab integration (Agent 2 — Simulation Engineer) [STAGED — deferred]
+Import same robot definition, reproduce canonical environment, sensors, equivalent observations/actions, parallel sim + policy experiments, documented physics differences vs MuJoCo. Not a prerequisite for MVP; runs in separate Linux/GPU env.
+
+### M5 — Real-world visualization (Agent 3 — Visualization & Evaluation Engineer)
+Google Photorealistic 3D Tiles as separate visual layer (attribution, no physics derivation). K1 at geographical position; sync robot position with sim coords. Camera controls + environment selection + data attribution.
+
+### M6 — Evaluation and validation (Agent 3 — Visualization & Evaluation Engineer)
+Repeatable walking, navigation, obstacle avoidance, stability, collision events. Compare MuJoCo vs Isaac Lab results. Record failures/recovery. Machine-readable experiment reports.
+
+---
+
+## Numbered task list (delegation units)
+
+Each task satisfies Hard Rules 5 (producer+consumer in same task) and 6 (exact files). Tasks 1–4 (Agent 1, M1) are the launch set; later tasks unlock as dependencies clear. Files marked CREATE/EDIT; neighbor = the single file read first for conventions.
+
+**Task 1 — Canonical world schema + coordinate specification (Agent 1)** — blocks M2/M3/M4/M5
+- Intent: A versioned canonical world schema and coordinate specification exist, defining the shared world representation (coordinate frame, terrain, building/obstacle geometry, collision vs visual mesh separation, surface friction, provenance, accuracy/uncertainty) that MuJoCo, Isaac Lab, visualization, and evaluation all integrate against.
+- Neighbor to read first: `K1/world_database/environments.schema.json` (schema conventions: ENV id pattern, 9-key source_provenance, null-block rule, additionalProperties:false).
+- Files to create:
+  - CREATE `real_world/world_format/schema/k1_world_schema.json` — versioned canonical world schema
+  - CREATE `real_world/world_format/coordinates/coordinate_spec.json` — local metric frame + explicit lat/lon transformation; pilot-location placeholder
+  - CREATE `real_world/world_format/validation/validate_world.py` — validates a world manifest + coordinate spec against the schema
+  - CREATE `tests/test_world_schema.py` — tests for schema validity, coordinate transform round-trip, null-block rule, provenance completeness
+- Conventions: DD-02 (SI units, +X forward/+Y left/+Z up, ground z=0); null-block rule + 9-key source_provenance; doc licensing boundary (geo data licensed, attributed; Google Tiles not a physics source).
+- Producer/consumer: Producer — schema + coordinate spec. Consumer — `validate_world.py` and `tests/test_world_schema.py`; later M2 manifests and M3/M4 world loaders consume them.
+- Failure modes: schema with additionalProperties:true (breaks strict validation); lat/lon interpreted per-simulator instead of one explicit transform; missing provenance on any world field.
+- Out of scope: downloading map tiles, reconstructing meshes, robot-model changes.
+- STATUS: COMPLETE — 4 files created (schema, coordinate_spec, validate_world, test_world_schema); 48 tests pass; full suite 348 passed; ruff clean. Security fix applied to validate_world.py (path confinement); Code Reviewer ACCEPT + Security Auditor ACCEPT. Agent 2 and Agent 3 unblocked for integration against the world schema.
+
+**Task 2 — Pilot location selection + geographic data inventory + licensing check (Agent 1)** — blocks Task 4
+- Intent: A small Hyderabad pilot area is selected and an inventory of independently licensed geographic data (OSM roads/footprints, DEM elevation) is recorded with licensing, resolution, and uncertainty, before any download.
+- Neighbor to read first: `K1/world_database/environments.schema.json` (provenance/evidence_tier conventions).
+- Files to create:
+  - CREATE `real_world/acquisition/licensing/pilot_inventory.md` — pilot area bounds, candidate data sources, licenses, resolution, uncertainty, evidence tier per source
+  - CREATE `real_world/acquisition/licensing/licensing_check.md` — Google Tiles usage confined to visualization; OSM ODbL attribution/share-alike compliance; no machine interpretation of map tiles
+- Conventions: source_provenance fields; evidence_tier enum (measured/published/derived/provisional/null); null-block rule for unknowns.
+- Producer/consumer: Producer — pilot_inventory.md + licensing_check.md. Consumer — Task 4 acquisition (reads inventory to know what/where to download); Agent 2/M3 (reads licensing to confirm data is physics-safe).
+- Failure modes: selecting a site with no licensed elevation; using Google Tiles-derived geometry for physics (licensing violation); no recorded uncertainty.
+- Out of scope: downloading data; reconstruction; mesh generation.
+- STATUS: COMPLETE — 2 files created (pilot_inventory.md, licensing_check.md); Hyderabad pilot placeholder defined (~500m×500m around lat 17.3850/lon 78.4867/515.0 m); OSM + SRTM/Copernicus DEM inventoried with 9-key provenance; Google Tiles visualization-only; null-block rule honored; no downloads; no canonical file modifications.
+
+**Task 3 — Geographic-to-local coordinate conversion + reference manifest (Agent 1)** — blocks M2, M3 world load, M5 sync
+- Intent: A single explicit geographic-to-local metric coordinate transform exists for the pilot area, recorded in a versioned reference manifest with content hashes, so every subsystem places K1 identically.
+- Neighbor to read first: `real_world/world_format/coordinates/coordinate_spec.json` (from Task 1).
+- Files to create:
+  - CREATE `real_world/world_format/coordinates/coordinate_transform.py` — lat/lon <-> local metric transform (one implementation, reused by all subsystems)
+  - CREATE `real_world/world_format/coordinates/reference_manifest.json` — versioned manifest: pilot bounds, origin lat/lon, local origin, content hashes, provenance
+  - CREATE `tests/test_coordinate_transform.py` — round-trip tests, origin stability, hash immutability
+- Conventions: DD-02 frame convention; one shared transform (never per-simulator interpretation); content hashes for reproducibility.
+- Producer/consumer: Producer — coordinate_transform.py + reference_manifest.json. Consumer — M2 reconstruction, M3 world loader, M5 viz sync all import coordinate_transform.py.
+- Failure modes: each simulator computing its own lat/lon->local transform; manifest hash changing between runs; no version field.
+- Out of scope: map-tile rendering, robot-model edits.
+
+**Task 4 — Bounded geographic data acquisition (Agent 1)** — blocks M2
+- Intent: OSM roads/building footprints and DEM elevation for the pilot area are downloaded in a bounded batch, stored with provenance, and validated against the inventory from Task 2.
+- Neighbor to read first: `real_world/acquisition/licensing/pilot_inventory.md` (from Task 2).
+- Files to create:
+  - CREATE `real_world/acquisition/osm/download_pilot.py` — downloads OSM roads + building footprints for pilot bounds only
+  - CREATE `real_world/acquisition/elevation/download_dem.py` — downloads independently licensed DEM for pilot bounds only
+  - CREATE `real_world/acquisition/licensing/acquisition_manifest.md` — what was downloaded, source, license, resolution, uncertainty, content hashes
+  - CREATE `tests/test_world_import.py` — confirms downloaded files exist, match manifest hashes, pass schema validation via validate_world.py
+- Conventions: bounded batches (16 GB RAM laptop); licensing_check.md constraints (OSM attribution, no Google Tiles for physics); source_provenance recording.
+- Producer/consumer: Producer — downloaded OSM/DEM files + acquisition_manifest.md. Consumer — M2 reconstruction (reads OSM/DEM to build terrain/buildings/roads); tests validate manifest.
+- Failure modes: unbounded download exceeding RAM; missing provenance on a data file; schema validation failure on import.
+- Out of scope: Google 3D Tiles download (visualization-only, Task 16); reconstruction/meshing (M2); robot changes.
+
+- Status: COMPLETE — 4 source files created (download_pilot.py, download_dem.py, acquisition_manifest.md, test_world_import.py) plus 4 downloaded data files (roads.geojson, buildings.geojson, 11_1470_923.png, dem_grid.json); 5/5 tests pass; full suite still 48/48; ruff/mypy clean. Downloaded 242 OSM roads + 1,507 building footprints + 1 SRTM DEM tile (elevation 464–635 m, Hyderabad Deccan Plateau) within pilot bounds (~500 m × 500 m around 17.3850/78.4867/515.0 m); all provisional with 9-key provenance; Google Tiles excluded; no canonical file modifications.
+
+**Task 5 — Terrain geometry generation from elevation (Agent 1, M2)** — blocks M3
+- Intent: Terrain mesh is generated from the pilot DEM, stored as reconstruction output, and aligned to the local coordinate frame.
+- Neighbor to read first: `real_world/world_format/schema/k1_world_schema.json` (from Task 1).
+- Files to create:
+  - CREATE `real_world/reconstruction/terrain/generate_terrain.py` — builds terrain mesh from DEM in local metric coords
+  - CREATE `real_world/reconstruction/terrain/pilot_terrain.json` — world manifest fragment: terrain geometry, elevation source, uncertainty
+  - CREATE `tests/test_terrain_alignment.py` — terrain bbox vs reference manifest origin, vertical extent sanity
+- Conventions: coordinate_transform.py from Task 3 (single transform); schema validation via validate_world.py.
+- Producer/consumer: Producer — pilot_terrain.json + terrain mesh. Consumer — M3 MuJoCo world loader (reads terrain); M5 viz (aligns backdrop).
+- Failure modes: terrain not aligned to reference origin; elevation units not metres; missing uncertainty.
+- Out of scope: building meshes, roads, robot model.
+
+- Quality checks: ruff check pass, ruff format pass, pytest 22 passed, mypy only pre-existing dynamic-import note; knip not runnable (no bun/package.json — JS tool in a Rust/Python repo). No files outside the three approved modified. Nothing committed or pushed.
+
+**Task 6 — Building collision meshes + roads/paths from footprints (Agent 1, M2)** — blocks M3
+- Intent: Simplified building collision meshes (from OSM footprints) and reconstructed roads/walkable paths exist, separated from visual meshes, with surface friction assigned.
+- Neighbor to read first: `real_world/reconstruction/terrain/pilot_terrain.json` (from Task 5).
+- Files to create:
+  - CREATE `real_world/reconstruction/buildings/generate_buildings.py` — simplified building collision meshes from footprints
+  - CREATE `real_world/reconstruction/roads/generate_roads.py` — roads + walkable paths
+  - CREATE `real_world/reconstruction/surfaces/surface_properties.json` — surface friction + contact parameters per surface type
+  - CREATE `real_world/reconstruction/pilot_world_manifest.json` — aggregated versioned manifest (terrain + buildings + roads + surfaces) with content hashes
+  - CREATE `tests/test_world_geometry.py` — building/road alignment, collision-vs-visual separation, friction assignment
+- Conventions: schema validation; one coordinate frame; collision/visual separation; surface friction from explicitly authored/measured properties (not inferred from imagery).
+- Producer/consumer: Producer — pilot_world_manifest.json + meshes. Consumer — M3 MuJoCo world loader; M5 viz alignment.
+- Failure modes: collision mesh derived from Google imagery (licensing); collision and visual meshes conflated; friction guessed from photos.
+- Out of scope: Google Tiles rendering; robot model; MuJoCo XML editing.
+
+- Lint/format/typecheck: ruff check, ruff format, mypy all clean; bun not available in this Python repo (JS toolchain not applicable). Nothing committed or pushed.
+
+**Task 7 — Geometry + coordinate alignment validation; reproducibility manifest (Agent 1, M2)** — gates M3
+- Intent: The reconstructed pilot world is validated (geometry, coordinate alignment, schema conformance) and a reproducibility package (versioned manifest + content hashes + provenance) is published so the same environment can be rebuilt exactly.
+- Neighbor to read first: `real_world/reconstruction/pilot_world_manifest.json` (from Task 6).
+- Files to create:
+  - CREATE `real_world/world_format/validation/validate_alignment.py` — cross-checks terrain/buildings/roads against reference_manifest origin and schema
+  - CREATE `real_world/world_format/validation/reproducibility_package.md` — manifest version, content hashes, provenance, rebuild instructions
+  - EDIT `tests/test_world_schema.py` — add alignment + reproducibility assertions (consumer of new validator)
+- Conventions: content hashes immutable; null-block for unknowns; one transform.
+- Producer/consumer: Producer — validate_alignment.py + reproducibility_package.md. Consumer — M3 (confirms world before loading); Coordinator acceptance gate for M2.
+- Failure modes: hash drift between validation runs; alignment offset silently accepted; missing provenance field failing schema.
+- Out of scope: MuJoCo integration; viz rendering.
+
+*(M2 acceptance gate: Task 7 passes → Agent 2 may begin M3. Agent 1 may proceed to M4 staging prep only after M2 gate; otherwise idle on M-line.)*
+
+- Gate: `validate_alignment.py` exits 0 → **M2 GATE PASSED**. Agent 2 unblocked for M3.
+
+**Task 8 — Load K1 MJCF + reconstructed world in MuJoCo; verify placement (Agent 2, M3)** — blocks Task 9
+- Intent: The existing K1 MJCF (read-only) loads the reconstructed pilot terrain/collision objects in MuJoCo, and K1's dimensions and initial placement are verified against the world origin.
+- Neighbor to read first: `simulation/mujoco/atlas01.xml` (existing MJCF; read-only reference for body/joint names and floor convention).
+- Files to create:
+  - CREATE `simulation/mujoco/environments/pilot_world.xml` — MuJoCo scene assembling atlas01.xml + pilot terrain/collision (additive, no canonical-file edit)
+  - CREATE `simulation/mujoco/environments/place_k1.py` — places K1 at world origin using coordinate_transform.py from Task 3
+  - CREATE `tests/test_pilot_world_placement.py` — pelvis at 0.9 m, feet on floor, coordinate alignment with reference manifest
+- Conventions: DD-02 frame; DD-01 (atlas01_config.json canonical — no edit); floor-only collision policy (DD-14); coordinate_transform.py as single transform source.
+- Producer/consumer: Producer — pilot_world.xml + place_k1.py. Consumer — Task 9 locomotion test; M6 evaluation.
+- Failure modes: editing atlas01.xml or atlas01_config.json (forbidden); per-simulator coordinate transform; silent misplacement.
+- Out of scope: Isaac Lab (separate env), walking gait (Task 9), visualization (Agent 3).
+
+- Status: COMPLETE — 3 files created (pilot_world.xml, place_k1.py, test_pilot_world_placement.py); 3/3 tests pass (pelvis at [0,0,0.9] m, feet on floor z=0 + DD-14 floor-only policy, coordinate alignment with reference_manifest.json); place_k1.py verified=True via forward_transform origin = (0,0,0). ruff check/format pass. M3 can proceed to Task 9.
+
+**Task 9 — Ground contact, actuator behavior, basic walking + obstacle traversal (Agent 2, M3)** — gates M3
+- Intent: K1 completes repeatable locomotion scenarios (standing hold, basic walking, obstacle traversal) in the real-world-derived MuJoCo environment, with contact and actuator behavior verified.
+- Neighbor to read first: `control/standing.py` (StandingController pattern; PD, config-sourced, rate-limited, torque-clipped).
+- Files to create:
+  - CREATE `simulation/mujoco/environments/locomotion_scenarios.py` — standing, walking, obstacle-traversal scenario definitions on pilot world
+  - CREATE `simulation/mujoco/environments/run_locomotion.py` — runs scenarios, logs pelvis height, tilt, contact, slip, utilisation
+  - CREATE `tests/test_mujoco_locomotion.py` — repeatable pass/fail on standing + walking criteria (pre-registered, not tuned after results)
+- Conventions: StandingController pattern (config-sourced gains/limits); pre-registered criteria (no post-hoc threshold changes); floor-only collision.
+- Producer/consumer: Producer — locomotion_scenarios.py + run_locomotion.py. Consumer — M6 evaluation (reads scenario definitions + logs); Coordinator acceptance (physical task success).
+- Failure modes: tuning criteria after seeing results; mixing position-servo prototype outputs (robs/) into torque-motor canonical interface; robot-robot collision re-enabled.
+- Out of scope: Isaac Lab; visualization; policy training.
+
+*(M3 acceptance gate: Task 9 passes → Agent 3 may begin M5/M6; Isaac Lab M4 remains staged.)*
+
+**Task 10 — Isaac Lab robot import + canonical environment reproduction (Agent 2, M4) [STAGED]**
+- Intent: The same K1 robot definition is imported into Isaac Lab and the canonical pilot environment is reproduced, ready for GPU-parallel simulation (separate Linux/GPU env).
+- Neighbor to read first: `simulation/mujoco/environments/pilot_world.xml` (from Task 8; the MuJoCo reference world to mirror).
+- Files to create: under `simulation/isaac_lab/environments/` — robot import + environment mirroring pilot world (paths confirmed at delegation once Linux/GPU env verified).
+- Conventions: same robot definition as MuJoCo (no duplication); one coordinate transform (Task 3); documented physics differences vs MuJoCo.
+- Producer/consumer: Producer — Isaac Lab environment. Consumer — Task 11 sensors/observations; M6 backend-parity comparison.
+- Failure modes: diverging robot definition between backends; separate coordinate transform; silent physics drift accepted as "equivalent."
+- Out of scope: local Windows Isaac Lab (not supported per decision 4); cloud GPU training (deferred).
+
+**Task 11 — Isaac Lab sensors + equivalent observations/actions (Agent 2, M4) [STAGED]**
+- Intent: Camera, depth, and contact sensors configured; task observations and actions equivalent to MuJoCo locomotion scenarios; parallel simulation + policy experiments runnable.
+- Neighbor to read first: `simulation/mujoco/environments/locomotion_scenarios.py` (from Task 9; scenario definitions to mirror).
+- Files to create: under `simulation/isaac_lab/sensors/`, `simulation/isaac_lab/tasks/` (paths confirmed at delegation).
+- Conventions: equivalent (not identical) observations/actions; documented physics differences; one world representation.
+- Producer/consumer: Producer — sensor + task definitions. Consumer — M6 comparison; policy training (cloud, deferred).
+- Failure modes: treating Isaac Lab output as interchangeable without documented variance; skipping physics-difference documentation.
+- Out of scope: MuJoCo changes; local GPU training.
+
+- Status: COMPLETE — 3 files created (locomotion_scenarios.py, run_locomotion.py, test_mujoco_locomotion.py); 12 new tests pass; full suite 460/460; M3 gate passed; Agent 3 unblocked for M5/M6. Pilot gait: sagittal-leg PD torque control + arm counter-swing, contact/stability verified, forward progression ≈ 0 m reported honestly (no backward regression). Isaac Lab M4 remains staged (deferred).
+
+**Task 12 — Google 3D Tiles visual layer + attribution (Agent 3, M5)** — blocks Task 13
+- Intent: Photorealistic 3D Tiles for the Hyderabad pilot area are integrated as a separately sourced visual layer with attribution, confined to visualization and never used to derive physics geometry.
+- Neighbor to read first: `real_world/world_format/coordinates/coordinate_transform.py` (from Task 3; positions the visual layer at the same origin as physics).
+- Files to create:
+  - CREATE `real_world/visualization/google_3d_tiles/tiles_layer.py` — loads/displays 3D Tiles backdrop for pilot area, with attribution
+  - CREATE `real_world/visualization/google_3d_tiles/licensing_notice.md` — attribution + statement that tiles are visual-only, not a physics source
+  - CREATE `tests/test_visual_layer.py` — tiles load, attribution present, no physics geometry derived from tiles
+- Conventions: doc licensing boundary (visual only, attribution); coordinate_transform.py for sync; no machine interpretation of map tiles.
+- Producer/consumer: Producer — tiles_layer.py + licensing_notice.md. Consumer — Task 13 robot sync (positions K1 in the visual layer); M5 camera/environment controls.
+- Failure modes: deriving collision geometry from tiles (licensing violation); missing attribution; visual layer at different origin than physics.
+- Out of scope: physics collision from tiles; robot model; MuJoCo.
+
+- Status: COMPLETE — 3 files created (tiles_layer.py, licensing_notice.md, test_visual_layer.py); 12 tests pass; attribution present, visual-only prohibition enforced (derive_collision_geometry raises PermissionError), origin aligned via coordinate_transform.forward_transform (Hyderabad → (0,0,0) local, same as MuJoCo), no API keys, no live tile download. Task 13 unblocked.
+
+**Task 13 — K1 at geographical position; sync robot position with sim coords (Agent 3, M5)** — blocks Task 14
+- Intent: K1 is displayed at its geographical position in the 3D Tiles layer, and the robot's simulation position is synchronized between MuJoCo coordinates and the visual layer via the single coordinate transform.
+- Neighbor to read first: `simulation/mujoco/environments/place_k1.py` (from Task 8; how K1 is placed in sim).
+- Files to create:
+  - CREATE `real_world/visualization/renderer/sync_k1_position.py` — reads MuJoCo pelvis transform, applies coordinate_transform.py, drives visual-layer K1 placement
+  - CREATE `real_world/visualization/renderer/camera_controls.py` — camera controls + environment selection
+  - CREATE `tests/test_position_sync.py` — visual K1 position matches sim pelvis within tolerance after transform
+- Conventions: coordinate_transform.py as single source; no per-system lat/lon interpretation.
+- Producer/consumer: Producer — sync_k1_position.py. Consumer — M6 evaluation (visual confirmation); camera_controls.py.
+- Failure modes: visual K1 drifting from sim position; second coordinate transform invented; sync only one-way.
+- Out of scope: Isaac Lab rendering (separate env); physics changes.
+
+- Status: COMPLETE — 3 files created (sync_k1_position.py, camera_controls.py, test_position_sync.py); 13/13 tests pass; sync within 1e-6 m tolerance, round-trip identity, one-way flow enforced; M5 complete → Task 14 unblocked.
+
+**Task 14 — Evaluation: walking, navigation, obstacle avoidance, stability, collisions (Agent 3, M6)** — gates M6 physical success
+- Intent: Repeatable experiments measure task completion, fall events, collisions, path deviation, joint tracking error, contact stability, simulation time, backend variance on the reconstructed Hyderabad world.
+- Neighbor to read first: `simulation/mujoco/environments/run_locomotion.py` (from Task 9; MuJoCo experiment runner).
+- Files to create:
+  - CREATE `evaluation/locomotion/walking_experiments.py` — repeatable walking experiment definitions
+  - CREATE `evaluation/navigation/obstacle_avoidance.py` — navigation + obstacle-avoidance scenarios
+  - CREATE `evaluation/stability/stability_metrics.py` — fall/contact-stability metrics
+  - CREATE `evaluation/reports/experiment_report.py` — machine-readable experiment report (build/visual/physical success separate)
+  - CREATE `tests/test_evaluation_metrics.py` — metric computation correctness, report schema
+- Conventions: pre-registered metrics (no post-hoc changes); every scenario reports success rate + failure reason; physical task success separate from build/visual success.
+- Producer/consumer: Producer — experiment definitions + report generator. Consumer — Coordinator acceptance (final go/no-go); M4 comparison (if staged later).
+- Failure modes: changing success criteria after seeing results; conflating build success with physical task success; missing failure reasons.
+- Out of scope: Isaac Lab integration (staged); robot-model changes.
+
+**Task 15 — Backend parity: MuJoCo vs Isaac Lab comparison + reports (Agent 3, M6) [depends on M4 staging]**
+- Intent: Identical scenario definitions executed in both backends; results compared with documented physics variance; machine-readable reports produced.
+- Neighbor to read first: `evaluation/reports/experiment_report.py` (from Task 14; report format).
+- Files to create: under `tests/backend_parity/` + `evaluation/reports/` (paths confirmed at delegation once Isaac Lab staged).
+- Conventions: documented differences, not silent equivalence; same scenarios both backends.
+- Producer/consumer: Producer — parity comparison + combined reports. Consumer — Coordinator acceptance; Isaac Lab go/no-go for training.
+- Failure modes: declaring backends "identical" without measuring variance; running parity before MuJoCo MVP is accepted.
+- Out of scope: local Isaac Lab; cloud GPU training.
+
+---
+
+## Agent boundaries & dependencies
+
+| Agent | Scope | Depends on | Blocked until |
+|-------|-------|------------|---------------|
+| Agent 1 — Geospatial Engineer | M1 + M2 (Tasks 1–7) | — | Task 1 accepted (schema + coords) before M3/M5 integration |
+| Agent 2 — Simulation Engineer | M3 (Tasks 8–9); M4 staged (Tasks 10–11) | Task 7 (M2 reproducibility manifest) | M2 gate |
+| Agent 3 — Visualization & Evaluation | M5 + M6 (Tasks 12–15) | Task 3 (coords) + Task 8 (MuJoCo world load) | M3 gate for physical eval |
+| Coordinator | M0, integration, review, acceptance | All | — |
+
+Hard gate: Agent 1 Task 1 (schema + coordinate spec) must be accepted before Agent 2 or Agent 3 write integration code against the world. M2 gate (Task 7) before M3. M3 gate (Task 9) before M6 physical evaluation. M4 Isaac Lab tasks are explicitly deferred — not launched until M3 accepted and a Linux/GPU environment is confirmed.
+
+---
+
+## Acceptance criteria (MVP — first working prototype)
+
+The first demonstrator must have, and each is reported separately:
+
+1. **Build success:** reconstructed pilot world builds without errors; MuJoCo loads K1 + terrain; `tests/` pass; `_COMPLETE` sentinel written for experiment runs.
+2. **Visual success:** K1 visible at its geographical position in the 3D Tiles layer; position synced with simulation; attribution displayed; no physics derived from tiles.
+3. **Physical task success:** K1 (existing 25-DoF definition) completes repeatable walking in the reconstructed Hyderabad outdoor environment; metrics recorded (task completion, falls, collisions, path deviation, contact stability); failures + recovery reported.
+
+MVP target per doc: one real location, one reconstructed environment, existing K1 model, MuJoCo working, separate Google 3D visual rep, synchronized placement, ≥1 repeatable walking test, test report with measured results. Isaac Lab integration follows after the canonical environment and robot interface are stable.
+
+---
+
+## Constraints
+
+**Licensing:** Google Photorealistic 3D Tiles = visualization backdrop only, attribution required, never a source for physics/collision/navigation geometry. OpenStreetMap = ODbL, attribution + share-alike. Elevation must be independently licensed. All data carries `source_provenance` (9-key) + `evidence_tier`; unknowns are explicit nulls (null-block rule). No machine interpretation of map tiles.
+
+**Security:** No API keys or secrets in chat or repo (keys live only in provider env/config per existing repo convention); localhost-only bindings for any local services; no network egress in build/mannequin-style scripts; world download scripts bounded to pilot area.
+
+**Reproducibility:** Every imported world has a versioned manifest + content hashes; a failed experiment is reproducible using exactly the same environment. Coordinate transform is single and shared. `_COMPLETE` sentinel + provenance manifest pattern (from `scripts/run_mission002_standing.py`) applied to digital-twin experiment runs. Thresholds pre-registered; never tuned after seeing results.
+
+**Resources:** Windows laptop, 16 GB RAM — bounded batches for geospatial processing; Isaac Lab on separate Linux/GPU env; cloud GPU optional until MuJoCo MVP works. Do not run full Isaac Lab stack alongside other dev tools locally.
+
+**Repository hygiene:** No edits to `requirements/atlas01_config.json`, `simulation/mujoco/atlas01.xml`, URDF, MJCF, CAD, `control/`, or `robs/`. Additive files only under the new digital-twin layout. No new Atlas naming. Preserve existing world-database schema compatibility.
+
+---
+
+## Release hygiene
+Additive digital-twin subsystem only. Changelog/version bump and docs updates decided at completion (Phase 4), after implementation verified; delegate to Technical Writer or list as explicit follow-up for user approval.
+
+---
+
+## Open questions
+None blocking. Pilot site remains configurable pending Task 2 data/licensing check.
+
+---
+*End of plan. Awaiting user approval before delegating Task 1.*

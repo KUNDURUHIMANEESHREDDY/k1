@@ -188,6 +188,92 @@ Conventions: Acceptance thresholds from mission brief; DD-01 generation-drift ch
 Producer/consumer: Producer — Coordinator (gate). Consumer — Code Reviewer, QA Automation Engineer.
 Failure modes: STEP/FCStd not openable (FreeCAD absent here — verify where available); mass drift vs config.
 Out of scope: Physical validation.
+Status: COMPLETE — acceptance PASS (7/7), recorded in `docs/K1/mechanical_acceptance_review.md`. Task 8 PASS baseline is frozen and must not be retroactively changed by Task 9.
+
+### Task 9 — Mechanical residual risk closure
+Task type: FEATURE — turn the four Task 8 §11 open items into documented, verifiable outcomes without disturbing the accepted mechanical baseline.
+Authorization: Plan drafted; pending user approval for Task 9.1. Task 9 plan approved with revisions (user corrections applied: naming, documentation, overlap classification criteria, limit-pose requirements).
+
+#### Task 9.1 — Overlap disposition document
+Status: COMPLETE — `docs/mechanical/interference_disposition.md` created (additive-only), QA/Code Reviewer APPROVED. All 10 non-adjacent zero-pose overlaps classified `UNRESOLVED`; counts preserved (33 / 15 / 8 / 10); DD-14 / R-08 unchanged; no canonical files modified; no redesign proposed; Task 8 PASS baseline unchanged.
+Intent: Publish an engineering disposition for each of the 10 non-adjacent zero-pose overlaps flagged in Task 8, classifying each overlap and recording its justification, without changing the Task 8 PASS baseline or redesigning any component.
+Files: CREATE `docs/mechanical/interference_disposition.md`
+Conventions:
+- DD-14: "Robot self-collision is disabled... Risk R-08 stays open... 46 robot-robot contacts at the zero pose with penetration up to about 0.07 m."
+- DD-06: "Primitive-only geometry, zero external assets."
+- K1 additive-only rule: "K1 never modifies existing validated work. All K1 extensions are additive — new content only."
+Classification criteria (no automatic volume threshold):
+- For each non-adjacent overlap, record: component identities (link_a, link_b), intersection volume (m³), penetration depth estimate, geometric location, whether the overlap is intentional (joint-adjacent by-design vs unintended), and engineering justification for its disposition.
+- Classify each overlap as exactly one of: `ACCEPTABLE WITH JUSTIFICATION`, `NEEDS <PII type="BIC_SWIFT" id="57"/>`, or `UNRESOLVED`.
+- `ACCEPTABLE WITH JUSTIFICATION` requires explicit engineering rationale (e.g., intentional zero-pose primitive proximity, no motion-path conflict).
+- `NEEDS <PII type="BIC_SWIFT" id="58"/>` means a redesign or geometry change is required before physical release; user must review proposed criteria before any redesign is authorized.
+- `UNRESOLVED` means insufficient evidence to classify; remains an open tracked item.
+- Do not use a fixed volume threshold (e.g., 0.001 m³) as an automatic acceptance criterion; volume alone cannot establish whether an overlap is harmless.
+Producer/consumer pair: Producer — Software Engineer (`interference_disposition.md`). Consumer — Task 8 acceptance baseline (`docs/K1/mechanical_acceptance_review.md`), QA/Code Reviewer.
+Failure modes to avoid:
+- Conceiving an overlap as "resolved" without engineering justification.
+- Concealing or downgrading an overlap; changing the reported 33/15/8/10 counts from Task 8.
+- Modifying canonical config, URDF, MJCF, or CAD spec.
+- Proposing a redesign before the user reviews the classification criteria.
+Out of scope: Editing `verify_mechanical.py`; changing collision policy (DD-14); physical interference testing; any component redesign.
+
+#### Task 9.2 — Joint-limit-pose interference verification
+Intent: Extend `verify_mechanical.py` with a limit-pose mode that drives each actuated joint to its configured `limit_rad` (lower and upper), rebuilds placements through the kinematic tree, re-runs pairwise common-volume checks, records tested poses/collisions/failures, and pins results in automated tests — while preserving the existing zero-pose behavior and output unchanged.
+Files: EDIT `mechanical/cad/verify_mechanical.py` (add limit-pose mode), CREATE `tests/test_mechanical_limit_interference.py`
+Conventions:
+- DD-02: "Metres, kilograms, radians, seconds, newtons. Right-handed, +X forward, +Y robot-left, +Z up."
+- DD-14: self-collision disabled; R-08 open; acceptance is "no unresolved critical interference," not zero overlap.
+Requirements:
+- Preserve existing zero-pose behavior and `ATLAS_MECH_INTERFERENCE {json}` output exactly.
+- Verify both lower and upper limits for each applicable joint.
+- Read limits from the existing configuration (`atlas01_config.json` `joints[*].limit_rad`); do not invent limit values.
+- Rebuild placements through the actual kinematic tree (parent → child transforms at the posed joint angles).
+- Record tested poses, collisions, and failures in the output.
+- Include a test asserting zero-pose results remain unchanged (regression pin).
+- If the configuration does not provide sufficient lower/upper limit information for a joint, report the limitation rather than inventing values.
+Producer/consumer pair: Producer — Software Engineer (extended `verify_mechanical.py` + new test). Consumer — QA Automation Engineer (tests), Task 9 acceptance baseline.
+Failure modes to avoid:
+- Incorrect kinematic tree traversal when driving joints to limits.
+- Driving joints beyond configured `limit_rad`.
+- Overwriting or concealing the verified zero-pose results.
+- Editing `atlas01_config.json` limits.
+Out of scope: Editing canonical config/URDF/MJCF; changing collision policy; physical testing.
+
+#### Task 9.3 — Drawing sheet targets (DXF via FreeCAD)
+Intent: Author the six drawing sheets indexed in `mechanical/drawings/INDEX.md` as DXF files using FreeCAD-based export where geometry-dependent, marking each sheet preliminary where tolerances, fasteners, or manufacturing specifications are missing, and updating `INDEX.md` and `manufacturing.md` statuses from TARGET to AUTHORED; PDF remains a target where tooling exists.
+Files:
+- CREATE `mechanical/drawings/K1_GA_001.dxf`
+- CREATE `mechanical/drawings/K1_JOINT_001.dxf`
+- CREATE `mechanical/drawings/K1_LINK_001.dxf`
+- CREATE `mechanical/drawings/K1_ACTUATOR_001.dxf`
+- CREATE `mechanical/drawings/K1_BOM_001.dxf`
+- CREATE `mechanical/drawings/K1_MECH_001.dxf`
+- EDIT `mechanical/drawings/INDEX.md` (statuses TARGET → AUTHORED)
+- EDIT `docs/mechanical/manufacturing.md` (sheet statuses + drawing count + preliminary markings)
+Conventions:
+- DD-02 SI units and frame convention.
+- User decision #6: "PDF and DXF" drawing formats; FreeCAD-based export preferred for geometry-dependent drawings.
+- PRODUCT_REQUIREMENTS.md §4: v0.1-alpha non-goals preserved (no tolerances, fasteners, manufacturing-readiness claims).
+- All six sheets must be clearly marked preliminary where tolerances, fasteners, or manufacturing specifications are missing; AUTHORED does not imply manufacturing-ready.
+- Dimensions must come from verified CAD data; do not manufacture dimensions to make a drawing look complete. Programmatic DXF generation is acceptable only for supporting documentation or schematics.
+Producer/consumer pair: Producer — Software Engineer (DXF sheets). Consumer — manufacturing documentation (`manufacturing.md`, `INDEX.md`), BOM (`bom.csv/json`).
+Failure modes to avoid:
+- Claiming manufacturing readiness without tolerances/fasteners.
+- Asserting PDF sheets authored without tooling.
+- Modifying canonical files.
+- Fabricating dimensions not sourced from verified CAD data.
+Out of scope: PDF authoring (no tooling verified); tolerances; fastener specs; physical tooling; any drawing implying manufacturing readiness.
+
+#### Task 9.4 — Plan assumption update (Coordinator plan maintenance)
+Intent: Correct the Agent 2 plan's Tool requirements assumption that FreeCAD 26.3 is unavailable, so future Agent 2 CAD checks are not deferred in this environment; Task 8 report unchanged.
+Files: EDIT `.opencode/state/agent_2_mechanical_plan.md` (plan assumption correction only)
+Conventions: None new — preserves Task 8 PASS baseline and all Task 1–8 conventions.
+Producer/consumer pair: Producer — Coordinator. Consumer — future Agent 2 tasks.
+Failure modes to avoid:
+- Rewriting the historical Task 8 acceptance report (`docs/K1/mechanical_acceptance_review.md`).
+- Changing the Task 8 PASS verdict or any Task 1–8 conclusion.
+- Editing canonical robot files.
+Out of scope: Modifying Task 8 PASS baseline; editing `requirements/`, URDF, MJCF, CAD spec, or tests.
 
 ---
 
@@ -204,11 +290,15 @@ Out of scope: Physical validation.
 | 6 | 5 | docs/mechanical/manufacturing.md, mechanical/drawings/ |
 | 7 | 1, 3 | mechanical/cad/verify_mechanical.py, docs/mechanical/interference_report.md, tests/test_mechanical_interference.py |
 | 8 | 2, 3, 5, 7 | verification runs only |
+| 9.1 | 7 | docs/mechanical/interference_disposition.md |
+| 9.2 | 7 | mechanical/cad/verify_mechanical.py (edit), tests/test_mechanical_limit_interference.py |
+| 9.3 | 5, 6 | mechanical/drawings/K1_*.dxf (6 files), mechanical/drawings/INDEX.md (edit), docs/mechanical/manufacturing.md (edit) |
+| 9.4 | — | .opencode/state/agent_2_mechanical_plan.md (edit, plan maintenance only) |
 
 ## Tool requirements
 
 - Authoring: any text editor (Markdown, CSV, JSON, Python).
-- CAD macro/FCStd/STEP/drawing verification: **FreeCAD 26.3** (NOT installed in this environment; macros/scripts authored here are runnable only where FreeCAD 26.3 exists). STEP/FCStd "open successfully" check must be performed where FreeCAD is available.
+- CAD macro/FCStd/STEP/drawing verification: **FreeCAD 26.3** (installed in this environment at `C:\Users\himan\AppData\Local\Programs\FreeCAD 26.3\bin\freecadcmd.exe`; verified by reproducing Task 8 CAD checks locally). CAD-dependent drawing exports (Task 9.3) use FreeCAD-based export.
 - Python 3.11 for verification scripts and tests (present).
 - `scripts/generate_models.py --check` to confirm no canonical drift (Python present).
 
@@ -227,4 +317,6 @@ Out of scope: Physical validation.
 
 ## Approval requested
 
-Please approve this plan (or request revisions) before I delegate Task 1 to the Software Engineer. Once approved, I will restate Task 1 in full (files, intent, producer/consumer, conventions) for one extra confirmation before delegating, per the workflow first-task checkpoint.
+Task 8 is COMPLETE (acceptance PASS, 7/7, frozen baseline). Task 9 plan is approved with revisions per user corrections (naming K1_*.dxf, FreeCAD assumption corrected without rewriting Task 8 report, overlap classification criteria with no automatic volume threshold, one-checker two-mode limit-pose requirements).
+
+Task 9.1 is ready for delegation. Once approved, I will restate Task 9.1 in full (files, intent, producer/consumer, conventions, classification criteria, restrictions) for one extra confirmation before delegating, per the workflow first-task checkpoint. Subsequent Task 9 sub-tasks proceed under the original plan approval.

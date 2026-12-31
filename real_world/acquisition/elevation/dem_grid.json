@@ -1,0 +1,37 @@
+{
+ "format": "SRTM-derived Terrarium PNG tiles (AWS Open Data elevation-tiles-prod)",
+ "encoding": "elevation_m = R * 256 + G - 32768 (B byte unused); -32768.0 = no-data",
+ "source": "NASA SRTM (public domain)",
+ "service": "https://elevation-tiles-prod.s3.amazonaws.com",
+ "license": "public domain (US government work)",
+ "attribution": "credit NASA/USGS per product documentation",
+ "share_alike": "none (public domain)",
+ "zoom": 11,
+ "pilot_bounds": {
+  "lat_min_deg": 17.3805,
+  "lat_max_deg": 17.3895,
+  "lon_min_deg": 78.482,
+  "lon_max_deg": 78.4914
+ },
+ "resolution": null,
+ "uncertainty_m": null,
+ "evidence_tier": "provisional",
+ "elevation_min_m": 464,
+ "elevation_max_m": 635,
+ "tiles": [
+  {
+   "zoom": 11,
+   "x": 1470,
+   "y": 923,
+   "file": "C:\\Users\\himan\\Downloads\\robs\\real_world\\acquisition\\elevation\\tiles\\11_1470_923.png",
+   "sha256": "7b899d39798a76d4e8def287868a19b8e32f8c67eb9a4867db6c39f113608fba",
+   "bytes": 37298,
+   "width": 256,
+   "height": 256,
+   "elevation_min_m": 464,
+   "elevation_max_m": 635,
+   "valid_pixels": 65536,
+   "total_pixels": 65536
+  }
+ ]
+}

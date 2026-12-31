@@ -1,0 +1,110 @@
+{
+ "schema_version": "1.0.0",
+ "world_id": "WORLD-HYD-PILOT-01",
+ "frame": {
+  "coordinate_spec_ref": "real_world/world_format/coordinates/coordinate_spec.json",
+  "origin_lat_deg": 17.385,
+  "origin_lon_deg": 78.4867,
+  "origin_height_m": 515.0,
+  "axes": "+X forward, +Y robot-left, +Z up",
+  "units": "metres",
+  "handedness": "right-handed",
+  "ground_plane_z": 0,
+  "source_provenance": {
+   "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+   "publication_date": null,
+   "document_version": "1.0.0",
+   "original_url": null,
+   "source_type": "reference_manifest",
+   "extracted_parameters": "pilot bounds, origin lat/lon/height, local origin, content hashes, projection formulas, validity bounds, restrictions",
+   "applicability": "Hyderabad pilot site frame; pinned reference for the shared lat/lon -> local transform consumed by M2, M3 and M5",
+   "confidence_limitations": "origin is a placeholder, not surveyed; content hashes pin the transform implementation and spec revision",
+   "evidence_tier": "provisional"
+  },
+  "notes": null
+ },
+ "terrain": {
+  "elevation_model": "SRTM-derived Terrarium PNG tile 11/1470/923",
+  "elevation_min_m": {
+   "value": 464,
+   "unit": "metres",
+   "uncertainty": {
+    "type": "unknown",
+    "unit": null,
+    "method": null,
+    "value": null,
+    "range": null
+   },
+   "measurement_method": "SRTM-derived elevation tile decoded from Terrarium PNG (elevation_m = R * 256 + G - 32768)",
+   "source": "NASA SRTM (public domain) via elevation-tiles-prod S3",
+   "evidence_tier": "provisional",
+   "confidence": "low",
+   "applicable": true
+  },
+  "elevation_max_m": {
+   "value": 635,
+   "unit": "metres",
+   "uncertainty": {
+    "type": "unknown",
+    "unit": null,
+    "method": null,
+    "value": null,
+    "range": null
+   },
+   "measurement_method": "SRTM-derived elevation tile decoded from Terrarium PNG (elevation_m = R * 256 + G - 32768)",
+   "source": "NASA SRTM (public domain) via elevation-tiles-prod S3",
+   "evidence_tier": "provisional",
+   "confidence": "low",
+   "applicable": true
+  },
+  "surface_type": null,
+  "surface_friction": {
+   "value": null,
+   "unit": null,
+   "uncertainty": {
+    "type": "unknown",
+    "unit": null,
+    "method": null,
+    "value": null,
+    "range": null
+   },
+   "measurement_method": null,
+   "source": null,
+   "evidence_tier": null,
+   "confidence": "unverified",
+   "applicable": false
+  },
+  "accuracy_m": {
+   "type": "unknown",
+   "unit": null,
+   "method": null,
+   "value": null,
+   "range": null
+  },
+  "source_provenance": {
+   "publisher": "NASA / USGS",
+   "publication_date": null,
+   "document_version": null,
+   "original_url": "https://elevation-tiles-prod.s3.amazonaws.com",
+   "source_type": "SRTM-derived elevation tile (Terrarium PNG)",
+   "extracted_parameters": "elevation grid tile 11/1470/923, 256x256 pixels, elevation_min 464 m, elevation_max 635 m",
+   "applicability": "Hyderabad pilot site terrain elevation",
+   "confidence_limitations": "provisional frame origin, SRTM ~3 arc-second resolution, elevation accuracy not quantified",
+   "evidence_tier": "provisional"
+  },
+  "notes": "Mesh: real_world/reconstruction/terrain/terrain_mesh.json (vertex/face arrays, local metric frame, SRTM-derived)"
+ },
+ "obstacles": [],
+ "source_provenance": {
+  "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+  "publication_date": null,
+  "document_version": "1.0.0",
+  "original_url": null,
+  "source_type": "terrain_manifest_fragment",
+  "extracted_parameters": "terrain elevation model, min/max elevation, elevation accuracy, surface properties, source provenance",
+  "applicability": "Hyderabad pilot site terrain for M2 reconstruction, M3 world loader, M5 viz",
+  "confidence_limitations": "elevation from provisional SRTM-derived DEM; surface type and friction unknown; origin not surveyed",
+  "evidence_tier": "provisional"
+ },
+ "notes": null
+}

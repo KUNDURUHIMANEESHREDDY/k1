@@ -1,0 +1,10304 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4844252,
+      17.3849984
+     ],
+     [
+      78.4843111,
+      17.3848636
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 28109213,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "turrebhaz khan road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4807383,
+      17.3880044
+     ],
+     [
+      78.4814756,
+      17.3880587
+     ],
+     [
+      78.4815043,
+      17.3880611
+     ],
+     [
+      78.481809,
+      17.3880886
+     ],
+     [
+      78.4819281,
+      17.388104
+     ],
+     [
+      78.482519,
+      17.3881802
+     ],
+     [
+      78.4827168,
+      17.3882063
+     ],
+     [
+      78.4830888,
+      17.3882577
+     ],
+     [
+      78.4831578,
+      17.3882668
+     ],
+     [
+      78.4835587,
+      17.3883214
+     ],
+     [
+      78.483639,
+      17.3883336
+     ],
+     [
+      78.4836573,
+      17.3883401
+     ],
+     [
+      78.4843894,
+      17.3884445
+     ],
+     [
+      78.4844425,
+      17.388472
+     ],
+     [
+      78.4849182,
+      17.3884882
+     ],
+     [
+      78.4851148,
+      17.3885068
+     ],
+     [
+      78.4858726,
+      17.3886789
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 28110543,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "tertiary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4903215,
+      17.3905997
+     ],
+     [
+      78.4903177,
+      17.3905261
+     ],
+     [
+      78.4902583,
+      17.3899155
+     ],
+     [
+      78.4902337,
+      17.3897732
+     ],
+     [
+      78.4901892,
+      17.3895155
+     ],
+     [
+      78.490188,
+      17.3894996
+     ],
+     [
+      78.4901475,
+      17.388958
+     ],
+     [
+      78.4901455,
+      17.3889351
+     ],
+     [
+      78.4901276,
+      17.388733
+     ],
+     [
+      78.4901228,
+      17.3886174
+     ],
+     [
+      78.4901078,
+      17.3881776
+     ],
+     [
+      78.490106,
+      17.3879765
+     ],
+     [
+      78.4901262,
+      17.3875777
+     ],
+     [
+      78.4901136,
+      17.3874519
+     ],
+     [
+      78.4900931,
+      17.3872409
+     ],
+     [
+      78.4900129,
+      17.3860109
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 28110954,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4910179,
+      17.3874484
+     ],
+     [
+      78.4912732,
+      17.3876852
+     ],
+     [
+      78.4912934,
+      17.3876941
+     ],
+     [
+      78.4913199,
+      17.3876967
+     ],
+     [
+      78.4914688,
+      17.3876769
+     ],
+     [
+      78.4922231,
+      17.3875937
+     ],
+     [
+      78.4923566,
+      17.3875566
+     ],
+     [
+      78.4924604,
+      17.3875055
+     ],
+     [
+      78.4931954,
+      17.3873448
+     ],
+     [
+      78.4934035,
+      17.387304
+     ],
+     [
+      78.4936324,
+      17.3872601
+     ],
+     [
+      78.4939763,
+      17.3871941
+     ],
+     [
+      78.4942193,
+      17.3871686
+     ],
+     [
+      78.4950606,
+      17.3871388
+     ],
+     [
+      78.4951498,
+      17.3871274
+     ],
+     [
+      78.4955289,
+      17.3870837
+     ],
+     [
+      78.4956387,
+      17.3870687
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 28110958,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4902583,
+      17.3899155
+     ],
+     [
+      78.4905335,
+      17.3898764
+     ],
+     [
+      78.4906463,
+      17.3898558
+     ],
+     [
+      78.4907769,
+      17.3898045
+     ],
+     [
+      78.491095,
+      17.3896315
+     ],
+     [
+      78.4913354,
+      17.3894941
+     ],
+     [
+      78.4914041,
+      17.3894632
+     ],
+     [
+      78.4917592,
+      17.3893419
+     ],
+     [
+      78.4921701,
+      17.3891802
+     ],
+     [
+      78.4923164,
+      17.3891077
+     ],
+     [
+      78.4927952,
+      17.3889498
+     ],
+     [
+      78.4929324,
+      17.3889039
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 28110959,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4889055,
+      17.3806439
+     ],
+     [
+      78.4890152,
+      17.3815864
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 59868536,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4881774,
+      17.3833159
+     ],
+     [
+      78.4887404,
+      17.3831581
+     ],
+     [
+      78.4890643,
+      17.3830665
+     ],
+     [
+      78.4894798,
+      17.3829556
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 59869339,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4834966,
+      17.3864788
+     ],
+     [
+      78.4826743,
+      17.3866544
+     ],
+     [
+      78.4826622,
+      17.3866544
+     ],
+     [
+      78.4826314,
+      17.3866493
+     ],
+     [
+      78.4826166,
+      17.3866346
+     ],
+     [
+      78.4826059,
+      17.3866058
+     ],
+     [
+      78.4825559,
+      17.386374
+     ],
+     [
+      78.4823269,
+      17.3853395
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 117259879,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential",
+    "name": "gujarathi galli"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4835568,
+      17.387196
+     ],
+     [
+      78.4835427,
+      17.38678
+     ],
+     [
+      78.4834966,
+      17.3864788
+     ],
+     [
+      78.4832184,
+      17.3851691
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 117259966,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential",
+    "name": "gujarati galli"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4843197,
+      17.3862379
+     ],
+     [
+      78.4842595,
+      17.3859724
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 117260073,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.485071,
+      17.3857967
+     ],
+     [
+      78.4849718,
+      17.385831
+     ],
+     [
+      78.4849387,
+      17.3858424
+     ],
+     [
+      78.4842595,
+      17.3859724
+     ],
+     [
+      78.4841943,
+      17.3859884
+     ],
+     [
+      78.4840945,
+      17.3859915
+     ],
+     [
+      78.4840643,
+      17.3859429
+     ],
+     [
+      78.4838995,
+      17.3850422
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 117260074,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4842635,
+      17.386655
+     ],
+     [
+      78.4838861,
+      17.3867139
+     ],
+     [
+      78.4835427,
+      17.38678
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 117260180,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4841087,
+      17.3850248
+     ],
+     [
+      78.4841981,
+      17.3849134
+     ],
+     [
+      78.4842501,
+      17.3847876
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 119011047,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4844252,
+      17.3849984
+     ],
+     [
+      78.485071,
+      17.3857967
+     ],
+     [
+      78.485328,
+      17.3860741
+     ],
+     [
+      78.4854193,
+      17.3861726
+     ],
+     [
+      78.4860405,
+      17.3868498
+     ],
+     [
+      78.4861996,
+      17.3870261
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 119011048,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary",
+    "name": "Sultan Bazar road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4900931,
+      17.3872409
+     ],
+     [
+      78.4902859,
+      17.3872604
+     ],
+     [
+      78.4905081,
+      17.3873064
+     ],
+     [
+      78.4905607,
+      17.3873092
+     ],
+     [
+      78.4907058,
+      17.387288
+     ],
+     [
+      78.4907426,
+      17.3872957
+     ],
+     [
+      78.4907615,
+      17.387313
+     ],
+     [
+      78.4908229,
+      17.3874717
+     ],
+     [
+      78.4910179,
+      17.3874484
+     ],
+     [
+      78.4922786,
+      17.3872449
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 142301217,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4945693,
+      17.3865544
+     ],
+     [
+      78.4940012,
+      17.3866669
+     ],
+     [
+      78.4939267,
+      17.386746
+     ],
+     [
+      78.4935467,
+      17.3868138
+     ],
+     [
+      78.4933071,
+      17.3868565
+     ],
+     [
+      78.4928871,
+      17.3869307
+     ],
+     [
+      78.4922576,
+      17.3870435
+     ],
+     [
+      78.4912004,
+      17.3871966
+     ],
+     [
+      78.4911445,
+      17.3869811
+     ],
+     [
+      78.4910339,
+      17.3865859
+     ],
+     [
+      78.4909886,
+      17.3861585
+     ],
+     [
+      78.4910614,
+      17.3859892
+     ],
+     [
+      78.491088,
+      17.3859569
+     ],
+     [
+      78.4911627,
+      17.3859151
+     ],
+     [
+      78.4913545,
+      17.3858555
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 142301219,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4850156,
+      17.3806551
+     ],
+     [
+      78.4849299,
+      17.3807249
+     ],
+     [
+      78.4848365,
+      17.3807961
+     ],
+     [
+      78.4847553,
+      17.3808357
+     ],
+     [
+      78.4846616,
+      17.380868
+     ],
+     [
+      78.4846302,
+      17.3808769
+     ],
+     [
+      78.4841372,
+      17.381016
+     ],
+     [
+      78.4836758,
+      17.381156
+     ],
+     [
+      78.4835416,
+      17.3812072
+     ],
+     [
+      78.4833295,
+      17.3812824
+     ],
+     [
+      78.482996,
+      17.3814141
+     ],
+     [
+      78.4829549,
+      17.3814297
+     ],
+     [
+      78.4827197,
+      17.3815229
+     ],
+     [
+      78.4825847,
+      17.3815812
+     ],
+     [
+      78.4823749,
+      17.3816719
+     ],
+     [
+      78.4817926,
+      17.3819764
+     ],
+     [
+      78.4816626,
+      17.3820304
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 207568781,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Jambagh Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4847769,
+      17.3806013
+     ],
+     [
+      78.4845576,
+      17.3805512
+     ],
+     [
+      78.4843831,
+      17.3805055
+     ],
+     [
+      78.4841663,
+      17.3804286
+     ],
+     [
+      78.4838203,
+      17.3802673
+     ],
+     [
+      78.4835547,
+      17.3801086
+     ],
+     [
+      78.4833884,
+      17.3800011
+     ],
+     [
+      78.4832034,
+      17.379845
+     ],
+     [
+      78.4829968,
+      17.3796504
+     ],
+     [
+      78.4828987,
+      17.379532
+     ],
+     [
+      78.4828313,
+      17.3794508
+     ],
+     [
+      78.4827045,
+      17.3792153
+     ],
+     [
+      78.4825274,
+      17.3789056
+     ],
+     [
+      78.4824228,
+      17.3787392
+     ],
+     [
+      78.4823493,
+      17.3786281
+     ],
+     [
+      78.4822196,
+      17.3784318
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 207830809,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk",
+    "name": "Mumbai Highway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4817363,
+      17.3821072
+     ],
+     [
+      78.4818914,
+      17.3820363
+     ],
+     [
+      78.4821198,
+      17.3819005
+     ],
+     [
+      78.4826424,
+      17.3816821
+     ],
+     [
+      78.4830425,
+      17.3815149
+     ],
+     [
+      78.4835423,
+      17.3813375
+     ],
+     [
+      78.4839403,
+      17.3812156
+     ],
+     [
+      78.4845711,
+      17.38103
+     ],
+     [
+      78.4847279,
+      17.3809842
+     ],
+     [
+      78.4848756,
+      17.3809344
+     ],
+     [
+      78.4849729,
+      17.3808873
+     ],
+     [
+      78.4850097,
+      17.3808602
+     ],
+     [
+      78.4850399,
+      17.3808301
+     ],
+     [
+      78.4850544,
+      17.3807966
+     ],
+     [
+      78.4850802,
+      17.3807544
+     ],
+     [
+      78.4850804,
+      17.3806618
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 207830810,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Jambagh Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4821963,
+      17.3786037
+     ],
+     [
+      78.4821712,
+      17.3786208
+     ],
+     [
+      78.4821122,
+      17.3787078
+     ],
+     [
+      78.4820733,
+      17.3788211
+     ],
+     [
+      78.4820961,
+      17.3789279
+     ],
+     [
+      78.4821505,
+      17.3790093
+     ],
+     [
+      78.482306,
+      17.379155
+     ],
+     [
+      78.4825836,
+      17.3794125
+     ],
+     [
+      78.4827294,
+      17.3795054
+     ],
+     [
+      78.4828267,
+      17.37959
+     ],
+     [
+      78.4828869,
+      17.3796504
+     ],
+     [
+      78.4830501,
+      17.3798016
+     ],
+     [
+      78.4832593,
+      17.3799782
+     ],
+     [
+      78.4834222,
+      17.3800967
+     ],
+     [
+      78.4837796,
+      17.3803289
+     ],
+     [
+      78.4840375,
+      17.3804516
+     ],
+     [
+      78.4843107,
+      17.380549
+     ],
+     [
+      78.4846196,
+      17.3806438
+     ],
+     [
+      78.4847291,
+      17.3806774
+     ],
+     [
+      78.4849299,
+      17.3807249
+     ],
+     [
+      78.4850802,
+      17.3807544
+     ],
+     [
+      78.485209,
+      17.380743
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 207830813,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk",
+    "name": "Mumbai Highway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4823159,
+      17.3797278
+     ],
+     [
+      78.4824659,
+      17.3801039
+     ],
+     [
+      78.4826763,
+      17.3807049
+     ],
+     [
+      78.4829677,
+      17.3813512
+     ],
+     [
+      78.482996,
+      17.3814141
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 208176944,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4881309,
+      17.3848971
+     ],
+     [
+      78.4882438,
+      17.3849731
+     ],
+     [
+      78.4886392,
+      17.3849235
+     ],
+     [
+      78.4887616,
+      17.3848746
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 209497073,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4941804,
+      17.3859132
+     ],
+     [
+      78.4929766,
+      17.386119
+     ],
+     [
+      78.4927793,
+      17.3861744
+     ],
+     [
+      78.4926605,
+      17.3860552
+     ],
+     [
+      78.4920378,
+      17.3862074
+     ],
+     [
+      78.491725,
+      17.386256
+     ],
+     [
+      78.4913793,
+      17.3862874
+     ],
+     [
+      78.4911343,
+      17.3862303
+     ],
+     [
+      78.4909886,
+      17.3861585
+     ],
+     [
+      78.4907266,
+      17.3859965
+     ],
+     [
+      78.4906562,
+      17.3859612
+     ],
+     [
+      78.4904126,
+      17.3859193
+     ],
+     [
+      78.4900194,
+      17.3858783
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 209497074,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4881399,
+      17.3848631
+     ],
+     [
+      78.4881309,
+      17.3848971
+     ],
+     [
+      78.4881295,
+      17.3849998
+     ],
+     [
+      78.488145,
+      17.3850369
+     ],
+     [
+      78.4881785,
+      17.3850606
+     ],
+     [
+      78.4882181,
+      17.3850683
+     ],
+     [
+      78.4884514,
+      17.3850548
+     ],
+     [
+      78.4885687,
+      17.3850439
+     ],
+     [
+      78.4886412,
+      17.3850292
+     ],
+     [
+      78.4887062,
+      17.3849729
+     ],
+     [
+      78.4887269,
+      17.3849276
+     ],
+     [
+      78.4887381,
+      17.3849129
+     ],
+     [
+      78.4887616,
+      17.3848746
+     ],
+     [
+      78.4888401,
+      17.3847497
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 209497076,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.48206,
+      17.3807505
+     ],
+     [
+      78.4816694,
+      17.3807326
+     ],
+     [
+      78.4815989,
+      17.3806941
+     ],
+     [
+      78.4815708,
+      17.3806788
+     ],
+     [
+      78.4815282,
+      17.3806384
+     ],
+     [
+      78.4815058,
+      17.3806124
+     ],
+     [
+      78.4814673,
+      17.3805341
+     ],
+     [
+      78.4813882,
+      17.380321
+     ],
+     [
+      78.4813048,
+      17.3801161
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 213636360,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4829549,
+      17.3814297
+     ],
+     [
+      78.4829177,
+      17.3813603
+     ],
+     [
+      78.4828969,
+      17.3813443
+     ],
+     [
+      78.4828667,
+      17.3813315
+     ],
+     [
+      78.4828375,
+      17.3813328
+     ],
+     [
+      78.4827366,
+      17.3813699
+     ],
+     [
+      78.4827179,
+      17.3813897
+     ],
+     [
+      78.4827018,
+      17.3814147
+     ],
+     [
+      78.4826944,
+      17.3814499
+     ],
+     [
+      78.4827197,
+      17.3815229
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 213636362,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.482519,
+      17.3881802
+     ],
+     [
+      78.4825118,
+      17.388247
+     ],
+     [
+      78.4824322,
+      17.3889875
+     ],
+     [
+      78.4824222,
+      17.3890067
+     ],
+     [
+      78.4824047,
+      17.3890195
+     ],
+     [
+      78.482339,
+      17.3890227
+     ],
+     [
+      78.4822914,
+      17.3890259
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 280684275,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4890643,
+      17.3830665
+     ],
+     [
+      78.4892095,
+      17.3836134
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764025,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4906291,
+      17.3843234
+     ],
+     [
+      78.4911019,
+      17.3842792
+     ],
+     [
+      78.4913229,
+      17.3842586
+     ],
+     [
+      78.4914083,
+      17.3842152
+     ],
+     [
+      78.4914447,
+      17.3841836
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764053,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.490106,
+      17.3879765
+     ],
+     [
+      78.4906919,
+      17.3878814
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764073,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4876147,
+      17.3885518
+     ],
+     [
+      78.4870703,
+      17.3888118
+     ],
+     [
+      78.4869742,
+      17.3888554
+     ],
+     [
+      78.4861632,
+      17.389208
+     ],
+     [
+      78.4858861,
+      17.3893427
+     ],
+     [
+      78.485726,
+      17.3894056
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764088,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "tertiary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4898577,
+      17.3817292
+     ],
+     [
+      78.4898711,
+      17.3813595
+     ],
+     [
+      78.4898736,
+      17.3812095
+     ],
+     [
+      78.4898431,
+      17.380742
+     ],
+     [
+      78.4898425,
+      17.3806665
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764090,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4895882,
+      17.3835166
+     ],
+     [
+      78.4892095,
+      17.3836134
+     ],
+     [
+      78.488895,
+      17.3836827
+     ],
+     [
+      78.4887745,
+      17.3838847
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764098,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4901276,
+      17.388733
+     ],
+     [
+      78.489499,
+      17.3888318
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764107,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4888776,
+      17.3815996
+     ],
+     [
+      78.4887569,
+      17.381606
+     ],
+     [
+      78.4886455,
+      17.3816018
+     ],
+     [
+      78.4885932,
+      17.3815878
+     ],
+     [
+      78.4885427,
+      17.3815294
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764117,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4863675,
+      17.3867219
+     ],
+     [
+      78.4865665,
+      17.3867066
+     ],
+     [
+      78.4871777,
+      17.3866994
+     ],
+     [
+      78.4872474,
+      17.3867149
+     ],
+     [
+      78.4872642,
+      17.3870064
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764124,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.495019,
+      17.3878385
+     ],
+     [
+      78.4945376,
+      17.3879318
+     ],
+     [
+      78.4941299,
+      17.3880206
+     ],
+     [
+      78.493691,
+      17.3881379
+     ],
+     [
+      78.4933501,
+      17.3882174
+     ],
+     [
+      78.4932424,
+      17.3882431
+     ],
+     [
+      78.4927239,
+      17.3883587
+     ],
+     [
+      78.4921546,
+      17.3885372
+     ],
+     [
+      78.4911506,
+      17.3885987
+     ],
+     [
+      78.490991,
+      17.3886127
+     ],
+     [
+      78.4909624,
+      17.3885996
+     ],
+     [
+      78.4909064,
+      17.3885545
+     ],
+     [
+      78.4908444,
+      17.3885286
+     ],
+     [
+      78.4901228,
+      17.3886174
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764128,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4900129,
+      17.3860109
+     ],
+     [
+      78.4895733,
+      17.3867051
+     ],
+     [
+      78.4894196,
+      17.386971
+     ],
+     [
+      78.489244,
+      17.3876353
+     ],
+     [
+      78.4892136,
+      17.3877125
+     ],
+     [
+      78.4891921,
+      17.3877691
+     ],
+     [
+      78.4891693,
+      17.3878261
+     ],
+     [
+      78.4891082,
+      17.3878734
+     ],
+     [
+      78.4889673,
+      17.3879394
+     ],
+     [
+      78.4887522,
+      17.3880345
+     ],
+     [
+      78.4886109,
+      17.388126
+     ],
+     [
+      78.4884283,
+      17.3882156
+     ],
+     [
+      78.4882433,
+      17.3883075
+     ],
+     [
+      78.4876515,
+      17.3885966
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764137,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "tertiary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4861632,
+      17.389208
+     ],
+     [
+      78.4864125,
+      17.3894009
+     ],
+     [
+      78.4866718,
+      17.3895633
+     ],
+     [
+      78.4868673,
+      17.3897623
+     ],
+     [
+      78.4869206,
+      17.3898168
+     ],
+     [
+      78.4870031,
+      17.3899549
+     ],
+     [
+      78.4870448,
+      17.3901995
+     ],
+     [
+      78.4870696,
+      17.390324
+     ],
+     [
+      78.4870896,
+      17.3904209
+     ],
+     [
+      78.4871317,
+      17.3905252
+     ],
+     [
+      78.487272,
+      17.3908731
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764149,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4905551,
+      17.3838221
+     ],
+     [
+      78.4905272,
+      17.3837478
+     ],
+     [
+      78.4904842,
+      17.3836726
+     ],
+     [
+      78.4904118,
+      17.3835949
+     ],
+     [
+      78.4903468,
+      17.3835163
+     ],
+     [
+      78.4902153,
+      17.3833631
+     ],
+     [
+      78.4900923,
+      17.3832187
+     ],
+     [
+      78.4900649,
+      17.3831676
+     ],
+     [
+      78.4900158,
+      17.3830946
+     ],
+     [
+      78.4899779,
+      17.3830281
+     ],
+     [
+      78.4899458,
+      17.3829841
+     ],
+     [
+      78.4899051,
+      17.3829541
+     ],
+     [
+      78.4898657,
+      17.3829275
+     ],
+     [
+      78.4898478,
+      17.3828803
+     ],
+     [
+      78.4898185,
+      17.3828445
+     ],
+     [
+      78.4897913,
+      17.3827925
+     ],
+     [
+      78.4897528,
+      17.3827688
+     ],
+     [
+      78.4897313,
+      17.3826716
+     ],
+     [
+      78.4896788,
+      17.3825509
+     ],
+     [
+      78.4896617,
+      17.3823133
+     ],
+     [
+      78.4896619,
+      17.3823113
+     ],
+     [
+      78.4896769,
+      17.3821194
+     ],
+     [
+      78.4896625,
+      17.3817322
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764151,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.483639,
+      17.3883336
+     ],
+     [
+      78.4837344,
+      17.3881846
+     ],
+     [
+      78.483819,
+      17.3880577
+     ],
+     [
+      78.4839148,
+      17.387933
+     ],
+     [
+      78.4839519,
+      17.3877376
+     ],
+     [
+      78.4839512,
+      17.3874656
+     ],
+     [
+      78.4839278,
+      17.3872589
+     ],
+     [
+      78.4839545,
+      17.3871648
+     ],
+     [
+      78.4839601,
+      17.3870469
+     ],
+     [
+      78.4838861,
+      17.3867139
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 281764154,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4825449,
+      17.38762
+     ],
+     [
+      78.4825771,
+      17.3876437
+     ],
+     [
+      78.4826421,
+      17.3876559
+     ],
+     [
+      78.4832182,
+      17.3876267
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 299189031,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826754,
+      17.3873668
+     ],
+     [
+      78.4832106,
+      17.387346
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 299189033,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4831133,
+      17.3880649
+     ],
+     [
+      78.4830237,
+      17.3880598
+     ],
+     [
+      78.4826502,
+      17.3880371
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 299189037,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4832106,
+      17.387346
+     ],
+     [
+      78.4832182,
+      17.3876267
+     ],
+     [
+      78.4832137,
+      17.3876796
+     ],
+     [
+      78.4832081,
+      17.3877801
+     ],
+     [
+      78.4831987,
+      17.3878454
+     ],
+     [
+      78.4831804,
+      17.3879258
+     ],
+     [
+      78.4831448,
+      17.3880396
+     ],
+     [
+      78.4831133,
+      17.3880649
+     ],
+     [
+      78.4830985,
+      17.3882063
+     ],
+     [
+      78.4830888,
+      17.3882577
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 299189041,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4915127,
+      17.3815472
+     ],
+     [
+      78.4912862,
+      17.3823087
+     ],
+     [
+      78.4910689,
+      17.3830168
+     ],
+     [
+      78.4908637,
+      17.3835297
+     ],
+     [
+      78.4907655,
+      17.3837603
+     ],
+     [
+      78.4906505,
+      17.384071
+     ],
+     [
+      78.49057,
+      17.3842835
+     ],
+     [
+      78.4905137,
+      17.3843347
+     ],
+     [
+      78.4904641,
+      17.3843667
+     ],
+     [
+      78.4904185,
+      17.3843884
+     ],
+     [
+      78.4901261,
+      17.3844499
+     ],
+     [
+      78.4897811,
+      17.384517
+     ],
+     [
+      78.4895226,
+      17.3845651
+     ],
+     [
+      78.4892249,
+      17.3846265
+     ],
+     [
+      78.4888467,
+      17.3847007
+     ],
+     [
+      78.4881605,
+      17.3847734
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310175548,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Main Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4843111,
+      17.3848636
+     ],
+     [
+      78.4842501,
+      17.3847876
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310175550,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "turrebhaz khan road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4844252,
+      17.3849984
+     ],
+     [
+      78.4846832,
+      17.3850401
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310183962,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Koti Women's College Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4870524,
+      17.3848645
+     ],
+     [
+      78.4871249,
+      17.3849418
+     ],
+     [
+      78.4871837,
+      17.3850061
+     ],
+     [
+      78.4872629,
+      17.385131
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310183965,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary_link"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4876389,
+      17.3848714
+     ],
+     [
+      78.4877308,
+      17.3848721
+     ],
+     [
+      78.4881399,
+      17.3848631
+     ],
+     [
+      78.4888401,
+      17.3847497
+     ],
+     [
+      78.4892066,
+      17.3846894
+     ],
+     [
+      78.4896184,
+      17.3846092
+     ],
+     [
+      78.4897969,
+      17.3845742
+     ],
+     [
+      78.4904325,
+      17.3844439
+     ],
+     [
+      78.490519,
+      17.3844088
+     ],
+     [
+      78.4905797,
+      17.3843708
+     ],
+     [
+      78.4906291,
+      17.3843234
+     ],
+     [
+      78.4906545,
+      17.3842541
+     ],
+     [
+      78.4908235,
+      17.3837792
+     ],
+     [
+      78.4908772,
+      17.3836474
+     ],
+     [
+      78.4911239,
+      17.383042
+     ],
+     [
+      78.4913492,
+      17.3823266
+     ],
+     [
+      78.4915759,
+      17.3816393
+     ],
+     [
+      78.491604,
+      17.3815625
+     ],
+     [
+      78.4916416,
+      17.3814217
+     ],
+     [
+      78.4916751,
+      17.3811594
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310183967,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Main Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4916829,
+      17.3805355
+     ],
+     [
+      78.4915814,
+      17.380612
+     ],
+     [
+      78.4915013,
+      17.3806739
+     ],
+     [
+      78.4914426,
+      17.3807115
+     ],
+     [
+      78.4914,
+      17.3807326
+     ],
+     [
+      78.4913652,
+      17.3807434
+     ],
+     [
+      78.4912553,
+      17.380759
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310183980,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk_link"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4879564,
+      17.3867486
+     ],
+     [
+      78.4888793,
+      17.3866631
+     ],
+     [
+      78.4888943,
+      17.386742
+     ],
+     [
+      78.4889363,
+      17.3867367
+     ],
+     [
+      78.4895733,
+      17.3867051
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310302376,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4894708,
+      17.3827652
+     ],
+     [
+      78.4885174,
+      17.3830097
+     ],
+     [
+      78.4879824,
+      17.3831259
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 310303133,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4861996,
+      17.3870261
+     ],
+     [
+      78.4861358,
+      17.3872963
+     ],
+     [
+      78.4860185,
+      17.3877936
+     ],
+     [
+      78.4859875,
+      17.3879815
+     ],
+     [
+      78.4859646,
+      17.3881206
+     ],
+     [
+      78.4858726,
+      17.3886789
+     ],
+     [
+      78.4857344,
+      17.3893592
+     ],
+     [
+      78.485726,
+      17.3894056
+     ],
+     [
+      78.4856605,
+      17.3895166
+     ],
+     [
+      78.4855787,
+      17.3897834
+     ],
+     [
+      78.4855235,
+      17.3898891
+     ],
+     [
+      78.485484,
+      17.3900264
+     ],
+     [
+      78.4854805,
+      17.3901681
+     ],
+     [
+      78.4854896,
+      17.3902509
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 312387019,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4768065,
+      17.3884121
+     ],
+     [
+      78.4769596,
+      17.3881186
+     ],
+     [
+      78.4772014,
+      17.3877651
+     ],
+     [
+      78.4775726,
+      17.3873275
+     ],
+     [
+      78.4780249,
+      17.386928
+     ],
+     [
+      78.4780692,
+      17.3868761
+     ],
+     [
+      78.4781202,
+      17.3868181
+     ],
+     [
+      78.4787137,
+      17.3863358
+     ],
+     [
+      78.4788555,
+      17.3862207
+     ],
+     [
+      78.4789401,
+      17.3861519
+     ],
+     [
+      78.4791281,
+      17.3859956
+     ],
+     [
+      78.4792692,
+      17.3858945
+     ],
+     [
+      78.4793995,
+      17.385858
+     ],
+     [
+      78.4795103,
+      17.385837
+     ],
+     [
+      78.4799566,
+      17.3857524
+     ],
+     [
+      78.4801137,
+      17.3857267
+     ],
+     [
+      78.480403,
+      17.3856621
+     ],
+     [
+      78.4806689,
+      17.385582
+     ],
+     [
+      78.481007,
+      17.3855385
+     ],
+     [
+      78.4810159,
+      17.3855323
+     ],
+     [
+      78.4813583,
+      17.3855053
+     ],
+     [
+      78.481546,
+      17.3854731
+     ],
+     [
+      78.4815702,
+      17.385469
+     ],
+     [
+      78.4821112,
+      17.3853764
+     ],
+     [
+      78.4823269,
+      17.3853395
+     ],
+     [
+      78.4826126,
+      17.3852928
+     ],
+     [
+      78.4832184,
+      17.3851691
+     ],
+     [
+      78.4834762,
+      17.3851211
+     ],
+     [
+      78.4838995,
+      17.3850422
+     ],
+     [
+      78.4841087,
+      17.3850248
+     ],
+     [
+      78.4844252,
+      17.3849984
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 313337280,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Bank Street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4861996,
+      17.3870261
+     ],
+     [
+      78.4863675,
+      17.3867219
+     ],
+     [
+      78.4865763,
+      17.3861832
+     ],
+     [
+      78.4866795,
+      17.3859516
+     ],
+     [
+      78.4866899,
+      17.3859281
+     ],
+     [
+      78.4867935,
+      17.3857516
+     ],
+     [
+      78.486982,
+      17.3855163
+     ],
+     [
+      78.4870964,
+      17.3853888
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 314358589,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4890098,
+      17.3907159
+     ],
+     [
+      78.4887768,
+      17.3902134
+     ],
+     [
+      78.488733,
+      17.390119
+     ],
+     [
+      78.4886677,
+      17.3899886
+     ],
+     [
+      78.4883596,
+      17.3895656
+     ],
+     [
+      78.4883045,
+      17.389493
+     ],
+     [
+      78.4881977,
+      17.3893472
+     ],
+     [
+      78.4881276,
+      17.3892595
+     ],
+     [
+      78.4878937,
+      17.3889295
+     ],
+     [
+      78.4876515,
+      17.3885966
+     ],
+     [
+      78.4876147,
+      17.3885518
+     ],
+     [
+      78.4872977,
+      17.388211
+     ],
+     [
+      78.4870186,
+      17.387911
+     ],
+     [
+      78.4863509,
+      17.3871955
+     ],
+     [
+      78.4861996,
+      17.3870261
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 315704395,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary",
+    "name": "Sultan Bazar road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.485209,
+      17.380743
+     ],
+     [
+      78.4854208,
+      17.3807181
+     ],
+     [
+      78.485956,
+      17.3806766
+     ],
+     [
+      78.4863029,
+      17.3806633
+     ],
+     [
+      78.4870675,
+      17.3806477
+     ],
+     [
+      78.4876963,
+      17.3806439
+     ],
+     [
+      78.4882776,
+      17.380635
+     ],
+     [
+      78.4889055,
+      17.3806439
+     ],
+     [
+      78.4895019,
+      17.3807098
+     ],
+     [
+      78.4898431,
+      17.380742
+     ],
+     [
+      78.4904442,
+      17.3807534
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 316620685,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk",
+    "name": "Mumbai Highway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4889437,
+      17.3841023
+     ],
+     [
+      78.4887745,
+      17.3838847
+     ],
+     [
+      78.4886635,
+      17.3837421
+     ],
+     [
+      78.4881774,
+      17.3833159
+     ],
+     [
+      78.4880058,
+      17.3831809
+     ],
+     [
+      78.4879911,
+      17.3831553
+     ],
+     [
+      78.4879824,
+      17.3831259
+     ],
+     [
+      78.4879804,
+      17.3830884
+     ],
+     [
+      78.48804,
+      17.3822306
+     ],
+     [
+      78.4880474,
+      17.3821692
+     ],
+     [
+      78.4880642,
+      17.382118
+     ],
+     [
+      78.4881185,
+      17.382093
+     ],
+     [
+      78.4881936,
+      17.3820841
+     ],
+     [
+      78.4890605,
+      17.3820015
+     ],
+     [
+      78.4890963,
+      17.3819972
+     ],
+     [
+      78.4893627,
+      17.3819661
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355687983,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential",
+    "name": "Esamia Bazar Rd"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4869742,
+      17.3888554
+     ],
+     [
+      78.4867865,
+      17.3885634
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688017,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential",
+    "name": "Moti Singh Ln"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4858726,
+      17.3886789
+     ],
+     [
+      78.4860196,
+      17.3886213
+     ],
+     [
+      78.4861123,
+      17.3885924
+     ],
+     [
+      78.4862355,
+      17.3885482
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688018,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street",
+    "name": "Moti Singh Ln"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4846906,
+      17.3847654
+     ],
+     [
+      78.484692,
+      17.3847986
+     ],
+     [
+      78.4847087,
+      17.3848322
+     ],
+     [
+      78.4847295,
+      17.3848498
+     ],
+     [
+      78.4847664,
+      17.3848517
+     ],
+     [
+      78.4848107,
+      17.3848527
+     ],
+     [
+      78.4857393,
+      17.384739
+     ],
+     [
+      78.4859222,
+      17.3847007
+     ],
+     [
+      78.4861127,
+      17.384627
+     ],
+     [
+      78.4862706,
+      17.3845105
+     ],
+     [
+      78.4864352,
+      17.3843431
+     ],
+     [
+      78.4865391,
+      17.3842226
+     ],
+     [
+      78.4866302,
+      17.3841095
+     ],
+     [
+      78.4867214,
+      17.3840473
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688364,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826126,
+      17.3852928
+     ],
+     [
+      78.4825703,
+      17.3849406
+     ],
+     [
+      78.482565,
+      17.3848364
+     ],
+     [
+      78.4825435,
+      17.3847122
+     ],
+     [
+      78.4824872,
+      17.3845484
+     ],
+     [
+      78.4824242,
+      17.3844345
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688399,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4858861,
+      17.3893427
+     ],
+     [
+      78.4858921,
+      17.389489
+     ],
+     [
+      78.4859788,
+      17.3897253
+     ],
+     [
+      78.4860526,
+      17.3898423
+     ],
+     [
+      78.4860913,
+      17.3899572
+     ],
+     [
+      78.4861146,
+      17.3900741
+     ],
+     [
+      78.4861419,
+      17.3902851
+     ],
+     [
+      78.4861647,
+      17.3903327
+     ],
+     [
+      78.4865285,
+      17.3901983
+     ],
+     [
+      78.4866948,
+      17.3901843
+     ],
+     [
+      78.486888,
+      17.3902014
+     ],
+     [
+      78.4869356,
+      17.3902072
+     ],
+     [
+      78.486998,
+      17.3902091
+     ],
+     [
+      78.4870448,
+      17.3901995
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688448,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4899643,
+      17.3855162
+     ],
+     [
+      78.4895826,
+      17.3855385
+     ],
+     [
+      78.4893932,
+      17.3855531
+     ],
+     [
+      78.4892142,
+      17.3855461
+     ],
+     [
+      78.4891511,
+      17.3855518
+     ],
+     [
+      78.4891257,
+      17.3855678
+     ],
+     [
+      78.489117,
+      17.3855877
+     ],
+     [
+      78.4891116,
+      17.3856043
+     ],
+     [
+      78.4891256,
+      17.385668
+     ],
+     [
+      78.4891109,
+      17.3856964
+     ],
+     [
+      78.4890901,
+      17.385722
+     ],
+     [
+      78.4890204,
+      17.385747
+     ],
+     [
+      78.4889185,
+      17.3857726
+     ],
+     [
+      78.488889,
+      17.3857899
+     ],
+     [
+      78.4888843,
+      17.3858404
+     ],
+     [
+      78.488887,
+      17.3860209
+     ],
+     [
+      78.4888756,
+      17.3860676
+     ],
+     [
+      78.4888521,
+      17.3861002
+     ],
+     [
+      78.4888266,
+      17.386129
+     ],
+     [
+      78.4888186,
+      17.3861514
+     ],
+     [
+      78.4888793,
+      17.3866631
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688482,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826752,
+      17.3825719
+     ],
+     [
+      78.4830399,
+      17.3829062
+     ],
+     [
+      78.4830966,
+      17.3829373
+     ],
+     [
+      78.4831609,
+      17.3829595
+     ],
+     [
+      78.4832618,
+      17.3829785
+     ],
+     [
+      78.4834333,
+      17.3829913
+     ],
+     [
+      78.4835466,
+      17.3829828
+     ],
+     [
+      78.4835852,
+      17.3829799
+     ],
+     [
+      78.4838574,
+      17.3829651
+     ],
+     [
+      78.4840392,
+      17.3829588
+     ],
+     [
+      78.484193,
+      17.3829534
+     ],
+     [
+      78.4846124,
+      17.3829115
+     ],
+     [
+      78.4846382,
+      17.382898
+     ],
+     [
+      78.4846562,
+      17.3828704
+     ],
+     [
+      78.4846616,
+      17.3828427
+     ],
+     [
+      78.4846236,
+      17.382666
+     ],
+     [
+      78.4845393,
+      17.3822954
+     ],
+     [
+      78.4845208,
+      17.3822804
+     ],
+     [
+      78.4844922,
+      17.3822753
+     ],
+     [
+      78.4843564,
+      17.3823082
+     ],
+     [
+      78.4840701,
+      17.382391
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688563,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4846906,
+      17.3847654
+     ],
+     [
+      78.4847469,
+      17.3842877
+     ],
+     [
+      78.4847577,
+      17.3841721
+     ],
+     [
+      78.4848293,
+      17.383828
+     ],
+     [
+      78.4849408,
+      17.3836449
+     ],
+     [
+      78.4850211,
+      17.3835342
+     ],
+     [
+      78.4851817,
+      17.3833512
+     ],
+     [
+      78.4853289,
+      17.383232
+     ],
+     [
+      78.4854136,
+      17.3831937
+     ],
+     [
+      78.4855028,
+      17.3831979
+     ],
+     [
+      78.4857616,
+      17.3832064
+     ],
+     [
+      78.4859266,
+      17.3832277
+     ],
+     [
+      78.4859569,
+      17.3833171
+     ],
+     [
+      78.4860342,
+      17.3834815
+     ],
+     [
+      78.4860572,
+      17.3835864
+     ],
+     [
+      78.4861494,
+      17.3837091
+     ],
+     [
+      78.4862922,
+      17.3838109
+     ],
+     [
+      78.4864993,
+      17.3839339
+     ],
+     [
+      78.4867214,
+      17.3840473
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688588,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4867214,
+      17.3840473
+     ],
+     [
+      78.487106,
+      17.3840689
+     ],
+     [
+      78.4876677,
+      17.3841023
+     ],
+     [
+      78.4877738,
+      17.3841063
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688794,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4896035,
+      17.3859259
+     ],
+     [
+      78.4895826,
+      17.3855385
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355688891,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4823749,
+      17.3816719
+     ],
+     [
+      78.4820882,
+      17.380973
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355689160,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4835475,
+      17.3892613
+     ],
+     [
+      78.4836573,
+      17.3883401
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355689351,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4846236,
+      17.382666
+     ],
+     [
+      78.4854129,
+      17.3825259
+     ],
+     [
+      78.4854438,
+      17.3825176
+     ],
+     [
+      78.4854631,
+      17.3825013
+     ],
+     [
+      78.4854706,
+      17.3824768
+     ],
+     [
+      78.4854645,
+      17.3824494
+     ],
+     [
+      78.4851118,
+      17.3816125
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355690200,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4898736,
+      17.3812095
+     ],
+     [
+      78.4901264,
+      17.3812193
+     ],
+     [
+      78.4901543,
+      17.3812323
+     ],
+     [
+      78.4901664,
+      17.3812643
+     ],
+     [
+      78.4901679,
+      17.3813509
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355690462,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4885174,
+      17.3830097
+     ],
+     [
+      78.4884091,
+      17.3826637
+     ],
+     [
+      78.4883544,
+      17.3824521
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355691279,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4912129,
+      17.3849221
+     ],
+     [
+      78.4911814,
+      17.3846855
+     ],
+     [
+      78.4917847,
+      17.384602
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355691480,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4881399,
+      17.3848631
+     ],
+     [
+      78.4881605,
+      17.3847734
+     ],
+     [
+      78.4884309,
+      17.3843834
+     ],
+     [
+      78.4885975,
+      17.3841936
+     ],
+     [
+      78.4889437,
+      17.3841023
+     ],
+     [
+      78.489689,
+      17.3839401
+     ],
+     [
+      78.4902462,
+      17.3838787
+     ],
+     [
+      78.4905551,
+      17.3838221
+     ],
+     [
+      78.4907655,
+      17.3837603
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355691910,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4907175,
+      17.3870113
+     ],
+     [
+      78.4908027,
+      17.3870053
+     ],
+     [
+      78.4911445,
+      17.3869811
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355692593,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4883596,
+      17.3895656
+     ],
+     [
+      78.4888338,
+      17.3893255
+     ],
+     [
+      78.4888916,
+      17.3892979
+     ],
+     [
+      78.4889111,
+      17.3892966
+     ],
+     [
+      78.4889238,
+      17.3893036
+     ],
+     [
+      78.488948,
+      17.389342
+     ],
+     [
+      78.4890304,
+      17.3895014
+     ],
+     [
+      78.4890298,
+      17.3895154
+     ],
+     [
+      78.4890137,
+      17.3895334
+     ],
+     [
+      78.4887508,
+      17.3896428
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355692840,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4843894,
+      17.3884445
+     ],
+     [
+      78.4844233,
+      17.3880126
+     ],
+     [
+      78.4844376,
+      17.3877753
+     ],
+     [
+      78.4842456,
+      17.3877494
+     ],
+     [
+      78.4842488,
+      17.3874274
+     ],
+     [
+      78.4842914,
+      17.3874051
+     ],
+     [
+      78.4849992,
+      17.3873929
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355693338,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4821029,
+      17.3808872
+     ],
+     [
+      78.4824739,
+      17.3807628
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355693763,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.489444,
+      17.3825711
+     ],
+     [
+      78.4895508,
+      17.3825592
+     ],
+     [
+      78.4896788,
+      17.3825509
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355694706,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4884091,
+      17.3826637
+     ],
+     [
+      78.4891939,
+      17.3824804
+     ],
+     [
+      78.4894268,
+      17.3824306
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355695952,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4834966,
+      17.3864788
+     ],
+     [
+      78.48383,
+      17.3863992
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355696187,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4913354,
+      17.3894941
+     ],
+     [
+      78.4912004,
+      17.3888799
+     ],
+     [
+      78.4911506,
+      17.3885987
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355699691,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4892138,
+      17.3884207
+     ],
+     [
+      78.4893516,
+      17.388378
+     ],
+     [
+      78.4901078,
+      17.3881776
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355699960,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4838858,
+      17.3819477
+     ],
+     [
+      78.4842748,
+      17.3818562
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355701500,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.488895,
+      17.3836827
+     ],
+     [
+      78.4887404,
+      17.3831581
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355702065,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4889673,
+      17.3879394
+     ],
+     [
+      78.4888255,
+      17.3874652
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355702323,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4903653,
+      17.3847321
+     ],
+     [
+      78.4905731,
+      17.3846871
+     ],
+     [
+      78.4907442,
+      17.3846198
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355703321,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4827177,
+      17.382096
+     ],
+     [
+      78.4827955,
+      17.3820186
+     ],
+     [
+      78.4828406,
+      17.3819735
+     ],
+     [
+      78.4828843,
+      17.3819434
+     ],
+     [
+      78.483084,
+      17.3818147
+     ],
+     [
+      78.4831859,
+      17.3817507
+     ],
+     [
+      78.4833415,
+      17.381688
+     ],
+     [
+      78.4835066,
+      17.3817093
+     ],
+     [
+      78.4836405,
+      17.3817263
+     ],
+     [
+      78.4837612,
+      17.3817328
+     ],
+     [
+      78.4838082,
+      17.3817635
+     ],
+     [
+      78.4838451,
+      17.3818133
+     ],
+     [
+      78.4838858,
+      17.3819477
+     ],
+     [
+      78.4840217,
+      17.3823931
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355703389,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4856157,
+      17.3857558
+     ],
+     [
+      78.4858831,
+      17.3857982
+     ],
+     [
+      78.4859358,
+      17.385195
+     ],
+     [
+      78.4859616,
+      17.3849388
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355704728,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4827183,
+      17.3896011
+     ],
+     [
+      78.4826979,
+      17.3895509
+     ],
+     [
+      78.4826688,
+      17.3894795
+     ],
+     [
+      78.4827164,
+      17.389479
+     ],
+     [
+      78.4827358,
+      17.389469
+     ],
+     [
+      78.4827453,
+      17.3894476
+     ],
+     [
+      78.4827874,
+      17.389064
+     ],
+     [
+      78.4828668,
+      17.3883361
+     ],
+     [
+      78.4828577,
+      17.3883135
+     ],
+     [
+      78.4828356,
+      17.3883001
+     ],
+     [
+      78.4827101,
+      17.388284
+     ],
+     [
+      78.4827124,
+      17.3882575
+     ],
+     [
+      78.4827168,
+      17.3882063
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355704760,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4896184,
+      17.3846092
+     ],
+     [
+      78.4896741,
+      17.3848725
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355705555,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4842635,
+      17.386655
+     ],
+     [
+      78.4843004,
+      17.386639
+     ],
+     [
+      78.4843292,
+      17.3866173
+     ],
+     [
+      78.4843279,
+      17.3865776
+     ],
+     [
+      78.4842823,
+      17.3864266
+     ],
+     [
+      78.4842816,
+      17.3863901
+     ],
+     [
+      78.4842984,
+      17.386369
+     ],
+     [
+      78.4843185,
+      17.3863639
+     ],
+     [
+      78.4848079,
+      17.3862808
+     ],
+     [
+      78.4847764,
+      17.3861097
+     ],
+     [
+      78.4850039,
+      17.3860569
+     ],
+     [
+      78.4849718,
+      17.385831
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355706054,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4895662,
+      17.3892192
+     ],
+     [
+      78.4892182,
+      17.3893593
+     ],
+     [
+      78.489188,
+      17.3893593
+     ],
+     [
+      78.4891498,
+      17.3893452
+     ],
+     [
+      78.4891243,
+      17.3893068
+     ],
+     [
+      78.489003,
+      17.3889859
+     ],
+     [
+      78.4889921,
+      17.3889742
+     ],
+     [
+      78.488978,
+      17.3889672
+     ],
+     [
+      78.4889662,
+      17.3889686
+     ],
+     [
+      78.4887863,
+      17.3890533
+     ],
+     [
+      78.4886247,
+      17.3891347
+     ],
+     [
+      78.4881977,
+      17.3893472
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355706431,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4851003,
+      17.3865667
+     ],
+     [
+      78.4851667,
+      17.3867248
+     ],
+     [
+      78.4852317,
+      17.3868767
+     ],
+     [
+      78.4852793,
+      17.3869363
+     ],
+     [
+      78.4855436,
+      17.3870659
+     ],
+     [
+      78.4855791,
+      17.3870883
+     ],
+     [
+      78.4856002,
+      17.3871006
+     ],
+     [
+      78.4856261,
+      17.387107
+     ],
+     [
+      78.4856472,
+      17.3871071
+     ],
+     [
+      78.4856629,
+      17.3871039
+     ],
+     [
+      78.4856886,
+      17.3870915
+     ],
+     [
+      78.4860405,
+      17.3868498
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355706654,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4877759,
+      17.384282
+     ],
+     [
+      78.4878375,
+      17.3842899
+     ],
+     [
+      78.4878553,
+      17.3842848
+     ],
+     [
+      78.4878707,
+      17.3842717
+     ],
+     [
+      78.4878761,
+      17.3842467
+     ],
+     [
+      78.4878831,
+      17.3840922
+     ],
+     [
+      78.4879884,
+      17.3840518
+     ],
+     [
+      78.4880481,
+      17.3839674
+     ],
+     [
+      78.4880662,
+      17.3839335
+     ],
+     [
+      78.4880655,
+      17.3837844
+     ],
+     [
+      78.4880347,
+      17.383714
+     ],
+     [
+      78.487983,
+      17.3836826
+     ],
+     [
+      78.4879268,
+      17.3836727
+     ],
+     [
+      78.4878082,
+      17.3836644
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355706715,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4908444,
+      17.3885286
+     ],
+     [
+      78.4908205,
+      17.388482
+     ],
+     [
+      78.4907754,
+      17.3881713
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355706824,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4861123,
+      17.3885924
+     ],
+     [
+      78.4862242,
+      17.3888394
+     ],
+     [
+      78.4862453,
+      17.3888698
+     ],
+     [
+      78.4862668,
+      17.3888774
+     ],
+     [
+      78.4862889,
+      17.3888774
+     ],
+     [
+      78.4863878,
+      17.3888386
+     ],
+     [
+      78.4864764,
+      17.3888036
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355707359,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4876606,
+      17.3891362
+     ],
+     [
+      78.4876529,
+      17.3891702
+     ],
+     [
+      78.4876152,
+      17.38919
+     ],
+     [
+      78.4875878,
+      17.3892044
+     ],
+     [
+      78.4875822,
+      17.3892129
+     ],
+     [
+      78.4875846,
+      17.389224
+     ],
+     [
+      78.4875955,
+      17.389248
+     ],
+     [
+      78.4876273,
+      17.3893247
+     ],
+     [
+      78.4876454,
+      17.3893881
+     ],
+     [
+      78.4876531,
+      17.3894143
+     ],
+     [
+      78.4877028,
+      17.3895366
+     ],
+     [
+      78.4881276,
+      17.3892595
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355707467,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4868673,
+      17.3897623
+     ],
+     [
+      78.4871477,
+      17.3896194
+     ],
+     [
+      78.4871889,
+      17.3895927
+     ],
+     [
+      78.4873686,
+      17.389489
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355707505,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4856511,
+      17.3856496
+     ],
+     [
+      78.4857181,
+      17.3852959
+     ],
+     [
+      78.4857582,
+      17.3852363
+     ],
+     [
+      78.4858251,
+      17.3851937
+     ],
+     [
+      78.4859358,
+      17.385195
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355707875,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4852963,
+      17.3849927
+     ],
+     [
+      78.48521,
+      17.3855832
+     ],
+     [
+      78.4853599,
+      17.3856049
+     ],
+     [
+      78.485439,
+      17.3856165
+     ],
+     [
+      78.4856511,
+      17.3856496
+     ],
+     [
+      78.4856157,
+      17.3857558
+     ],
+     [
+      78.485564,
+      17.3859059
+     ],
+     [
+      78.4855132,
+      17.386045
+     ],
+     [
+      78.4854544,
+      17.3861322
+     ],
+     [
+      78.4854193,
+      17.3861726
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708075,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4835475,
+      17.3892613
+     ],
+     [
+      78.484242,
+      17.3893791
+     ],
+     [
+      78.4843044,
+      17.3893843
+     ],
+     [
+      78.4843406,
+      17.3893804
+     ],
+     [
+      78.4843716,
+      17.389356
+     ],
+     [
+      78.4844425,
+      17.388472
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708243,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4830315,
+      17.3889194
+     ],
+     [
+      78.483074,
+      17.388711
+     ],
+     [
+      78.4831414,
+      17.3883813
+     ],
+     [
+      78.4831496,
+      17.3883241
+     ],
+     [
+      78.4831578,
+      17.3882668
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708303,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4911465,
+      17.3852624
+     ],
+     [
+      78.4911258,
+      17.385145
+     ],
+     [
+      78.4911877,
+      17.3850427
+     ],
+     [
+      78.4912902,
+      17.3849337
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708412,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4905378,
+      17.3821703
+     ],
+     [
+      78.4905776,
+      17.3821598
+     ],
+     [
+      78.4906085,
+      17.382094
+     ],
+     [
+      78.4906694,
+      17.3820082
+     ],
+     [
+      78.4906755,
+      17.3819407
+     ],
+     [
+      78.4907464,
+      17.3818706
+     ],
+     [
+      78.4907352,
+      17.3816154
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708535,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4902462,
+      17.3838787
+     ],
+     [
+      78.4902286,
+      17.3837741
+     ],
+     [
+      78.4901722,
+      17.3836675
+     ],
+     [
+      78.4900224,
+      17.3834471
+     ],
+     [
+      78.4900094,
+      17.3834351
+     ],
+     [
+      78.4899922,
+      17.3834301
+     ],
+     [
+      78.4895882,
+      17.3835166
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708680,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4866878,
+      17.3884906
+     ],
+     [
+      78.486696,
+      17.388491
+     ],
+     [
+      78.4867281,
+      17.388545
+     ],
+     [
+      78.4867563,
+      17.3885585
+     ],
+     [
+      78.4867865,
+      17.3885634
+     ],
+     [
+      78.4869181,
+      17.3884971
+     ],
+     [
+      78.487125,
+      17.388367
+     ],
+     [
+      78.4872977,
+      17.388211
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708750,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.485235,
+      17.3891696
+     ],
+     [
+      78.4854226,
+      17.3891791
+     ],
+     [
+      78.485466,
+      17.3891908
+     ],
+     [
+      78.485547,
+      17.3892281
+     ],
+     [
+      78.4856322,
+      17.3893025
+     ],
+     [
+      78.4857344,
+      17.3893592
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355708775,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4870186,
+      17.387911
+     ],
+     [
+      78.4870909,
+      17.3877537
+     ],
+     [
+      78.48709,
+      17.3875919
+     ],
+     [
+      78.4870443,
+      17.3874703
+     ],
+     [
+      78.4868308,
+      17.3871237
+     ],
+     [
+      78.4867358,
+      17.3870582
+     ],
+     [
+      78.4866264,
+      17.3870412
+     ],
+     [
+      78.4863509,
+      17.3871955
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709092,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4886109,
+      17.388126
+     ],
+     [
+      78.4882835,
+      17.3878849
+     ],
+     [
+      78.4882124,
+      17.3877737
+     ],
+     [
+      78.4881098,
+      17.3874436
+     ],
+     [
+      78.4880836,
+      17.3872989
+     ],
+     [
+      78.4880645,
+      17.3872235
+     ],
+     [
+      78.4880444,
+      17.3871604
+     ],
+     [
+      78.4879564,
+      17.3867486
+     ],
+     [
+      78.4879185,
+      17.3864167
+     ],
+     [
+      78.4878901,
+      17.3861827
+     ],
+     [
+      78.4878616,
+      17.3859486
+     ],
+     [
+      78.4877308,
+      17.3848721
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709127,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4827523,
+      17.382297
+     ],
+     [
+      78.482778,
+      17.3822628
+     ],
+     [
+      78.4827906,
+      17.3822224
+     ],
+     [
+      78.4827885,
+      17.3821804
+     ],
+     [
+      78.482772,
+      17.3821413
+     ],
+     [
+      78.4827429,
+      17.3821097
+     ],
+     [
+      78.4827177,
+      17.382096
+     ],
+     [
+      78.4827045,
+      17.3820889
+     ],
+     [
+      78.4826623,
+      17.3820814
+     ],
+     [
+      78.4826198,
+      17.3820873
+     ],
+     [
+      78.4825815,
+      17.3821058
+     ],
+     [
+      78.4825514,
+      17.3821351
+     ],
+     [
+      78.4825329,
+      17.3821721
+     ],
+     [
+      78.4825277,
+      17.3822128
+     ],
+     [
+      78.4825365,
+      17.3822529
+     ],
+     [
+      78.4825584,
+      17.3822882
+     ],
+     [
+      78.482591,
+      17.3823149
+     ],
+     [
+      78.4826308,
+      17.3823302
+     ],
+     [
+      78.4826737,
+      17.3823325
+     ],
+     [
+      78.4827161,
+      17.3823211
+     ],
+     [
+      78.4827523,
+      17.382297
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709234,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4910689,
+      17.3830168
+     ],
+     [
+      78.4909819,
+      17.3829502
+     ],
+     [
+      78.4909253,
+      17.3828575
+     ],
+     [
+      78.4909126,
+      17.3827655
+     ],
+     [
+      78.4907187,
+      17.3827033
+     ],
+     [
+      78.4906473,
+      17.3826479
+     ],
+     [
+      78.4906116,
+      17.3825628
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709324,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4882433,
+      17.3883075
+     ],
+     [
+      78.4883586,
+      17.3885402
+     ],
+     [
+      78.4883592,
+      17.3885578
+     ],
+     [
+      78.4883448,
+      17.388578
+     ],
+     [
+      78.4883056,
+      17.3886192
+     ],
+     [
+      78.4883022,
+      17.3886356
+     ],
+     [
+      78.4883109,
+      17.3886583
+     ],
+     [
+      78.4883307,
+      17.3886928
+     ],
+     [
+      78.4884303,
+      17.3887692
+     ],
+     [
+      78.4886247,
+      17.3891347
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709360,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4874643,
+      17.3832221
+     ],
+     [
+      78.4874828,
+      17.3829885
+     ],
+     [
+      78.4874853,
+      17.3829557
+     ],
+     [
+      78.4874965,
+      17.382677
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709369,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4870703,
+      17.3888118
+     ],
+     [
+      78.4871857,
+      17.389042
+     ],
+     [
+      78.4871962,
+      17.3890566
+     ],
+     [
+      78.4872096,
+      17.3890665
+     ],
+     [
+      78.4872394,
+      17.3890694
+     ],
+     [
+      78.4872749,
+      17.3890548
+     ],
+     [
+      78.4873954,
+      17.3890122
+     ],
+     [
+      78.4874698,
+      17.3889922
+     ],
+     [
+      78.4875364,
+      17.389002
+     ],
+     [
+      78.4875899,
+      17.3890351
+     ],
+     [
+      78.4875933,
+      17.3890415
+     ],
+     [
+      78.4876407,
+      17.3890974
+     ],
+     [
+      78.4876606,
+      17.3891362
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709451,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4842748,
+      17.3818562
+     ],
+     [
+      78.4851118,
+      17.3816125
+     ],
+     [
+      78.4850434,
+      17.3815036
+     ],
+     [
+      78.4849854,
+      17.3814142
+     ],
+     [
+      78.484945,
+      17.3813723
+     ],
+     [
+      78.4848892,
+      17.3813442
+     ],
+     [
+      78.4848432,
+      17.3813401
+     ],
+     [
+      78.4847946,
+      17.3813449
+     ],
+     [
+      78.4845035,
+      17.3814217
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709469,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4885427,
+      17.3815294
+     ],
+     [
+      78.4871807,
+      17.381464
+     ],
+     [
+      78.4870377,
+      17.3816094
+     ],
+     [
+      78.4869998,
+      17.3820087
+     ],
+     [
+      78.4869359,
+      17.3828821
+     ],
+     [
+      78.4869822,
+      17.3829928
+     ],
+     [
+      78.4871089,
+      17.3830404
+     ],
+     [
+      78.4874643,
+      17.3832221
+     ],
+     [
+      78.4876384,
+      17.3833147
+     ],
+     [
+      78.4877121,
+      17.3833479
+     ],
+     [
+      78.4877698,
+      17.3833902
+     ],
+     [
+      78.4878025,
+      17.3834569
+     ],
+     [
+      78.4878074,
+      17.383467
+     ],
+     [
+      78.4878082,
+      17.3836644
+     ],
+     [
+      78.4877738,
+      17.3841063
+     ],
+     [
+      78.4877759,
+      17.384282
+     ],
+     [
+      78.4877348,
+      17.3847159
+     ],
+     [
+      78.4877272,
+      17.3847958
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709745,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4849182,
+      17.3884882
+     ],
+     [
+      78.4849408,
+      17.3888423
+     ],
+     [
+      78.4849502,
+      17.3888685
+     ],
+     [
+      78.4849975,
+      17.3888708
+     ],
+     [
+      78.4850435,
+      17.3888671
+     ],
+     [
+      78.4851196,
+      17.3888684
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709753,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4820985,
+      17.3798242
+     ],
+     [
+      78.482242,
+      17.3802021
+     ],
+     [
+      78.4823986,
+      17.3806883
+     ],
+     [
+      78.4824454,
+      17.3806872
+     ],
+     [
+      78.4824605,
+      17.380716
+     ],
+     [
+      78.4824739,
+      17.3807628
+     ],
+     [
+      78.4825453,
+      17.3807713
+     ],
+     [
+      78.4826122,
+      17.3807543
+     ],
+     [
+      78.4826763,
+      17.3807049
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709764,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4880632,
+      17.3898322
+     ],
+     [
+      78.4880243,
+      17.3897657
+     ],
+     [
+      78.4880377,
+      17.3896976
+     ],
+     [
+      78.4881136,
+      17.3896252
+     ],
+     [
+      78.4883045,
+      17.389493
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 355709784,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4831414,
+      17.3883813
+     ],
+     [
+      78.483378,
+      17.3884222
+     ],
+     [
+      78.483426,
+      17.3884465
+     ],
+     [
+      78.4834548,
+      17.3884733
+     ],
+     [
+      78.4834659,
+      17.3884977
+     ],
+     [
+      78.4834241,
+      17.3887923
+     ],
+     [
+      78.4833965,
+      17.389004
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 363196139,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4876407,
+      17.3890974
+     ],
+     [
+      78.4878532,
+      17.3889655
+     ],
+     [
+      78.4878937,
+      17.3889295
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 368088868,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.491095,
+      17.3896315
+     ],
+     [
+      78.4909702,
+      17.3889216
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 399627219,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4827914,
+      17.3843862
+     ],
+     [
+      78.4830401,
+      17.3847278
+     ],
+     [
+      78.4830815,
+      17.3847637
+     ],
+     [
+      78.4831531,
+      17.3848734
+     ],
+     [
+      78.4831871,
+      17.3848928
+     ],
+     [
+      78.4832217,
+      17.3848836
+     ],
+     [
+      78.4834063,
+      17.3847473
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 416957557,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4815916,
+      17.3864375
+     ],
+     [
+      78.4821365,
+      17.38633
+     ],
+     [
+      78.4821734,
+      17.3863325
+     ],
+     [
+      78.4822029,
+      17.3863536
+     ],
+     [
+      78.482219,
+      17.3863933
+     ],
+     [
+      78.4823605,
+      17.3873693
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419169698,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4898479,
+      17.3848411
+     ],
+     [
+      78.4896741,
+      17.3848725
+     ],
+     [
+      78.4892704,
+      17.3849418
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419174029,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4925093,
+      17.3887596
+     ],
+     [
+      78.4922345,
+      17.3887653
+     ],
+     [
+      78.4912004,
+      17.3888799
+     ],
+     [
+      78.4909702,
+      17.3889216
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419174032,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4836495,
+      17.3810972
+     ],
+     [
+      78.4834419,
+      17.3806335
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419189067,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4832106,
+      17.387346
+     ],
+     [
+      78.4832031,
+      17.3872189
+     ],
+     [
+      78.4835568,
+      17.387196
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419189070,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4866264,
+      17.3870412
+     ],
+     [
+      78.4865665,
+      17.3867066
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419852431,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4892066,
+      17.3846894
+     ],
+     [
+      78.4892704,
+      17.3849418
+     ],
+     [
+      78.4893932,
+      17.3855531
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419852440,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4908275,
+      17.3849859
+     ],
+     [
+      78.4912129,
+      17.3849221
+     ],
+     [
+      78.4912902,
+      17.3849337
+     ],
+     [
+      78.4918711,
+      17.3848623
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419852443,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4905797,
+      17.3843708
+     ],
+     [
+      78.49071,
+      17.3845627
+     ],
+     [
+      78.4907442,
+      17.3846198
+     ],
+     [
+      78.490805,
+      17.3847518
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419852445,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4915127,
+      17.3815472
+     ],
+     [
+      78.4907352,
+      17.3816154
+     ],
+     [
+      78.4902284,
+      17.3817627
+     ],
+     [
+      78.4901888,
+      17.3817465
+     ],
+     [
+      78.4900955,
+      17.3817852
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 419852447,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.483074,
+      17.388711
+     ],
+     [
+      78.4834241,
+      17.3887923
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 421043790,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4904126,
+      17.3859193
+     ],
+     [
+      78.490452,
+      17.3863249
+     ],
+     [
+      78.4906295,
+      17.3863133
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 421213776,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4916307,
+      17.3808386
+     ],
+     [
+      78.4914437,
+      17.3807956
+     ],
+     [
+      78.4912553,
+      17.380759
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 436397570,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk",
+    "name": "Mumbai Highway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4912553,
+      17.380759
+     ],
+     [
+      78.4910522,
+      17.3807379
+     ],
+     [
+      78.4905314,
+      17.3806744
+     ],
+     [
+      78.4899179,
+      17.3806737
+     ],
+     [
+      78.4898425,
+      17.3806665
+     ],
+     [
+      78.4889649,
+      17.3805824
+     ],
+     [
+      78.4889058,
+      17.3805767
+     ],
+     [
+      78.488316,
+      17.3805692
+     ],
+     [
+      78.4880552,
+      17.3805705
+     ],
+     [
+      78.4873099,
+      17.3805744
+     ],
+     [
+      78.4860578,
+      17.3806067
+     ],
+     [
+      78.4855056,
+      17.3806462
+     ],
+     [
+      78.485274,
+      17.3806618
+     ],
+     [
+      78.4851451,
+      17.3806642
+     ],
+     [
+      78.4850804,
+      17.3806618
+     ],
+     [
+      78.4850156,
+      17.3806551
+     ],
+     [
+      78.4847769,
+      17.3806013
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 436397577,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk",
+    "name": "Mumbai Highway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4904442,
+      17.3807534
+     ],
+     [
+      78.4907472,
+      17.3807777
+     ],
+     [
+      78.491042,
+      17.3808121
+     ],
+     [
+      78.4913265,
+      17.3808774
+     ],
+     [
+      78.4916093,
+      17.3809541
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 436397578,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "trunk",
+    "name": "Mumbai Highway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4817445,
+      17.380997
+     ],
+     [
+      78.4821029,
+      17.3808872
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 454805778,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4897046,
+      17.3878204
+     ],
+     [
+      78.4896619,
+      17.3876043
+     ],
+     [
+      78.4896667,
+      17.3875754
+     ],
+     [
+      78.489799,
+      17.3874969
+     ],
+     [
+      78.4901136,
+      17.3874519
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 544989341,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.487515,
+      17.384798
+     ],
+     [
+      78.4874966,
+      17.3848703
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 694457243,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4852159,
+      17.3875655
+     ],
+     [
+      78.4851587,
+      17.3875701
+     ],
+     [
+      78.4849725,
+      17.3876096
+     ],
+     [
+      78.4849656,
+      17.3876136
+     ],
+     [
+      78.4849066,
+      17.3877032
+     ],
+     [
+      78.4848905,
+      17.3878363
+     ],
+     [
+      78.4848985,
+      17.3880718
+     ],
+     [
+      78.4848998,
+      17.3882011
+     ],
+     [
+      78.4849025,
+      17.3882651
+     ],
+     [
+      78.4849387,
+      17.3882753
+     ],
+     [
+      78.4849763,
+      17.3882766
+     ],
+     [
+      78.4850259,
+      17.3882727
+     ],
+     [
+      78.4851184,
+      17.3882843
+     ],
+     [
+      78.4851399,
+      17.388306
+     ],
+     [
+      78.4851412,
+      17.3883598
+     ],
+     [
+      78.4851292,
+      17.3884391
+     ],
+     [
+      78.4851148,
+      17.3885068
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 694529583,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4820708,
+      17.3847545
+     ],
+     [
+      78.4820211,
+      17.3847505
+     ],
+     [
+      78.4819706,
+      17.3847465
+     ],
+     [
+      78.4818526,
+      17.384737
+     ],
+     [
+      78.481788,
+      17.3847318
+     ],
+     [
+      78.4817268,
+      17.3847269
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 696095867,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4821112,
+      17.3853764
+     ],
+     [
+      78.4820929,
+      17.3852408
+     ],
+     [
+      78.482084,
+      17.3850456
+     ],
+     [
+      78.4820708,
+      17.3847545
+     ],
+     [
+      78.4821231,
+      17.3847308
+     ],
+     [
+      78.4822223,
+      17.3846579
+     ],
+     [
+      78.4822726,
+      17.3844908
+     ],
+     [
+      78.4822646,
+      17.384368
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 696095868,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.482675,
+      17.3830138
+     ],
+     [
+      78.4822565,
+      17.3833799
+     ],
+     [
+      78.4822337,
+      17.3834094
+     ],
+     [
+      78.4822391,
+      17.3834324
+     ],
+     [
+      78.4823558,
+      17.3835674
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 782454882,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4876482,
+      17.3847966
+     ],
+     [
+      78.487515,
+      17.384798
+     ],
+     [
+      78.4873861,
+      17.3847946
+     ],
+     [
+      78.4871316,
+      17.3847936
+     ],
+     [
+      78.4862274,
+      17.3848474
+     ],
+     [
+      78.4856314,
+      17.3848896
+     ],
+     [
+      78.4851642,
+      17.3849353
+     ],
+     [
+      78.4847914,
+      17.3849673
+     ],
+     [
+      78.4846086,
+      17.3849525
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 797826934,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Koti Women's College Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4881605,
+      17.3847734
+     ],
+     [
+      78.4877272,
+      17.3847958
+     ],
+     [
+      78.4876482,
+      17.3847966
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 797826935,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Main Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4875128,
+      17.3823591
+     ],
+     [
+      78.4875184,
+      17.3821749
+     ],
+     [
+      78.4875096,
+      17.3820917
+     ],
+     [
+      78.4874835,
+      17.3820412
+     ],
+     [
+      78.4874312,
+      17.3820098
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 797832191,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4874312,
+      17.3820098
+     ],
+     [
+      78.4869998,
+      17.3820087
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 797832192,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4874965,
+      17.382677
+     ],
+     [
+      78.4875009,
+      17.3825446
+     ],
+     [
+      78.4875128,
+      17.3823591
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798048528,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4869822,
+      17.3829928
+     ],
+     [
+      78.4867015,
+      17.3830149
+     ],
+     [
+      78.4865057,
+      17.3830687
+     ],
+     [
+      78.4863113,
+      17.3831121
+     ],
+     [
+      78.4862026,
+      17.3831378
+     ],
+     [
+      78.4859266,
+      17.3832277
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798048529,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4859266,
+      17.3832277
+     ],
+     [
+      78.4859003,
+      17.3828361
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798048530,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4847577,
+      17.3841721
+     ],
+     [
+      78.4846496,
+      17.3841509
+     ],
+     [
+      78.4842094,
+      17.3840645
+     ],
+     [
+      78.4840653,
+      17.3840362
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798049964,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4890152,
+      17.3815864
+     ],
+     [
+      78.4890605,
+      17.3820015
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798078141,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4890152,
+      17.3815864
+     ],
+     [
+      78.4891498,
+      17.3815785
+     ],
+     [
+      78.4892209,
+      17.3815996
+     ],
+     [
+      78.4892765,
+      17.3816259
+     ],
+     [
+      78.4893235,
+      17.3816912
+     ],
+     [
+      78.4893429,
+      17.3817756
+     ],
+     [
+      78.4893627,
+      17.3819661
+     ],
+     [
+      78.4894268,
+      17.3824306
+     ],
+     [
+      78.489444,
+      17.3825711
+     ],
+     [
+      78.4894708,
+      17.3827652
+     ],
+     [
+      78.4894798,
+      17.3829556
+     ],
+     [
+      78.4895882,
+      17.3835166
+     ],
+     [
+      78.489689,
+      17.3839401
+     ],
+     [
+      78.4897811,
+      17.384517
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798078142,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4877738,
+      17.3841063
+     ],
+     [
+      78.4878831,
+      17.3840922
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798091369,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4874828,
+      17.3829885
+     ],
+     [
+      78.487629,
+      17.3829983
+     ],
+     [
+      78.4877645,
+      17.3830059
+     ],
+     [
+      78.4878208,
+      17.3830241
+     ],
+     [
+      78.487861,
+      17.3830638
+     ],
+     [
+      78.4878744,
+      17.3831496
+     ],
+     [
+      78.4878637,
+      17.3833134
+     ],
+     [
+      78.4878025,
+      17.3834569
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 798091370,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4821672,
+      17.3824994
+     ],
+     [
+      78.4823959,
+      17.3823321
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 800366184,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4839545,
+      17.3871648
+     ],
+     [
+      78.4835568,
+      17.387196
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 822775600,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4855132,
+      17.386045
+     ],
+     [
+      78.4861046,
+      17.3861525
+     ],
+     [
+      78.4861939,
+      17.3854712
+     ],
+     [
+      78.4863397,
+      17.385469
+     ],
+     [
+      78.4863611,
+      17.3854313
+     ],
+     [
+      78.486982,
+      17.3855163
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 822775601,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4902959,
+      17.3889289
+     ],
+     [
+      78.4902207,
+      17.388932
+     ],
+     [
+      78.4901455,
+      17.3889351
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 822775602,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4835052,
+      17.3895837
+     ],
+     [
+      78.4835475,
+      17.3892613
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 822799209,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4891939,
+      17.3824804
+     ],
+     [
+      78.4890963,
+      17.3819972
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 822806864,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4892136,
+      17.3877125
+     ],
+     [
+      78.4892792,
+      17.3877397
+     ],
+     [
+      78.4893329,
+      17.3877691
+     ],
+     [
+      78.489363,
+      17.387803
+     ],
+     [
+      78.4893778,
+      17.3878683
+     ],
+     [
+      78.4894026,
+      17.3880142
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 822820673,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4900129,
+      17.3860109
+     ],
+     [
+      78.4900194,
+      17.3858783
+     ],
+     [
+      78.4899643,
+      17.3855162
+     ],
+     [
+      78.4898785,
+      17.3850187
+     ],
+     [
+      78.4898479,
+      17.3848411
+     ],
+     [
+      78.4897969,
+      17.3845742
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 825777403,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "tertiary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4874966,
+      17.3848703
+     ],
+     [
+      78.4872629,
+      17.385131
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 947762227,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4901262,
+      17.3875777
+     ],
+     [
+      78.4901963,
+      17.3875804
+     ],
+     [
+      78.4904548,
+      17.3875656
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 995461020,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4909792,
+      17.387235
+     ],
+     [
+      78.4912004,
+      17.3871966
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 995462023,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4911506,
+      17.3885987
+     ],
+     [
+      78.4910113,
+      17.3878296
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1119782850,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4910113,
+      17.3878296
+     ],
+     [
+      78.4909593,
+      17.3877418
+     ],
+     [
+      78.4908492,
+      17.3876818
+     ],
+     [
+      78.4908229,
+      17.3874717
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1119782851,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.485328,
+      17.3860741
+     ],
+     [
+      78.4850402,
+      17.3861932
+     ],
+     [
+      78.4850629,
+      17.3864053
+     ],
+     [
+      78.4848023,
+      17.3864501
+     ],
+     [
+      78.4847519,
+      17.3864732
+     ],
+     [
+      78.4847415,
+      17.3865458
+     ],
+     [
+      78.4846985,
+      17.3865858
+     ],
+     [
+      78.4844702,
+      17.3866307
+     ],
+     [
+      78.4843292,
+      17.3866173
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1122600943,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4827303,
+      17.3818093
+     ],
+     [
+      78.4828406,
+      17.3819735
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1161310550,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826424,
+      17.3816821
+     ],
+     [
+      78.4827303,
+      17.3818093
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1161310551,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4874425,
+      17.3865564
+     ],
+     [
+      78.4875205,
+      17.386489
+     ],
+     [
+      78.4876228,
+      17.3864634
+     ],
+     [
+      78.487657,
+      17.386458
+     ],
+     [
+      78.4878437,
+      17.3864285
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188575737,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.487657,
+      17.386458
+     ],
+     [
+      78.4876045,
+      17.3860326
+     ],
+     [
+      78.4876295,
+      17.3859637
+     ],
+     [
+      78.4878048,
+      17.3859523
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188576253,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4878048,
+      17.3859523
+     ],
+     [
+      78.4878616,
+      17.3859486
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188576254,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4878437,
+      17.3864285
+     ],
+     [
+      78.4879185,
+      17.3864167
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188576255,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4866795,
+      17.3859516
+     ],
+     [
+      78.4868576,
+      17.3860026
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188576628,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4868576,
+      17.3860026
+     ],
+     [
+      78.487008,
+      17.3860246
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188576629,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4889055,
+      17.3806439
+     ],
+     [
+      78.4889058,
+      17.3805767
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1188631097,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4899414,
+      17.3817306
+     ],
+     [
+      78.4899595,
+      17.3818576
+     ],
+     [
+      78.4899591,
+      17.3819574
+     ],
+     [
+      78.489922,
+      17.3820267
+     ],
+     [
+      78.4898889,
+      17.3820616
+     ],
+     [
+      78.4898852,
+      17.3822911
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189139411,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4899591,
+      17.3819574
+     ],
+     [
+      78.4901105,
+      17.3818473
+     ],
+     [
+      78.4900955,
+      17.3817852
+     ],
+     [
+      78.4900791,
+      17.3817529
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189139857,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4900791,
+      17.3817529
+     ],
+     [
+      78.4899414,
+      17.3817306
+     ],
+     [
+      78.4898577,
+      17.3817292
+     ],
+     [
+      78.4896625,
+      17.3817322
+     ],
+     [
+      78.4893429,
+      17.3817756
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189139858,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4907352,
+      17.3816154
+     ],
+     [
+      78.4906426,
+      17.3815175
+     ],
+     [
+      78.4906194,
+      17.3814346
+     ],
+     [
+      78.4906065,
+      17.3813493
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189288367,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.487106,
+      17.3840689
+     ],
+     [
+      78.4871347,
+      17.3836683
+     ],
+     [
+      78.4876379,
+      17.383681
+     ],
+     [
+      78.4876867,
+      17.3837032
+     ],
+     [
+      78.4876677,
+      17.3841023
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189289581,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4880749,
+      17.3854535
+     ],
+     [
+      78.4880625,
+      17.3853598
+     ],
+     [
+      78.4880969,
+      17.3852765
+     ],
+     [
+      78.488144,
+      17.3852355
+     ],
+     [
+      78.4882831,
+      17.3852066
+     ],
+     [
+      78.4883855,
+      17.3852599
+     ],
+     [
+      78.488474,
+      17.3852946
+     ],
+     [
+      78.4885505,
+      17.3855684
+     ],
+     [
+      78.4885291,
+      17.3857332
+     ],
+     [
+      78.4885129,
+      17.3859096
+     ],
+     [
+      78.4887387,
+      17.3858895
+     ],
+     [
+      78.4887743,
+      17.3860755
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189290413,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.488144,
+      17.3852355
+     ],
+     [
+      78.4881785,
+      17.3850606
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189290414,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.488474,
+      17.3852946
+     ],
+     [
+      78.4887789,
+      17.3852111
+     ],
+     [
+      78.4888626,
+      17.3852287
+     ],
+     [
+      78.4889347,
+      17.3853092
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189290415,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4822191,
+      17.3894576
+     ],
+     [
+      78.4822083,
+      17.3895634
+     ],
+     [
+      78.482223,
+      17.3896146
+     ],
+     [
+      78.4822438,
+      17.3896575
+     ],
+     [
+      78.482282,
+      17.3897093
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189561450,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4818023,
+      17.3874806
+     ],
+     [
+      78.4823605,
+      17.3873693
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1189563211,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4887522,
+      17.3880345
+     ],
+     [
+      78.4888935,
+      17.3883595
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1201006292,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4893516,
+      17.388378
+     ],
+     [
+      78.4894434,
+      17.3886945
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1201006293,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.48206,
+      17.3807505
+     ],
+     [
+      78.4820587,
+      17.380634
+     ],
+     [
+      78.4820419,
+      17.380467
+     ],
+     [
+      78.4819943,
+      17.3803012
+     ],
+     [
+      78.4819876,
+      17.3802868
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236517477,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4824665,
+      17.3825512
+     ],
+     [
+      78.4823186,
+      17.3826582
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236531210,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4823836,
+      17.3827248
+     ],
+     [
+      78.4825158,
+      17.3826049
+     ],
+     [
+      78.4825507,
+      17.3825717
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236531211,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826752,
+      17.3825719
+     ],
+     [
+      78.4826422,
+      17.3825347
+     ],
+     [
+      78.4826262,
+      17.382505
+     ],
+     [
+      78.4826227,
+      17.3824792
+     ],
+     [
+      78.4826223,
+      17.3824654
+     ],
+     [
+      78.4826349,
+      17.3824288
+     ],
+     [
+      78.4826737,
+      17.3823325
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236531212,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826227,
+      17.3824792
+     ],
+     [
+      78.4825999,
+      17.3824911
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236531213,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4825156,
+      17.3825235
+     ],
+     [
+      78.4824665,
+      17.3825512
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236531214,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4825507,
+      17.3825717
+     ],
+     [
+      78.4825999,
+      17.3824911
+     ],
+     [
+      78.4825851,
+      17.382495
+     ],
+     [
+      78.4825156,
+      17.3825235
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236531215,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4834762,
+      17.3851211
+     ],
+     [
+      78.4834063,
+      17.3847473
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1236532107,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.490188,
+      17.3894996
+     ],
+     [
+      78.4902294,
+      17.3894881
+     ],
+     [
+      78.4904609,
+      17.3894579
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1243377790,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4908027,
+      17.3870053
+     ],
+     [
+      78.4908302,
+      17.3872277
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1243379641,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4908302,
+      17.3872277
+     ],
+     [
+      78.4908166,
+      17.3872426
+     ],
+     [
+      78.4907999,
+      17.3872465
+     ],
+     [
+      78.4907968,
+      17.3872538
+     ],
+     [
+      78.4908016,
+      17.3872673
+     ],
+     [
+      78.4907927,
+      17.3872796
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1243379642,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4907615,
+      17.387313
+     ],
+     [
+      78.4907927,
+      17.3872796
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1243379643,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4878901,
+      17.3861827
+     ],
+     [
+      78.4879427,
+      17.3861766
+     ],
+     [
+      78.4881809,
+      17.3861487
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1243431832,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4880552,
+      17.3805705
+     ],
+     [
+      78.4880688,
+      17.3803666
+     ],
+     [
+      78.488154,
+      17.3802015
+     ],
+     [
+      78.4882256,
+      17.3801755
+     ],
+     [
+      78.4892627,
+      17.3803992
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1274822767,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4889649,
+      17.3805824
+     ],
+     [
+      78.4890014,
+      17.3803969
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1274822768,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4870964,
+      17.3853888
+     ],
+     [
+      78.4871735,
+      17.385365
+     ],
+     [
+      78.4874343,
+      17.3850884
+     ],
+     [
+      78.4876389,
+      17.3848714
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1288030779,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4876389,
+      17.3848714
+     ],
+     [
+      78.4876482,
+      17.3847966
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1288030780,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4846832,
+      17.3850401
+     ],
+     [
+      78.4852963,
+      17.3849927
+     ],
+     [
+      78.4859616,
+      17.3849388
+     ],
+     [
+      78.4868723,
+      17.3848708
+     ],
+     [
+      78.4870524,
+      17.3848645
+     ],
+     [
+      78.4871903,
+      17.3848655
+     ],
+     [
+      78.4873149,
+      17.3848696
+     ],
+     [
+      78.4873792,
+      17.384872
+     ],
+     [
+      78.4874966,
+      17.3848703
+     ],
+     [
+      78.4876389,
+      17.3848714
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1288030781,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Koti Women's College Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4872629,
+      17.385131
+     ],
+     [
+      78.4871043,
+      17.3853295
+     ],
+     [
+      78.4870964,
+      17.3853888
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1288030782,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "secondary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4827101,
+      17.388284
+     ],
+     [
+      78.4826102,
+      17.3882728
+     ],
+     [
+      78.4825837,
+      17.3882805
+     ],
+     [
+      78.4825667,
+      17.388297
+     ],
+     [
+      78.4824287,
+      17.3894049
+     ],
+     [
+      78.4824359,
+      17.3894369
+     ],
+     [
+      78.4824599,
+      17.389461
+     ],
+     [
+      78.4826688,
+      17.3894795
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1300523076,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4861358,
+      17.3872963
+     ],
+     [
+      78.4859379,
+      17.3873577
+     ],
+     [
+      78.4857812,
+      17.3874113
+     ],
+     [
+      78.485664,
+      17.3874562
+     ],
+     [
+      78.4855261,
+      17.3875223
+     ],
+     [
+      78.4854621,
+      17.3875509
+     ],
+     [
+      78.4854173,
+      17.3875746
+     ],
+     [
+      78.4853941,
+      17.3875782
+     ],
+     [
+      78.4853729,
+      17.3875629
+     ],
+     [
+      78.4853472,
+      17.3875524
+     ],
+     [
+      78.4853349,
+      17.3875472
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1304833071,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4898711,
+      17.3813595
+     ],
+     [
+      78.4901679,
+      17.3813509
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1322823276,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4911343,
+      17.3844988
+     ],
+     [
+      78.4911019,
+      17.3842792
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1322828876,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4826424,
+      17.3816821
+     ],
+     [
+      78.4825847,
+      17.3815812
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1331305181,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4840003,
+      17.3824062
+     ],
+     [
+      78.4839876,
+      17.3824228
+     ],
+     [
+      78.4839811,
+      17.3824424
+     ],
+     [
+      78.4839815,
+      17.382463
+     ],
+     [
+      78.4839885,
+      17.3824824
+     ],
+     [
+      78.4840017,
+      17.3824987
+     ],
+     [
+      78.4840196,
+      17.3825103
+     ],
+     [
+      78.4840403,
+      17.3825158
+     ],
+     [
+      78.4840618,
+      17.3825148
+     ],
+     [
+      78.484082,
+      17.3825074
+     ],
+     [
+      78.4840986,
+      17.3824944
+     ],
+     [
+      78.4841089,
+      17.3824794
+     ],
+     [
+      78.4841145,
+      17.3824622
+     ],
+     [
+      78.4841149,
+      17.3824443
+     ],
+     [
+      78.4841102,
+      17.3824269
+     ],
+     [
+      78.4841005,
+      17.3824115
+     ],
+     [
+      78.4840868,
+      17.3823992
+     ],
+     [
+      78.4840701,
+      17.382391
+     ],
+     [
+      78.4840517,
+      17.3823875
+     ],
+     [
+      78.4840329,
+      17.382389
+     ],
+     [
+      78.4840217,
+      17.3823931
+     ],
+     [
+      78.4840153,
+      17.3823954
+     ],
+     [
+      78.4840003,
+      17.3824062
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1331305182,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4835466,
+      17.3829828
+     ],
+     [
+      78.4835407,
+      17.3830448
+     ],
+     [
+      78.4835388,
+      17.3830926
+     ],
+     [
+      78.4835428,
+      17.3831191
+     ],
+     [
+      78.4835527,
+      17.3831418
+     ],
+     [
+      78.4837719,
+      17.3834206
+     ],
+     [
+      78.4837955,
+      17.3834475
+     ],
+     [
+      78.4838264,
+      17.3834584
+     ],
+     [
+      78.4838586,
+      17.3834565
+     ],
+     [
+      78.4839011,
+      17.383428
+     ],
+     [
+      78.484181,
+      17.3831859
+     ],
+     [
+      78.4841895,
+      17.3831693
+     ],
+     [
+      78.4841906,
+      17.3831524
+     ],
+     [
+      78.4841791,
+      17.3831289
+     ],
+     [
+      78.4840392,
+      17.3829588
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1331305183,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4854887,
+      17.3881097
+     ],
+     [
+      78.4859646,
+      17.3881206
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1351779835,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4835224,
+      17.3846568
+     ],
+     [
+      78.4839162,
+      17.3843707
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1355361415,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4852222,
+      17.38908
+     ],
+     [
+      78.485235,
+      17.3891696
+     ],
+     [
+      78.4852485,
+      17.3893829
+     ],
+     [
+      78.4852618,
+      17.3894128
+     ],
+     [
+      78.4852916,
+      17.3894209
+     ],
+     [
+      78.4854212,
+      17.3894043
+     ],
+     [
+      78.4854757,
+      17.389424
+     ],
+     [
+      78.4855311,
+      17.3894853
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1355361416,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4851196,
+      17.3888684
+     ],
+     [
+      78.4851945,
+      17.3888659
+     ],
+     [
+      78.4852222,
+      17.38908
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1355361417,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4850676,
+      17.3896896
+     ],
+     [
+      78.4855311,
+      17.3894853
+     ],
+     [
+      78.4856605,
+      17.3895166
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1424752125,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4908235,
+      17.3837792
+     ],
+     [
+      78.4914926,
+      17.3839015
+     ],
+     [
+      78.4915022,
+      17.3839048
+     ],
+     [
+      78.4917379,
+      17.3839855
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1424918188,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential",
+    "name": "Street Name 1A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4846196,
+      17.3806438
+     ],
+     [
+      78.4846601,
+      17.3806955
+     ],
+     [
+      78.4846656,
+      17.3807603
+     ],
+     [
+      78.4846302,
+      17.3808046
+     ],
+     [
+      78.4845817,
+      17.3808378
+     ],
+     [
+      78.4836495,
+      17.3810972
+     ],
+     [
+      78.4829677,
+      17.3813512
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1453556039,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "tertiary"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4821029,
+      17.3808872
+     ],
+     [
+      78.48206,
+      17.3807505
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1453561417,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4895647,
+      17.3850701
+     ],
+     [
+      78.4898785,
+      17.3850187
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455141630,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4896619,
+      17.3823113
+     ],
+     [
+      78.4898852,
+      17.3822911
+     ],
+     [
+      78.4899324,
+      17.3822868
+     ],
+     [
+      78.4899867,
+      17.3822775
+     ],
+     [
+      78.4900388,
+      17.3822695
+     ],
+     [
+      78.4900605,
+      17.3822673
+     ],
+     [
+      78.4900688,
+      17.3822856
+     ],
+     [
+      78.4900781,
+      17.3823181
+     ],
+     [
+      78.4900869,
+      17.3823386
+     ],
+     [
+      78.4900943,
+      17.3823497
+     ],
+     [
+      78.4901049,
+      17.3823561
+     ],
+     [
+      78.490122,
+      17.3823557
+     ],
+     [
+      78.4901994,
+      17.3823239
+     ],
+     [
+      78.4902054,
+      17.3823184
+     ],
+     [
+      78.490204,
+      17.3823048
+     ],
+     [
+      78.4902108,
+      17.3822943
+     ],
+     [
+      78.4902538,
+      17.3822851
+     ],
+     [
+      78.4902791,
+      17.3822734
+     ],
+     [
+      78.4904034,
+      17.3822665
+     ],
+     [
+      78.4904091,
+      17.3822574
+     ],
+     [
+      78.4904159,
+      17.3821852
+     ],
+     [
+      78.4905378,
+      17.3821703
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455142141,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4906116,
+      17.3825628
+     ],
+     [
+      78.4905784,
+      17.3825284
+     ],
+     [
+      78.4905511,
+      17.3825071
+     ],
+     [
+      78.490517,
+      17.3824934
+     ],
+     [
+      78.4905012,
+      17.3824846
+     ],
+     [
+      78.4905076,
+      17.3823187
+     ],
+     [
+      78.4905264,
+      17.382312
+     ],
+     [
+      78.490542,
+      17.3823048
+     ],
+     [
+      78.4905776,
+      17.3821598
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455142142,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4862355,
+      17.3885482
+     ],
+     [
+      78.4862479,
+      17.388528
+     ],
+     [
+      78.4862581,
+      17.3885111
+     ],
+     [
+      78.4863219,
+      17.3884991
+     ],
+     [
+      78.4863245,
+      17.3884471
+     ],
+     [
+      78.4863296,
+      17.388433
+     ],
+     [
+      78.4863881,
+      17.3884199
+     ],
+     [
+      78.4864548,
+      17.3883992
+     ],
+     [
+      78.486474,
+      17.388402
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455144496,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.486474,
+      17.388402
+     ],
+     [
+      78.486483,
+      17.3884191
+     ],
+     [
+      78.4864982,
+      17.3884406
+     ],
+     [
+      78.4865212,
+      17.3884642
+     ],
+     [
+      78.4865548,
+      17.3884808
+     ],
+     [
+      78.486604,
+      17.3885049
+     ],
+     [
+      78.4866398,
+      17.3885027
+     ],
+     [
+      78.4866878,
+      17.3884906
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455144497,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4834339,
+      17.3838006
+     ],
+     [
+      78.4833253,
+      17.3839044
+     ],
+     [
+      78.4832992,
+      17.3839294
+     ],
+     [
+      78.4829344,
+      17.3842077
+     ],
+     [
+      78.4829099,
+      17.384226
+     ],
+     [
+      78.4828943,
+      17.3842435
+     ],
+     [
+      78.4828911,
+      17.3842637
+     ],
+     [
+      78.4829811,
+      17.3843804
+     ],
+     [
+      78.4830078,
+      17.3844
+     ],
+     [
+      78.4830314,
+      17.3843984
+     ],
+     [
+      78.4830543,
+      17.3843849
+     ],
+     [
+      78.4834688,
+      17.3840621
+     ],
+     [
+      78.4835811,
+      17.3839746
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455392454,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4820698,
+      17.3824107
+     ],
+     [
+      78.4820192,
+      17.3824662
+     ],
+     [
+      78.4819992,
+      17.3824916
+     ],
+     [
+      78.4819791,
+      17.382517
+     ],
+     [
+      78.4819574,
+      17.3825833
+     ],
+     [
+      78.4819474,
+      17.3826359
+     ],
+     [
+      78.4819528,
+      17.3826706
+     ],
+     [
+      78.4819724,
+      17.3826941
+     ],
+     [
+      78.4820067,
+      17.382702
+     ],
+     [
+      78.4820425,
+      17.382706
+     ],
+     [
+      78.4820864,
+      17.3826991
+     ],
+     [
+      78.4821501,
+      17.3826575
+     ],
+     [
+      78.4821642,
+      17.3826478
+     ],
+     [
+      78.4822513,
+      17.3825877
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1455393166,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "service"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4888943,
+      17.386742
+     ],
+     [
+      78.4888746,
+      17.3867424
+     ],
+     [
+      78.4888683,
+      17.3867475
+     ],
+     [
+      78.4888685,
+      17.3867569
+     ],
+     [
+      78.4889367,
+      17.3870856
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1458298277,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4813657,
+      17.3836237
+     ],
+     [
+      78.482357,
+      17.3826985
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1489639296,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "residential"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4846086,
+      17.3849525
+     ],
+     [
+      78.4843111,
+      17.3848636
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1532604766,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "Koti Women's College Road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4842501,
+      17.3847876
+     ],
+     [
+      78.4839162,
+      17.3843707
+     ],
+     [
+      78.4835811,
+      17.3839746
+     ],
+     [
+      78.4834339,
+      17.3838006
+     ],
+     [
+      78.4832544,
+      17.3835884
+     ],
+     [
+      78.482675,
+      17.3830138
+     ],
+     [
+      78.4823836,
+      17.3827248
+     ],
+     [
+      78.482357,
+      17.3826985
+     ],
+     [
+      78.4823186,
+      17.3826582
+     ],
+     [
+      78.4822513,
+      17.3825877
+     ],
+     [
+      78.4821672,
+      17.3824994
+     ],
+     [
+      78.4820698,
+      17.3824107
+     ],
+     [
+      78.4817363,
+      17.3821072
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1532604767,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "primary",
+    "name": "turrebhaz khan road"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.489244,
+      17.3876353
+     ],
+     [
+      78.4893911,
+      17.3876323
+     ],
+     [
+      78.4895605,
+      17.387606
+     ],
+     [
+      78.489617,
+      17.3876006
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1551232103,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4857316,
+      17.3879897
+     ],
+     [
+      78.4859875,
+      17.3879815
+     ]
+    ]
+   },
+   "properties": {
+    "osm_id": 1565532021,
+    "layer": "roads",
+    "source": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "highway": "living_street"
+   }
+  }
+ ]
+}

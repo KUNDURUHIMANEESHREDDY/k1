@@ -1,0 +1,181 @@
+{
+ "manifest_version": "1.0.0",
+ "manifest_id": "MANIFEST-PILOT-WORLD-01",
+ "world_id": "WORLD-HYD-PILOT-01",
+ "frame": {
+  "coordinate_spec_ref": "real_world/world_format/coordinates/coordinate_spec.json",
+  "origin_lat_deg": 17.385,
+  "origin_lon_deg": 78.4867,
+  "origin_height_m": 515.0,
+  "axes": "+X forward, +Y robot-left, +Z up",
+  "units": "metres",
+  "handedness": "right-handed",
+  "ground_plane_z": 0,
+  "source_provenance": {
+   "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+   "publication_date": null,
+   "document_version": "1.0.0",
+   "original_url": null,
+   "source_type": "reference_manifest",
+   "extracted_parameters": "pilot bounds, origin lat/lon/height, local origin, content hashes, projection formulas, validity bounds, restrictions",
+   "applicability": "Hyderabad pilot site frame; pinned reference for the shared lat/lon -> local transform consumed by M2, M3 and M5",
+   "confidence_limitations": "origin is a placeholder, not surveyed; content hashes pin the transform implementation and spec revision",
+   "evidence_tier": "provisional"
+  },
+  "notes": null
+ },
+ "subsystems": {
+  "terrain": {
+   "path": "real_world/reconstruction/terrain/pilot_terrain.json",
+   "content_hash": "sha256:19ce968219459377546cf8011b1b7a3bc0f6749b7ce8cc7ec0d5f770d8698ae6",
+   "task": 5,
+   "role": "terrain elevation model + frame fragment (SRTM-derived DEM tile 11/1470/923, local metric frame)"
+  },
+  "buildings": {
+   "path": "real_world/reconstruction/buildings/generate_buildings.py",
+   "content_hash": "sha256:f9a8afa12462b297b6878d0c7b94549a587fb3896f45e1e68be2f71e2e5500ab",
+   "task": 6,
+   "role": "building collision/visual mesh generator: OSM footprints -> local metric box obstacles (provisional height, no Google Tiles)"
+  },
+  "roads": {
+   "path": "real_world/reconstruction/roads/generate_roads.py",
+   "content_hash": "sha256:ded86f8bf8cef8b81b2087a6ad1c18ff412b193f1ea41ba0e2fbb0fb1f213069",
+   "task": 6,
+   "role": "road/path mesh generator: OSM centreline -> per-segment box obstacles (provisional width, no Google Tiles)"
+  },
+  "surfaces": {
+   "path": "real_world/reconstruction/surfaces/surface_properties.json",
+   "content_hash": "sha256:4ec7f1431c9f1d9b016e99167fb0344f52597993b95bb3b4e85d1613760a19df",
+   "task": 6,
+   "role": "surface coefficient-of-friction table (authored reference values, not site-measured)"
+  }
+ },
+ "content_hashes": {
+  "real_world/reconstruction/terrain/pilot_terrain.json": "sha256:19ce968219459377546cf8011b1b7a3bc0f6749b7ce8cc7ec0d5f770d8698ae6",
+  "real_world/reconstruction/buildings/generate_buildings.py": "sha256:f9a8afa12462b297b6878d0c7b94549a587fb3896f45e1e68be2f71e2e5500ab",
+  "real_world/reconstruction/roads/generate_roads.py": "sha256:ded86f8bf8cef8b81b2087a6ad1c18ff412b193f1ea41ba0e2fbb0fb1f213069",
+  "real_world/reconstruction/surfaces/surface_properties.json": "sha256:4ec7f1431c9f1d9b016e99167fb0344f52597993b95bb3b4e85d1613760a19df"
+ },
+ "world_manifest": {
+  "schema_version": "1.0.0",
+  "world_id": "WORLD-HYD-PILOT-01",
+  "frame": {
+   "coordinate_spec_ref": "real_world/world_format/coordinates/coordinate_spec.json",
+   "origin_lat_deg": 17.385,
+   "origin_lon_deg": 78.4867,
+   "origin_height_m": 515.0,
+   "axes": "+X forward, +Y robot-left, +Z up",
+   "units": "metres",
+   "handedness": "right-handed",
+   "ground_plane_z": 0,
+   "source_provenance": {
+    "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+    "publication_date": null,
+    "document_version": "1.0.0",
+    "original_url": null,
+    "source_type": "reference_manifest",
+    "extracted_parameters": "pilot bounds, origin lat/lon/height, local origin, content hashes, projection formulas, validity bounds, restrictions",
+    "applicability": "Hyderabad pilot site frame; pinned reference for the shared lat/lon -> local transform consumed by M2, M3 and M5",
+    "confidence_limitations": "origin is a placeholder, not surveyed; content hashes pin the transform implementation and spec revision",
+    "evidence_tier": "provisional"
+   },
+   "notes": null
+  },
+  "terrain": {
+   "elevation_model": "SRTM-derived Terrarium PNG tile 11/1470/923",
+   "elevation_min_m": {
+    "value": 464,
+    "unit": "metres",
+    "uncertainty": {
+     "type": "unknown",
+     "unit": null,
+     "method": null,
+     "value": null,
+     "range": null
+    },
+    "measurement_method": "SRTM-derived elevation tile decoded from Terrarium PNG (elevation_m = R * 256 + G - 32768)",
+    "source": "NASA SRTM (public domain) via elevation-tiles-prod S3",
+    "evidence_tier": "provisional",
+    "confidence": "low",
+    "applicable": true
+   },
+   "elevation_max_m": {
+    "value": 635,
+    "unit": "metres",
+    "uncertainty": {
+     "type": "unknown",
+     "unit": null,
+     "method": null,
+     "value": null,
+     "range": null
+    },
+    "measurement_method": "SRTM-derived elevation tile decoded from Terrarium PNG (elevation_m = R * 256 + G - 32768)",
+    "source": "NASA SRTM (public domain) via elevation-tiles-prod S3",
+    "evidence_tier": "provisional",
+    "confidence": "low",
+    "applicable": true
+   },
+   "surface_type": null,
+   "surface_friction": {
+    "value": null,
+    "unit": null,
+    "uncertainty": {
+     "type": "unknown",
+     "unit": null,
+     "method": null,
+     "value": null,
+     "range": null
+    },
+    "measurement_method": null,
+    "source": null,
+    "evidence_tier": null,
+    "confidence": "unverified",
+    "applicable": false
+   },
+   "accuracy_m": {
+    "type": "unknown",
+    "unit": null,
+    "method": null,
+    "value": null,
+    "range": null
+   },
+   "source_provenance": {
+    "publisher": "NASA / USGS",
+    "publication_date": null,
+    "document_version": null,
+    "original_url": "https://elevation-tiles-prod.s3.amazonaws.com",
+    "source_type": "SRTM-derived elevation tile (Terrarium PNG)",
+    "extracted_parameters": "elevation grid tile 11/1470/923, 256x256 pixels, elevation_min 464 m, elevation_max 635 m",
+    "applicability": "Hyderabad pilot site terrain elevation",
+    "confidence_limitations": "provisional frame origin, SRTM ~3 arc-second resolution, elevation accuracy not quantified",
+    "evidence_tier": "provisional"
+   },
+   "notes": "Mesh: real_world/reconstruction/terrain/terrain_mesh.json (vertex/face arrays, local metric frame, SRTM-derived)"
+  },
+  "obstacles": [],
+  "source_provenance": {
+   "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+   "publication_date": null,
+   "document_version": "1.0.0",
+   "original_url": null,
+   "source_type": "aggregated_world_manifest",
+   "extracted_parameters": "terrain, buildings, roads and surfaces subsystem references with content hashes; aggregated world manifest; frame origin; reproducibility configuration",
+   "applicability": "Hyderabad pilot site world manifest for M2 reconstruction, M3 world loader acceptance gate, M5 viz",
+   "confidence_limitations": "origin is a placeholder, not surveyed; building/road obstacles are produced by the referenced Task 6 generators; content hashes pin subsystem versions",
+   "evidence_tier": "provisional"
+  },
+  "notes": "Aggregated pilot world manifest. Terrain is inlined from pilot_terrain.json (Task 5). Building and road obstacles are produced by the referenced Task 6 generators (content hashes pinned in subsystems) and loaded by the M3 world loader; every obstacle keeps collision_geometry and visual_geometry as separate entries. Google Photorealistic 3D Tiles is visualization-only and is never a source of collision geometry."
+ },
+ "source_provenance": {
+  "publisher": "K1 Real-World Digital Twin workstream (Agent 1: Geospatial Engineer)",
+  "publication_date": null,
+  "document_version": "1.0.0",
+  "original_url": null,
+  "source_type": "aggregated_world_manifest",
+  "extracted_parameters": "manifest version, manifest id, world id, frame origin, subsystem references with content hashes, provenance, rebuild instructions",
+  "applicability": "M2 acceptance gate: geometry + coordinate alignment validation + reproducibility manifest for the Hyderabad pilot world; gates Agent 2 M3 work",
+  "confidence_limitations": "origin is a placeholder, not surveyed; content hashes pin the exact subsystem file versions that must be present for a reproducible rebuild",
+  "evidence_tier": "provisional"
+ },
+ "notes": null
+}
